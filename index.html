@@ -176,6 +176,22 @@
       border-color: var(--accent);
     }
 
+    .selector-bar {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 12px;
+      margin-bottom: 16px;
+    }
+
+    .selector-bar .field-label { margin-bottom: 6px; }
+
+    .notes-actions {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
     .ocr-status {
       margin: 10px 0 0;
       color: var(--ink-soft);
@@ -359,8 +375,16 @@
     .quiz-head-meta {
       display: flex;
       align-items: center;
+      justify-content: flex-end;
       gap: 10px;
       flex-wrap: wrap;
+      margin-left: auto;
+    }
+
+    .edit-notes-btn {
+      padding: 8px 12px;
+      font-size: 0.85rem;
+      white-space: nowrap;
     }
 
     .timer-badge {
@@ -526,6 +550,7 @@
       .controls { grid-template-columns: 1fr; }
       .controls .btn-primary { width: 100%; margin-top: 0; }
       header, .notes-head { flex-direction: column; align-items: stretch; }
+      .selector-bar { grid-template-columns: 1fr; }
     }
   </style>
 </head>
@@ -539,10 +564,46 @@
       <button class="theme-toggle" id="themeToggle" type="button" aria-label="Toggle light and dark mode">Dark mode</button>
     </header>
 
-    <section class="panel">
+    <section class="panel" id="notesPanel">
+      <div class="selector-bar">
+        <div>
+          <label class="field-label" for="gradeSelect">Grade</label>
+          <select id="gradeSelect" aria-label="Grade">
+            <option value="">Select grade</option>
+            <option value="6">Grade 6</option>
+            <option value="7">Grade 7</option>
+            <option value="8">Grade 8</option>
+            <option value="9">Grade 9</option>
+            <option value="10">Grade 10</option>
+            <option value="11">Grade 11</option>
+            <option value="12">Grade 12</option>
+            <option value="College">College</option>
+          </select>
+        </div>
+        <div>
+          <label class="field-label" for="subjectSelect">Subject</label>
+          <select id="subjectSelect" aria-label="Subject">
+            <option value="">Select subject</option>
+            <option value="Science">Science</option>
+            <option value="History">History</option>
+            <option value="English">English</option>
+            <option value="Math/CS">Math/CS</option>
+            <option value="Geography">Geography</option>
+          </select>
+        </div>
+        <div>
+          <label class="field-label" for="topicSelect">Topic</label>
+          <select id="topicSelect" aria-label="Topic" disabled>
+            <option value="">Select topic</option>
+          </select>
+        </div>
+      </div>
       <div class="notes-head">
         <label class="field-label" for="notes">Class notes or textbook paragraph</label>
-        <button class="btn btn-ghost scan-btn" id="scanBtn" type="button">Scan Homework / Photo</button>
+        <div class="notes-actions">
+          <button class="btn btn-ghost scan-btn" id="clearNotesBtn" type="button">Clear</button>
+          <button class="btn btn-ghost scan-btn" id="scanBtn" type="button">Scan Homework / Photo</button>
+        </div>
       </div>
       <textarea id="notes" placeholder="Paste a paragraph from your notes. Example: The mitochondria is the powerhouse of the cell and produces ATP through cellular respiration."></textarea>
       <input class="visually-hidden" id="photoInput" type="file" accept="image/*" capture="environment" />
@@ -594,6 +655,7 @@
             <span id="timerDisplay">00:00</span>
             <button class="timer-pause" id="timerPauseBtn" type="button">Pause</button>
           </div>
+          <button class="btn btn-ghost edit-notes-btn" id="editNotesBtn" type="button">Edit Notes / Change Topic</button>
         </div>
       </div>
       <p class="hint-copy">Click any visible word to hide it. Use the small × on a blank to reveal that word again.</p>
@@ -628,11 +690,755 @@
       { name: "Medium", ratio: 0.30 },
       { name: "Hard", ratio: 0.50 }
     ];
+    const CURRICULUM = {
+      "6": {
+        "Science": [
+          {
+            "topic": "Cells and Organelles",
+            "notes": "All living things are made of cells, the basic units of life. Plant cells have a cell wall, chloroplasts, and a large central vacuole, while animal cells do not. The nucleus stores DNA and controls cell activities. Mitochondria release energy from food through cellular respiration, and ribosomes build proteins. The cell membrane controls what enters and leaves the cell. In 1665, Robert Hooke first used the word cell after observing cork."
+          },
+          {
+            "topic": "Ecosystems and Food Webs",
+            "notes": "An ecosystem includes living organisms and the nonliving factors around them, such as sunlight, water, and soil. Producers like plants make food through photosynthesis. Consumers eat other organisms, and decomposers such as fungi and bacteria recycle nutrients. A food chain shows one path of energy, while a food web shows many connected paths. Energy decreases at each trophic level, so there are usually fewer top predators than producers. Removing one species can disrupt the entire ecosystem."
+          },
+          {
+            "topic": "Weather and Climate",
+            "notes": "Weather is the day-to-day condition of the atmosphere, including temperature, precipitation, wind, and humidity. Climate is the average weather of a region over many years, often measured across 30 years. The water cycle moves water through evaporation, condensation, and precipitation. Warm air can hold more moisture than cold air, which helps form clouds. Meteorologists use tools such as barometers, anemometers, and weather satellites to forecast storms. Climate patterns are shaped by latitude, altitude, and distance from oceans."
+          },
+          {
+            "topic": "Energy Transfer",
+            "notes": "Energy is the ability to cause change and can be kinetic or potential. Kinetic energy is energy of motion, while potential energy is stored energy, such as a book on a shelf. Heat can move by conduction, convection, and radiation. In conduction, energy passes through direct contact; in convection, it moves through fluids; in radiation, it travels as electromagnetic waves. The law of conservation of energy says energy cannot be created or destroyed, only transformed. A simple circuit needs a source, a path, and a load such as a bulb."
+          }
+        ],
+        "History": [
+          {
+            "topic": "River Valley Civilizations",
+            "notes": "Early civilizations grew along fertile river valleys where farming could support large populations. Mesopotamia developed between the Tigris and Euphrates rivers and created cuneiform writing around 3200 BCE. Ancient Egypt depended on the Nile River and built pyramids as tombs for pharaohs. The Indus Valley cities of Harappa and Mohenjo-daro had planned streets and drainage systems. In China, early dynasties formed along the Huang He, or Yellow River. These societies developed writing, laws, trade, and specialized jobs."
+          },
+          {
+            "topic": "Ancient Greece",
+            "notes": "Ancient Greece was organized into independent city-states called poleis, including Athens and Sparta. Athens developed a form of democracy in which male citizens voted in the Assembly. Sparta focused on military training and a strict social order. Greek culture produced epic poems such as Homer's Iliad and Odyssey, as well as drama, philosophy, and the Olympic Games. In 490 BCE and 480 BCE, Greek city-states fought the Persian Wars. Alexander the Great later spread Greek culture across a vast empire, beginning the Hellenistic Age."
+          },
+          {
+            "topic": "Ancient Rome",
+            "notes": "Rome began as a republic in 509 BCE, with elected officials and a Senate. After civil wars, Augustus became the first emperor in 27 BCE and started the Roman Empire. Roman engineers built roads, aqueducts, and concrete structures that connected the Mediterranean world. Latin became the language of government, law, and later many European languages. In 313 CE, the Edict of Milan granted tolerance to Christians. The western empire fell in 476 CE, while the eastern empire continued as Byzantium."
+          },
+          {
+            "topic": "Ancient Egypt",
+            "notes": "Ancient Egypt grew along the Nile River, whose yearly floods left rich soil for farming. Egyptian society was led by a pharaoh, who was viewed as both king and god. Hieroglyphs were the formal writing system, later decoded with help from the Rosetta Stone. Egyptians built pyramids, including the Great Pyramid of Giza for Pharaoh Khufu around 2560 BCE. Mummification preserved bodies for the afterlife and reflected religious beliefs about judgment. Egypt's Old, Middle, and New Kingdoms produced lasting art, architecture, and government."
+          }
+        ],
+        "English": [
+          {
+            "topic": "Plot and Setting",
+            "notes": "Plot is the sequence of events in a story, usually organized as exposition, rising action, climax, falling action, and resolution. The exposition introduces characters and setting. Rising action builds conflict until the climax, the turning point of the story. Setting includes the time, place, and social environment in which events happen. A strong setting can shape mood and influence character choices. Readers track plot and setting to understand how a story develops from beginning to end."
+          },
+          {
+            "topic": "Figurative Language",
+            "notes": "Figurative language uses words beyond their literal meaning to create vivid images. A simile compares two things using like or as, while a metaphor compares them directly. Personification gives human traits to nonhuman things, such as the wind whispering. Hyperbole is intentional exaggeration, and idiom is a phrase whose meaning is not literal, like raining cats and dogs. Authors use imagery to appeal to the senses of sight, sound, smell, taste, and touch. Recognizing figurative language helps readers interpret tone and theme."
+          },
+          {
+            "topic": "Narrative Writing",
+            "notes": "Narrative writing tells a story with characters, setting, conflict, and a clear sequence of events. A strong narrative has a beginning that hooks the reader, a middle that develops the problem, and an ending that resolves it. Writers use dialogue, sensory details, and pacing to make scenes feel real. First-person point of view uses I, while third-person can be limited or omniscient. Transition words such as suddenly, later, and finally keep events in order. Revising a narrative means checking clarity, organization, and whether the conflict is fully developed."
+          },
+          {
+            "topic": "Greek Mythology",
+            "notes": "Greek mythology is a collection of stories about gods, heroes, and the origins of the world. Mount Olympus was the home of major gods such as Zeus, Hera, Athena, and Poseidon. Myths often explained natural events, human behavior, and cultural values. Heroes such as Heracles, Perseus, and Odysseus faced quests that tested courage and intelligence. Many myths include a tragic flaw, or hamartia, that leads to a hero's downfall. These stories influenced later literature, art, and everyday language, including words like Achilles heel and odyssey."
+          }
+        ],
+        "Math/CS": [
+          {
+            "topic": "Ratios and Rates",
+            "notes": "A ratio compares two quantities, such as 3 red marbles to 5 blue marbles, written 3:5 or 3/5. Equivalent ratios are found by multiplying or dividing both parts by the same nonzero number. A rate compares quantities with different units, such as 60 miles in 2 hours. A unit rate has a denominator of 1, like 30 miles per hour. Proportions state that two ratios are equal and can be solved with cross multiplication. Ratios and rates are used in recipes, maps, prices, and speed problems."
+          },
+          {
+            "topic": "Fractions and Decimals",
+            "notes": "A fraction represents part of a whole and is written with a numerator over a denominator. Equivalent fractions name the same amount, such as 1/2 and 2/4. To add or subtract fractions, the denominators must match; to multiply, multiply numerators and denominators. Dividing by a fraction is the same as multiplying by its reciprocal. Decimals are another way to write fractions with denominators of 10, 100, or 1000. Place value determines the size of each digit, and fractions, decimals, and percents can all describe the same value."
+          },
+          {
+            "topic": "Area and Volume",
+            "notes": "Area measures the surface of a flat shape in square units. The area of a rectangle is length times width, and the area of a triangle is one-half base times height. Volume measures the space inside a solid in cubic units. The volume of a rectangular prism is length times width times height. Nets can be folded to form three-dimensional figures and help students see each face. Understanding area and volume is essential for design, construction, and measurement."
+          },
+          {
+            "topic": "Variables and Expressions",
+            "notes": "A variable is a symbol, often a letter such as x, that stands for an unknown number. An expression combines numbers, variables, and operations, such as 3x + 5. Evaluating an expression means substituting a value for the variable and simplifying. Like terms have the same variable raised to the same power and can be combined. The order of operations is parentheses, exponents, multiplication and division, then addition and subtraction. Expressions are the building blocks of equations and later algebra."
+          }
+        ],
+        "Geography": [
+          {
+            "topic": "Maps and Globes",
+            "notes": "A globe is a spherical model of Earth, while a map is a flat representation that always involves some distortion. Latitude lines run east-west and measure distance north or south of the equator. Longitude lines run north-south and measure distance east or west of the prime meridian. The equator is 0 degrees latitude, and the prime meridian is 0 degrees longitude. Map keys explain symbols, and scale shows how map distance relates to real distance. Cardinal directions are north, south, east, and west."
+          },
+          {
+            "topic": "Climate Zones",
+            "notes": "Earth's major climate zones are tropical, temperate, and polar. Tropical zones near the equator are warm year-round, while polar zones near the poles are cold. Temperate zones have distinct seasons and moderate temperatures. Climate is influenced by latitude, elevation, ocean currents, and prevailing winds. A rain shadow can form when mountains block moist air, leaving one side wet and the other dry. Climate zones affect vegetation, wildlife, farming, and human settlement."
+          },
+          {
+            "topic": "Landforms",
+            "notes": "Landforms are natural features of Earth's surface, including mountains, valleys, plains, plateaus, and islands. Mountains form through tectonic uplift, volcanic activity, or erosion. Rivers carve valleys and deposit sediment to build deltas and floodplains. Plateaus are high, flat areas, while plains are broad lowlands often used for farming. Coastlines change through waves, tides, and sediment movement. Studying landforms helps explain where people live and how landscapes change over time."
+          },
+          {
+            "topic": "Natural Resources",
+            "notes": "Natural resources are materials from Earth that people use, such as water, forests, minerals, and fossil fuels. Renewable resources like sunlight and wind can be replenished naturally. Nonrenewable resources like coal, oil, and natural gas take millions of years to form. Conservation means using resources carefully so they last. Pollution and overuse can damage ecosystems and reduce resource supplies. Many countries trade resources, which links geography to economics and daily life."
+          }
+        ]
+      },
+      "7": {
+        "Science": [
+          {
+            "topic": "Genetics and Heredity",
+            "notes": "Heredity is the passing of traits from parents to offspring through genes. Genes are segments of DNA that code for traits such as eye color or height. Gregor Mendel, working with pea plants in the 1860s, discovered dominant and recessive inheritance patterns. A genotype is the genetic makeup, while a phenotype is the observable trait. Punnett squares predict the probability of offspring genotypes. Chromosomes carry genes, and humans have 23 pairs of chromosomes in most body cells."
+          },
+          {
+            "topic": "Forces and Motion",
+            "notes": "A force is a push or pull that can change an object's motion. Newton's first law says an object stays at rest or in uniform motion unless acted on by a net force. Speed is distance divided by time, while velocity includes direction. Acceleration is a change in velocity over time. Friction opposes motion between surfaces, and gravity pulls objects toward Earth. Balanced forces do not change motion, but unbalanced forces cause acceleration."
+          },
+          {
+            "topic": "Plate Tectonics",
+            "notes": "Earth's lithosphere is broken into tectonic plates that move slowly over the asthenosphere. Alfred Wegener proposed continental drift in 1912, noting that continents fit together like puzzle pieces. At divergent boundaries, plates move apart and magma forms new crust. At convergent boundaries, plates collide, forming mountains or subduction zones. Transform boundaries, such as the San Andreas Fault, slide past each other and cause earthquakes. Evidence for plate tectonics includes fossils, rock layers, and seafloor spreading."
+          },
+          {
+            "topic": "Human Body Systems",
+            "notes": "The human body is organized into systems that work together to maintain life. The circulatory system uses the heart to pump blood carrying oxygen and nutrients. The respiratory system brings in oxygen and removes carbon dioxide through the lungs. The digestive system breaks food into nutrients the body can absorb. The nervous system, including the brain and spinal cord, controls responses and coordination. Homeostasis is the body's ability to keep internal conditions stable."
+          }
+        ],
+        "History": [
+          {
+            "topic": "Medieval Europe",
+            "notes": "After the fall of the western Roman Empire, medieval Europe developed feudalism, a system of land and loyalty. Kings granted land to nobles, who owed military service in return. Serfs farmed the land and were bound to the manor. The Catholic Church was a major religious and political power, and monasteries preserved learning. Castles protected lords and controlled surrounding territory. The period from about 500 to 1500 also included the Crusades, guilds, and the growth of towns."
+          },
+          {
+            "topic": "Islamic Golden Age",
+            "notes": "From the 8th to the 13th centuries, Islamic civilization made major advances in science, medicine, mathematics, and literature. Baghdad's House of Wisdom became a center for translating and expanding Greek, Persian, and Indian knowledge. Scholars such as Al-Khwarizmi helped develop algebra, and the word algebra comes from his book title. Muslim physicians wrote medical encyclopedias used in Europe for centuries. Trade networks spread goods, ideas, and technologies across Africa, Asia, and Europe. This era preserved classical learning and introduced innovations such as improved astronomy and paper mills."
+          },
+          {
+            "topic": "Mongol Empire",
+            "notes": "Genghis Khan united Mongol tribes and founded the Mongol Empire in 1206. The Mongols built the largest contiguous land empire in history, stretching from East Asia to Eastern Europe. Their cavalry, discipline, and communication systems helped them conquer vast territories. After conquest, the Pax Mongolica increased trade along the Silk Road. The empire later split into khanates, including the Yuan dynasty in China under Kublai Khan. Mongol rule connected cultures but also caused widespread destruction during campaigns."
+          },
+          {
+            "topic": "Feudal Japan",
+            "notes": "Feudal Japan was shaped by a warrior class called the samurai, who followed a code of honor known as bushido. The emperor was a symbolic figure, while real power often belonged to the shogun. Daimyo were powerful lords who controlled land and employed samurai. Society was hierarchical, with farmers, artisans, and merchants below the warrior elite. Castles and rice agriculture supported regional power. This feudal order lasted for centuries and influenced Japanese government, art, and military culture."
+          }
+        ],
+        "English": [
+          {
+            "topic": "Theme and Conflict",
+            "notes": "Theme is the central message or insight about life that a literary work conveys. It is usually implied rather than stated directly as a moral. Conflict is the struggle between opposing forces and drives the plot. External conflict can be person versus person, nature, or society. Internal conflict is person versus self, such as a character facing fear or guilt. Identifying conflict and theme helps readers understand why characters change and what the story suggests."
+          },
+          {
+            "topic": "Poetry Devices",
+            "notes": "Poetry uses sound, rhythm, and condensed language to create meaning. Rhyme is the repetition of ending sounds, and rhythm is the pattern of stressed and unstressed syllables. Alliteration repeats initial consonant sounds, while assonance repeats vowel sounds. A stanza is a grouped set of lines, similar to a paragraph in prose. Free verse does not follow a fixed rhyme or meter. Poets also use line breaks and imagery to control pace and emotion."
+          },
+          {
+            "topic": "Argument Writing",
+            "notes": "Argument writing presents a claim and supports it with reasons and evidence. A clear thesis states the writer's position on a debatable issue. Strong arguments use facts, examples, and expert opinions rather than only personal feeling. Counterclaims acknowledge opposing views and then respond to them. Transitions such as however, therefore, and for example guide the reader through the logic. A conclusion restates the claim and explains why the argument matters."
+          },
+          {
+            "topic": "Introduction to Shakespeare",
+            "notes": "William Shakespeare was an English playwright and poet who lived from 1564 to 1616. He wrote tragedies, comedies, and histories, including Romeo and Juliet, Macbeth, and Hamlet. Shakespeare wrote in Early Modern English and often used iambic pentameter. His plays were performed at the Globe Theatre in London. Many of his works explore ambition, love, power, and fate. Shakespeare invented or popularized many phrases that remain in modern English."
+          }
+        ],
+        "Math/CS": [
+          {
+            "topic": "Proportional Relationships",
+            "notes": "Two quantities are proportional if their ratio is constant. In a proportional relationship, y = kx, where k is the constant of proportionality. The graph of a proportional relationship is a straight line through the origin. Unit rates help compare proportional situations, such as cost per item. Tables, graphs, and equations can all represent the same proportional relationship. If a graph does not pass through the origin, the relationship is not proportional."
+          },
+          {
+            "topic": "Integers",
+            "notes": "Integers include positive numbers, negative numbers, and zero. On a number line, numbers increase to the right and decrease to the left. Adding a negative number is like moving left, and subtracting a negative is like adding its opposite. The product or quotient of two integers with the same sign is positive. The product or quotient of two integers with different signs is negative. Absolute value is a number's distance from zero and is never negative."
+          },
+          {
+            "topic": "Probability",
+            "notes": "Probability measures how likely an event is to occur, from 0 for impossible to 1 for certain. Theoretical probability is the number of favorable outcomes divided by the number of possible outcomes. Experimental probability is based on actual trials. A sample space is the set of all possible outcomes. Compound events involve more than one outcome, such as flipping two coins. Independent events do not affect each other, while dependent events do."
+          },
+          {
+            "topic": "Expressions and Equations",
+            "notes": "An equation states that two expressions are equal, such as 2x + 3 = 11. Solving an equation means finding the value of the variable that makes it true. Inverse operations undo each other: addition undoes subtraction, and multiplication undoes division. The same operation must be applied to both sides to keep the equation balanced. Inequalities use symbols such as <, >, ≤, and ≥. Checking a solution by substitution confirms that the answer is correct."
+          }
+        ],
+        "Geography": [
+          {
+            "topic": "Population Patterns",
+            "notes": "Population geography studies where people live and why. Population density is the number of people per unit of area. Most people live in places with fertile soil, fresh water, mild climate, and jobs. Birth rate, death rate, and migration change population size. A population pyramid shows age and sex structure and can reveal growth or aging trends. Megacities such as Tokyo and Delhi show how rapidly urban populations can grow."
+          },
+          {
+            "topic": "Culture and Diffusion",
+            "notes": "Culture includes the language, beliefs, customs, arts, and institutions of a group. Cultural diffusion is the spread of ideas, goods, and practices from one place to another. Relocation diffusion happens when people migrate and bring culture with them. Expansion diffusion spreads outward from a hearth, or point of origin. Language, religion, food, and technology all diffuse through trade, media, and travel. Globalization has accelerated cultural exchange while also creating debates about local identity."
+          },
+          {
+            "topic": "Urbanization",
+            "notes": "Urbanization is the growth of cities and the movement of people from rural to urban areas. Cities grow because of jobs, education, transportation, and services. Urban areas often have higher population density and more specialized economies than rural areas. Rapid urbanization can create challenges such as housing shortages, traffic, and pollution. Suburbs develop around cities as people seek more space. Urban planners study land use, infrastructure, and sustainability to manage growth."
+          },
+          {
+            "topic": "Migration",
+            "notes": "Migration is the movement of people from one place to another to live. Push factors, such as war, poverty, or disaster, drive people away from a place. Pull factors, such as jobs, safety, or family, attract people to a new place. Internal migration happens within a country, while international migration crosses borders. Refugees flee danger, while voluntary migrants often move for opportunity. Migration changes both the places people leave and the places they enter."
+          }
+        ]
+      },
+      "8": {
+        "Science": [
+          {
+            "topic": "Atoms and the Periodic Table",
+            "notes": "An atom is the smallest unit of an element that still has that element's properties. Atoms contain protons, neutrons, and electrons. Protons and neutrons are in the nucleus, while electrons occupy energy levels around it. The atomic number is the number of protons and identifies the element. Dmitri Mendeleev published an early periodic table in 1869, arranging elements by atomic mass and properties. The modern periodic table is arranged by atomic number and grouped into periods and families with similar chemical behavior."
+          },
+          {
+            "topic": "Electricity and Magnetism",
+            "notes": "Electric current is the flow of electric charge, usually electrons, through a conductor. Voltage is the electric potential difference that pushes charge through a circuit. Resistance opposes current and is measured in ohms. Ohm's law states that voltage equals current times resistance, V = IR. Magnets have north and south poles, and opposite poles attract. A moving electric charge creates a magnetic field, which is the principle behind electromagnets and electric motors."
+          },
+          {
+            "topic": "The Solar System",
+            "notes": "The solar system includes the Sun and all objects bound to it by gravity. The eight planets are Mercury, Venus, Earth, Mars, Jupiter, Saturn, Uranus, and Neptune. The inner planets are rocky, while the outer planets are gas or ice giants. Earth is the third planet and the only known world with liquid surface water and life. The Moon orbits Earth and causes most ocean tides. Asteroids, comets, and dwarf planets such as Pluto also orbit the Sun."
+          },
+          {
+            "topic": "Evolution and Adaptation",
+            "notes": "Evolution is the change in inherited traits of a population over generations. Charles Darwin proposed natural selection in On the Origin of Species in 1859. Individuals with helpful variations are more likely to survive and reproduce. Adaptations can be structural, such as a cactus spine, or behavioral, such as migration. Fossils, homologous structures, and DNA provide evidence of common ancestry. Speciation can occur when populations become isolated and diverge over time."
+          }
+        ],
+        "History": [
+          {
+            "topic": "American Revolution",
+            "notes": "The American Revolution grew from colonial protests against British taxes and lack of representation. The Stamp Act of 1765 and the Tea Act of 1773 increased colonial anger. The Boston Tea Party took place in 1773, and fighting began at Lexington and Concord in 1775. The Declaration of Independence, written mainly by Thomas Jefferson, was adopted on July 4, 1776. George Washington led the Continental Army, and the French alliance helped the patriot cause. The Treaty of Paris in 1783 recognized American independence."
+          },
+          {
+            "topic": "The Constitution",
+            "notes": "After independence, the Articles of Confederation created a weak national government. Delegates met at the Constitutional Convention in Philadelphia in 1787 to design a stronger system. The Constitution established three branches: legislative, executive, and judicial. The Great Compromise created a bicameral Congress with the House and Senate. The Bill of Rights, ratified in 1791, protects freedoms such as speech, religion, and due process. Checks and balances prevent any one branch from becoming too powerful."
+          },
+          {
+            "topic": "Westward Expansion",
+            "notes": "In the 1800s, the United States expanded westward across North America. The Louisiana Purchase of 1803 doubled the nation's size under President Thomas Jefferson. The idea of Manifest Destiny claimed that expansion was justified and inevitable. Trails such as the Oregon Trail carried settlers west in wagon trains. Expansion brought conflict with Native nations and debates over slavery in new territories. The transcontinental railroad, completed in 1869, connected the Atlantic and Pacific economies."
+          },
+          {
+            "topic": "The Civil War",
+            "notes": "The American Civil War lasted from 1861 to 1865 and was fought between the Union and the Confederacy. Slavery, states' rights, and sectional economic differences were central causes. Confederate forces fired on Fort Sumter in April 1861, starting the war. Abraham Lincoln issued the Emancipation Proclamation on January 1, 1863, declaring enslaved people in rebelling states free. The Battle of Gettysburg in 1863 was a major turning point. The war ended after Robert E. Lee surrendered to Ulysses S. Grant at Appomattox in April 1865."
+          }
+        ],
+        "English": [
+          {
+            "topic": "Point of View",
+            "notes": "Point of view is the perspective from which a story is told. First-person narration uses I and reveals only what that narrator knows. Second-person narration uses you and is less common. Third-person limited stays close to one character's thoughts, while third-person omniscient can reveal many characters' thoughts. An unreliable narrator may mislead the reader through bias, limited knowledge, or deception. Point of view shapes suspense, sympathy, and how much information the reader receives."
+          },
+          {
+            "topic": "Rhetoric Basics",
+            "notes": "Rhetoric is the art of persuasion through language. Aristotle described three appeals: ethos, pathos, and logos. Ethos builds credibility, pathos appeals to emotion, and logos appeals to logic and evidence. Speakers also consider audience, purpose, and context. Rhetorical devices such as repetition, rhetorical questions, and parallelism make arguments memorable. Analyzing rhetoric helps readers judge how a text tries to influence belief or action."
+          },
+          {
+            "topic": "Research Writing",
+            "notes": "Research writing investigates a question using reliable sources and original analysis. A strong research question is focused, arguable, and supported by evidence. Writers evaluate sources for credibility, accuracy, and bias. Notes should distinguish quotation, paraphrase, and summary. Citations give credit to sources and help readers locate them. Plagiarism is using someone else's words or ideas without proper acknowledgment."
+          },
+          {
+            "topic": "The Odyssey",
+            "notes": "The Odyssey is an ancient Greek epic attributed to Homer and centered on Odysseus's journey home after the Trojan War. Odysseus faces monsters, gods, and temptations during a ten-year voyage. Penelope waits in Ithaca and uses cleverness to delay suitors. Athena often helps Odysseus, while Poseidon opposes him. The epic explores loyalty, hospitality, identity, and cunning intelligence, or metis. The Odyssey remains a foundational work of Western literature."
+          }
+        ],
+        "Math/CS": [
+          {
+            "topic": "Linear Equations",
+            "notes": "A linear equation graphs as a straight line and can be written in slope-intercept form y = mx + b. The slope m measures steepness as rise over run. The y-intercept b is where the line crosses the y-axis. Two lines are parallel if they have the same slope and different intercepts. A system of linear equations can be solved by graphing, substitution, or elimination. Linear equations model constant rates of change in real situations."
+          },
+          {
+            "topic": "Pythagorean Theorem",
+            "notes": "The Pythagorean theorem applies to right triangles and states that a squared plus b squared equals c squared. The legs a and b form the right angle, and c is the hypotenuse, the longest side. The theorem can find a missing side if the other two are known. Common Pythagorean triples include 3-4-5 and 5-12-13. The converse of the theorem can prove that a triangle is right. The theorem is used in construction, navigation, and distance problems on the coordinate plane."
+          },
+          {
+            "topic": "Introduction to Functions",
+            "notes": "A function is a relation in which each input has exactly one output. Functions can be shown with tables, graphs, equations, or mapping diagrams. The domain is the set of inputs, and the range is the set of outputs. Function notation writes f(x) to mean the output when the input is x. The vertical line test checks whether a graph represents a function. Linear functions have a constant rate of change."
+          },
+          {
+            "topic": "Scientific Notation",
+            "notes": "Scientific notation writes very large or very small numbers as a product of a coefficient and a power of 10. The coefficient must be at least 1 and less than 10. For example, 4,500,000 is 4.5 times 10 to the sixth power. A negative exponent means the number is less than 1, such as 3.2 times 10 to the negative fourth. To multiply numbers in scientific notation, multiply coefficients and add exponents. This notation is common in science, astronomy, and computing."
+          }
+        ],
+        "Geography": [
+          {
+            "topic": "United States Regions",
+            "notes": "The United States is often divided into regions such as the Northeast, Midwest, South, and West. Regions share physical features, climate, economy, or culture. The Northeast includes dense cities and early industrial history. The Midwest is known for agriculture and the Great Lakes. The South has a humid climate and a distinct cultural history. The West includes mountains, deserts, and the Pacific Coast, with diverse landscapes and economies."
+          },
+          {
+            "topic": "Agriculture",
+            "notes": "Agriculture is the practice of farming crops and raising livestock. Subsistence farming produces food mainly for the farmer's family, while commercial farming produces goods for sale. Climate, soil, water, and technology determine what can be grown. The Green Revolution introduced high-yield seeds, irrigation, and fertilizers. Agribusiness connects farming to processing, transportation, and markets. Sustainable agriculture aims to protect soil and water while maintaining food production."
+          },
+          {
+            "topic": "Industry and Economy",
+            "notes": "Economic activities are often grouped as primary, secondary, tertiary, and quaternary. Primary activities extract resources, such as mining and farming. Secondary activities manufacture goods from raw materials. Tertiary activities provide services, including retail, transportation, and education. Quaternary activities involve information, research, and technology. Industrial location depends on resources, labor, transportation, and markets."
+          },
+          {
+            "topic": "Environmental Issues",
+            "notes": "Human activity can create environmental issues such as air pollution, water pollution, deforestation, and habitat loss. Burning fossil fuels releases carbon dioxide and contributes to climate change. Deforestation reduces biodiversity and can increase soil erosion. Conservation and recycling help reduce waste and protect ecosystems. Renewable energy sources such as solar and wind produce less pollution than coal and oil. Environmental geography studies how people and natural systems interact."
+          }
+        ]
+      },
+      "9": {
+        "Science": [
+          {
+            "topic": "Cell Biology",
+            "notes": "Cells are the fundamental units of structure and function in living organisms. Prokaryotic cells, such as bacteria, lack a nucleus, while eukaryotic cells have a membrane-bound nucleus. Organelles divide labor inside eukaryotic cells: mitochondria produce ATP, and the endoplasmic reticulum and Golgi apparatus process proteins. The cell membrane is a phospholipid bilayer that is selectively permeable. Mitosis produces two genetically identical daughter cells for growth and repair. The cell cycle is regulated by checkpoints that help prevent uncontrolled division."
+          },
+          {
+            "topic": "Chemical Bonding",
+            "notes": "Atoms bond to achieve more stable electron arrangements. Ionic bonds form when electrons are transferred, creating oppositely charged ions that attract. Covalent bonds form when atoms share electrons, as in water and carbon dioxide. Metallic bonding involves a sea of delocalized electrons among metal atoms. Electronegativity differences help predict whether a bond is nonpolar covalent, polar covalent, or ionic. Lewis structures show valence electrons and bonding pairs."
+          },
+          {
+            "topic": "Newton's Laws",
+            "notes": "Isaac Newton described three laws of motion that explain how forces affect objects. The first law, inertia, says an object remains at rest or in constant velocity unless a net force acts. The second law states that force equals mass times acceleration, F = ma. The third law says that for every action there is an equal and opposite reaction. Mass measures inertia, while weight is the gravitational force on an object. These laws apply to everyday motion, sports, vehicles, and planetary orbits."
+          },
+          {
+            "topic": "Earth's Systems",
+            "notes": "Earth is studied as interacting systems: the geosphere, hydrosphere, atmosphere, and biosphere. The geosphere includes rocks, minerals, and landforms. The hydrosphere includes oceans, rivers, ice, and groundwater. The atmosphere is the layer of gases surrounding Earth and regulates temperature and weather. The biosphere includes all living organisms and the environments they inhabit. Energy from the Sun and Earth's interior drives cycles that connect these systems."
+          }
+        ],
+        "History": [
+          {
+            "topic": "World War I",
+            "notes": "World War I lasted from 1914 to 1918 and involved alliances across Europe and beyond. The assassination of Archduke Franz Ferdinand in Sarajevo triggered the July Crisis. The Allies included Britain, France, Russia, and later the United States, while the Central Powers included Germany, Austria-Hungary, and the Ottoman Empire. Trench warfare on the Western Front caused enormous casualties. New technologies included machine guns, poison gas, tanks, and aircraft. The Treaty of Versailles in 1919 imposed harsh terms on Germany and redrew Europe's map."
+          },
+          {
+            "topic": "Russian Revolution",
+            "notes": "The Russian Revolution of 1917 ended centuries of tsarist rule. Military losses in World War I, food shortages, and inequality weakened Tsar Nicholas II. The February Revolution forced the tsar to abdicate, and a provisional government took power. In October 1917, the Bolsheviks led by Vladimir Lenin seized control. The new government withdrew from World War I and fought a civil war against anti-Bolshevik forces. The revolution led to the creation of the Soviet Union in 1922."
+          },
+          {
+            "topic": "The Great Depression",
+            "notes": "The Great Depression was a worldwide economic crisis that began in 1929. The U.S. stock market crash of October 1929 destroyed wealth and confidence. Banks failed, businesses closed, and unemployment soared during the early 1930s. Dust Bowl droughts worsened hardship for many farmers on the Great Plains. President Franklin D. Roosevelt launched the New Deal to provide relief, recovery, and reform. The depression reshaped government roles in the economy and global politics."
+          },
+          {
+            "topic": "World War II",
+            "notes": "World War II lasted from 1939 to 1945 and became the deadliest conflict in history. Germany invaded Poland on September 1, 1939, prompting Britain and France to declare war. The Axis powers were Germany, Italy, and Japan, while the Allies included Britain, the Soviet Union, the United States, and others. The Holocaust was the systematic murder of six million Jews and millions of other victims by Nazi Germany. The United States entered the war after Japan's attack on Pearl Harbor on December 7, 1941. The war ended in 1945 after Germany's surrender and the atomic bombings of Hiroshima and Nagasaki."
+          }
+        ],
+        "English": [
+          {
+            "topic": "Romeo and Juliet",
+            "notes": "Romeo and Juliet is a tragedy by William Shakespeare about two young lovers from feuding families in Verona. The Montagues and Capulets have an ancient hatred that drives the central conflict. Romeo and Juliet marry in secret with help from Friar Laurence. A series of misunderstandings and impulsive choices leads to both deaths. The play explores love, fate, family loyalty, and the cost of hatred. Shakespeare uses poetic language, including sonnets and dramatic irony, to heighten emotion."
+          },
+          {
+            "topic": "Literary Analysis",
+            "notes": "Literary analysis examines how a text creates meaning through language, structure, and context. Analysts identify claims about theme, character, or technique and support them with textual evidence. Devices such as symbolism, irony, imagery, and tone are tools, not ends in themselves. A strong analysis explains how evidence supports an interpretation. Context, including historical and biographical information, can deepen understanding without replacing close reading. Quotations should be introduced, cited, and explained."
+          },
+          {
+            "topic": "Personal Narrative",
+            "notes": "A personal narrative tells a true story from the writer's life with reflection and insight. Effective narratives use a focused moment rather than a broad summary of many events. Sensory details, dialogue, and pacing help readers experience the scene. Reflection explains why the event mattered and what the writer learned. Structure can be chronological or begin in the middle of the action. Voice should sound authentic while remaining clear and purposeful."
+          },
+          {
+            "topic": "Grammar and Syntax",
+            "notes": "Grammar is the system of rules for forming words and sentences, and syntax is the arrangement of words in sentences. A complete sentence needs a subject and a predicate and expresses a complete thought. Phrases and clauses add detail; independent clauses can stand alone, while dependent clauses cannot. Common errors include fragments, run-ons, and subject-verb disagreement. Punctuation such as commas, semicolons, and apostrophes clarifies meaning. Strong syntax improves clarity, rhythm, and emphasis in writing."
+          }
+        ],
+        "Math/CS": [
+          {
+            "topic": "Quadratic Functions",
+            "notes": "A quadratic function has the form f(x) = ax^2 + bx + c, where a is not zero. Its graph is a parabola that opens upward if a is positive and downward if a is negative. The vertex is the highest or lowest point of the parabola. Quadratic equations can be solved by factoring, completing the square, or the quadratic formula. The discriminant b^2 - 4ac tells how many real solutions exist. Quadratics model projectile motion, area problems, and many optimization situations."
+          },
+          {
+            "topic": "Systems of Equations",
+            "notes": "A system of equations is a set of two or more equations with the same variables. A solution is an ordered pair that satisfies every equation in the system. Graphically, the solution is the intersection point of the lines. Substitution replaces one variable with an equivalent expression from another equation. Elimination adds or subtracts equations to cancel a variable. Systems can have one solution, no solution, or infinitely many solutions."
+          },
+          {
+            "topic": "Exponents and Radicals",
+            "notes": "An exponent shows how many times a base is multiplied by itself. Product, quotient, and power rules simplify expressions with the same base. A negative exponent means a reciprocal, and a zero exponent equals 1 for a nonzero base. A radical expression uses a root, such as a square root. Simplifying radicals means removing perfect-square factors from under the radical. Rational exponents connect powers and roots, such as x to the one-half power equaling the square root of x."
+          },
+          {
+            "topic": "Introduction to Python",
+            "notes": "Python is a high-level programming language known for readable syntax. Programs use variables to store values and functions to organize reusable code. Common data types include integers, floats, strings, lists, and booleans. Conditional statements such as if and else control decisions, while loops repeat actions. Indentation defines code blocks in Python. Input, processing, and output form the basic structure of many beginner programs."
+          }
+        ],
+        "Geography": [
+          {
+            "topic": "Physical Geography",
+            "notes": "Physical geography studies Earth's natural features and processes. It includes landforms, climate, soils, vegetation, and water systems. Geographers use spatial thinking to ask where things are and why they are there. Physical processes such as erosion, weathering, and plate movement shape landscapes. Climate and topography influence ecosystems and human settlement. Maps, satellite images, and field observations are key tools in physical geography."
+          },
+          {
+            "topic": "Tectonic Landforms",
+            "notes": "Tectonic processes create major landforms such as mountain ranges, rift valleys, and ocean trenches. The Himalayas formed from the collision of the Indian and Eurasian plates. Mid-ocean ridges form where plates diverge and magma rises. Subduction zones create deep trenches and volcanic arcs, such as the Andes. Earthquakes are common along plate boundaries where stress is released. Understanding tectonic landforms helps explain hazards and the distribution of resources."
+          },
+          {
+            "topic": "Biomes",
+            "notes": "A biome is a large region with characteristic climate, plants, and animals. Major biomes include tropical rainforest, savanna, desert, temperate forest, grassland, taiga, and tundra. Temperature and precipitation are the main factors that determine biome type. Tropical rainforests near the equator have high biodiversity and heavy rainfall. Deserts receive little precipitation and support specially adapted organisms. Human activity can alter biomes through deforestation, agriculture, and climate change."
+          },
+          {
+            "topic": "The Water Cycle",
+            "notes": "The water cycle, or hydrologic cycle, describes the continuous movement of water on Earth. Evaporation changes liquid water into vapor, and transpiration releases water from plants. Condensation forms clouds when water vapor cools. Precipitation returns water to Earth as rain, snow, sleet, or hail. Runoff and infiltration move water into rivers, lakes, and groundwater. The water cycle distributes fresh water and connects weather, climate, and ecosystems."
+          }
+        ]
+      },
+      "10": {
+        "Science": [
+          {
+            "topic": "Photosynthesis and Respiration",
+            "notes": "Photosynthesis converts light energy into chemical energy stored in glucose. In plants, it occurs mainly in chloroplasts and uses carbon dioxide and water, releasing oxygen. The simplified equation is 6CO2 + 6H2O + light energy → C6H12O6 + 6O2. Cellular respiration breaks down glucose to release usable energy as ATP. Aerobic respiration requires oxygen and produces carbon dioxide and water. Photosynthesis and respiration form a cycle that moves energy and matter through ecosystems."
+          },
+          {
+            "topic": "Stoichiometry",
+            "notes": "Stoichiometry uses balanced chemical equations to relate amounts of reactants and products. The mole is the SI unit for amount of substance and equals 6.022 times 10 to the 23rd particles. Molar mass converts between grams and moles. Coefficients in a balanced equation give mole ratios. Limiting reactants determine how much product can form. Percent yield compares actual yield to theoretical yield and measures reaction efficiency."
+          },
+          {
+            "topic": "Waves and Sound",
+            "notes": "A wave transfers energy without transferring matter overall. Transverse waves vibrate perpendicular to the direction of travel, while longitudinal waves vibrate parallel to it. Wavelength is the distance between corresponding points, and frequency is the number of cycles per second, measured in hertz. Wave speed equals frequency times wavelength. Sound is a longitudinal mechanical wave that requires a medium. Pitch depends mainly on frequency, and loudness depends mainly on amplitude."
+          },
+          {
+            "topic": "Climate Systems",
+            "notes": "Climate systems involve long-term interactions among the atmosphere, oceans, ice, land, and living things. Greenhouse gases such as carbon dioxide and methane trap heat in the atmosphere. Ocean currents redistribute heat around the planet and influence regional climates. Ice sheets and glaciers reflect sunlight and store fresh water. Feedback loops can amplify or dampen climate changes. Scientists use ice cores, tree rings, and climate models to study past and future climate."
+          }
+        ],
+        "History": [
+          {
+            "topic": "The Cold War",
+            "notes": "The Cold War was a period of political and military tension between the United States and the Soviet Union after World War II. It lasted roughly from 1947 to 1991 without direct full-scale war between the superpowers. Containment was the U.S. policy of limiting the spread of communism. Key events included the Berlin Airlift, the Korean War, the Cuban Missile Crisis of 1962, and the arms race. NATO and the Warsaw Pact formalized opposing alliances. The Cold War ended as the Soviet Union dissolved in 1991."
+          },
+          {
+            "topic": "Civil Rights Movement",
+            "notes": "The Civil Rights Movement sought equal rights for African Americans and challenged segregation. In 1954, Brown v. Board of Education ruled that segregated public schools were unconstitutional. Rosa Parks's arrest in 1955 sparked the Montgomery Bus Boycott. Martin Luther King Jr. advocated nonviolent protest and delivered the I Have a Dream speech in 1963. The Civil Rights Act of 1964 banned discrimination in public accommodations and employment. The Voting Rights Act of 1965 protected voting rights against discriminatory practices."
+          },
+          {
+            "topic": "Decolonization",
+            "notes": "Decolonization was the process by which colonies gained independence, especially after World War II. Weakened European empires, nationalist movements, and Cold War pressures accelerated independence. India gained independence from Britain in 1947 under leaders including Mahatma Gandhi and Jawaharlal Nehru. Many African nations became independent in the 1950s and 1960s. Newly independent states faced challenges of nation-building, borders, and economic development. Decolonization reshaped global politics and the United Nations."
+          },
+          {
+            "topic": "The Vietnam War",
+            "notes": "The Vietnam War was a Cold War conflict between communist North Vietnam and South Vietnam, with major U.S. involvement. After French defeat at Dien Bien Phu in 1954, Vietnam was divided at the 17th parallel. The United States escalated troop levels in the 1960s to prevent a communist victory. Guerrilla warfare, difficult terrain, and political opposition at home made the war controversial. The Tet Offensive in 1968 shifted American public opinion. U.S. combat forces withdrew, and Saigon fell in 1975, unifying Vietnam under communist rule."
+          }
+        ],
+        "English": [
+          {
+            "topic": "Lord of the Flies",
+            "notes": "Lord of the Flies is a 1954 novel by William Golding about boys stranded on an island after a plane crash. Ralph tries to maintain order, while Jack embraces hunting and power. The conch shell symbolizes democratic authority and civilized discussion. Piggy represents intellect and reason, and Simon represents spiritual insight. The Lord of the Flies is a pig's head that becomes a symbol of the boys' inner savagery. The novel explores civilization, fear, leadership, and the darkness in human nature."
+          },
+          {
+            "topic": "Persuasive Essay",
+            "notes": "A persuasive essay argues for a position and seeks to convince the reader. It begins with a clear claim and organizes reasons in a logical order. Evidence may include facts, statistics, examples, and expert testimony. Writers address audience values and possible objections. Tone should be confident and respectful rather than purely emotional. A strong conclusion reinforces the claim and may call the reader to think or act."
+          },
+          {
+            "topic": "Poetry Analysis",
+            "notes": "Poetry analysis examines how form and language create meaning. Readers consider speaker, situation, diction, imagery, and tone. Structure includes stanza pattern, line length, rhyme, and meter. Figurative language such as metaphor and symbolism often carries the poem's deeper idea. Sound devices can reinforce mood or emphasis. A complete analysis connects specific evidence to an interpretation of theme or effect."
+          },
+          {
+            "topic": "Vocabulary in Context",
+            "notes": "Vocabulary in context means determining a word's meaning from surrounding clues. Context clues include definitions, synonyms, antonyms, examples, and general tone. Prefixes, suffixes, and roots can also reveal meaning, such as bio meaning life. Multiple-meaning words require attention to the sentence and subject. Academic vocabulary appears across disciplines and supports precise reading and writing. Learning words in context is more effective than memorizing isolated definitions."
+          }
+        ],
+        "Math/CS": [
+          {
+            "topic": "Geometric Proofs",
+            "notes": "A geometric proof uses definitions, postulates, and theorems to show that a statement is true. Two-column proofs list statements and corresponding reasons. Congruent triangles have equal corresponding sides and angles. Triangle congruence can be proven with SSS, SAS, ASA, AAS, or HL for right triangles. Parallel lines cut by a transversal create equal corresponding and alternate interior angles. Proofs develop logical reasoning and precise mathematical communication."
+          },
+          {
+            "topic": "Trigonometry Basics",
+            "notes": "Trigonometry studies relationships between angles and side lengths in triangles. In a right triangle, sine is opposite over hypotenuse, cosine is adjacent over hypotenuse, and tangent is opposite over adjacent. These ratios are remembered as SOH-CAH-TOA. Special right triangles include 45-45-90 and 30-60-90. Inverse trigonometric functions find angle measures from side ratios. Trigonometry is used in surveying, navigation, physics, and engineering."
+          },
+          {
+            "topic": "Algorithms",
+            "notes": "An algorithm is a finite sequence of clear steps that solves a problem or completes a task. Good algorithms are correct, efficient, and unambiguous. Flowcharts and pseudocode can describe algorithms before coding. Searching algorithms find data, and sorting algorithms arrange data in order. Efficiency is often described by how runtime grows as input size grows. Algorithms are the foundation of computer science and everyday problem solving."
+          },
+          {
+            "topic": "Data Representation",
+            "notes": "Computers represent all data using binary, a base-2 system of 0s and 1s. A bit is a single binary digit, and a byte is 8 bits. Binary numbers can be converted to decimal by place values that are powers of 2. Text can be encoded with systems such as ASCII or Unicode. Images are stored as pixels with color values, and sound is sampled over time. Understanding data representation explains storage, compression, and digital media."
+          }
+        ],
+        "Geography": [
+          {
+            "topic": "Economic Geography",
+            "notes": "Economic geography studies how economic activities are distributed across space. Location, resources, labor, and transportation influence where industries develop. Core regions often have advanced economies, while peripheral regions may depend on resource extraction. Gross domestic product measures the value of goods and services produced in a country. Informal economies and unpaid labor are also important in many places. Globalization has linked local economies to worldwide markets."
+          },
+          {
+            "topic": "Globalization",
+            "notes": "Globalization is the increasing interconnection of economies, cultures, and politics worldwide. Advances in transportation, communication, and trade agreements have accelerated globalization. Multinational corporations operate across borders and influence production networks. Cultural globalization spreads media, food, fashion, and ideas. Critics argue that globalization can increase inequality and weaken local traditions. Supporters emphasize growth, innovation, and cultural exchange."
+          },
+          {
+            "topic": "Development",
+            "notes": "Development refers to improvements in living standards, health, education, and economic opportunity. The Human Development Index combines life expectancy, education, and income. More developed countries generally have higher incomes and stronger infrastructure. Less developed countries often face poverty, limited healthcare, and rapid population growth. Sustainable development aims to meet present needs without harming future generations. Development patterns vary widely within and between countries."
+          },
+          {
+            "topic": "Trade Routes",
+            "notes": "Trade routes are paths that connect producers and markets across land and sea. Historical routes such as the Silk Road and Indian Ocean networks exchanged goods, religions, and technologies. Modern trade depends on shipping lanes, ports, railroads, highways, and air routes. The Suez Canal and Panama Canal shorten major ocean voyages. Trade routes shape city growth, cultural contact, and geopolitical strategy. Control of key routes has long influenced wealth and power."
+          }
+        ]
+      },
+      "11": {
+        "Science": [
+          {
+            "topic": "DNA and Protein Synthesis",
+            "notes": "DNA is a double helix made of nucleotides with bases adenine, thymine, cytosine, and guanine. Adenine pairs with thymine, and cytosine pairs with guanine. During replication, DNA polymerase builds new strands using complementary base pairing. Transcription copies a gene's DNA sequence into messenger RNA. Translation occurs at the ribosome, where codons of three bases specify amino acids. Proteins fold into structures that carry out most cellular functions."
+          },
+          {
+            "topic": "Equilibrium and Acids",
+            "notes": "Chemical equilibrium occurs when forward and reverse reaction rates are equal and concentrations remain constant. Le Chatelier's principle predicts how a system responds to changes in concentration, pressure, or temperature. Acids donate hydrogen ions, while bases accept them, according to the Bronsted-Lowry definition. pH measures acidity on a scale where 7 is neutral, below 7 is acidic, and above 7 is basic. Strong acids ionize completely, while weak acids ionize only partially. Buffers resist pH changes and are vital in living systems."
+          },
+          {
+            "topic": "Electromagnetism",
+            "notes": "Electromagnetism unites electric and magnetic phenomena. A changing magnetic field can induce an electric current, as described by Faraday's law. Electric motors convert electrical energy into mechanical energy, while generators do the reverse. Maxwell's equations describe how electric and magnetic fields interact and produce electromagnetic waves. Electromagnetic waves include radio, microwaves, infrared, visible light, ultraviolet, X-rays, and gamma rays. These principles power communication, medical imaging, and modern electronics."
+          },
+          {
+            "topic": "Astronomy",
+            "notes": "Astronomy studies stars, planets, galaxies, and the universe. Stars produce energy through nuclear fusion, mainly converting hydrogen into helium. A star's life cycle depends on its mass and may end as a white dwarf, neutron star, or black hole. The Milky Way is the galaxy that contains our solar system. Edwin Hubble showed that distant galaxies are moving away, supporting an expanding universe. Telescopes across the electromagnetic spectrum reveal objects invisible to the naked eye."
+          }
+        ],
+        "History": [
+          {
+            "topic": "Industrial Revolution",
+            "notes": "The Industrial Revolution began in Britain in the late 1700s and transformed production from hand labor to machine manufacturing. Key inventions included the spinning jenny, power loom, and improved steam engine associated with James Watt. Factories concentrated workers and machines in one place and changed daily life. Coal, iron, and later steel fueled industrial growth. Urbanization increased as people moved to factory towns. The revolution raised productivity but also created harsh working conditions and labor movements."
+          },
+          {
+            "topic": "Imperialism",
+            "notes": "Imperialism is the extension of a nation's power over other lands through political, economic, or military control. In the 1800s and early 1900s, European powers colonized much of Africa and Asia. Motives included resources, markets, nationalism, and strategic advantage. The Berlin Conference of 1884-1885 set rules for European claims in Africa without African representation. Colonial rule disrupted local societies and economies. Resistance movements later challenged imperial control and contributed to independence struggles."
+          },
+          {
+            "topic": "Progressive Era",
+            "notes": "The Progressive Era in the United States, roughly 1890 to 1920, sought reforms to address industrial problems. Reformers targeted corruption, unsafe workplaces, child labor, and urban poverty. Muckraking journalists exposed abuses, such as Upton Sinclair's The Jungle on the meatpacking industry. Women suffragists campaigned for voting rights, achieved nationally with the 19th Amendment in 1920. Presidents Theodore Roosevelt and Woodrow Wilson supported antitrust and regulatory reforms. Progressivism expanded the role of government in protecting public welfare."
+          },
+          {
+            "topic": "The Gilded Age",
+            "notes": "The Gilded Age, from the 1870s to about 1900, was a period of rapid industrial growth and stark inequality in the United States. Industrialists such as Andrew Carnegie and John D. Rockefeller built huge fortunes in steel and oil. Political machines and corruption were common in many cities. Immigrants arrived in large numbers and often lived in crowded tenements. Labor unions formed to demand better wages and hours. Mark Twain and Charles Dudley Warner coined the term Gilded Age to describe glitter covering social problems."
+          }
+        ],
+        "English": [
+          {
+            "topic": "American Literature",
+            "notes": "American literature reflects the nation's history, diversity, and changing ideals. Early writers included Puritan authors and Enlightenment figures such as Benjamin Franklin. The 19th century produced Romantic and Transcendentalist voices, including Emerson, Thoreau, Hawthorne, and Whitman. Realism and naturalism later examined everyday life and social forces. The Harlem Renaissance celebrated African American art and literature in the 1920s. Modern and contemporary American literature explores identity, inequality, and the American Dream."
+          },
+          {
+            "topic": "The Great Gatsby",
+            "notes": "The Great Gatsby is a 1925 novel by F. Scott Fitzgerald set in the Jazz Age. Nick Carraway narrates the story of his mysterious neighbor Jay Gatsby and Gatsby's love for Daisy Buchanan. The green light symbolizes Gatsby's hope and the elusive American Dream. The valley of ashes represents moral and social decay. Fitzgerald critiques wealth, class, and illusion in 1920s America. The novel's spare style and symbolism make it a landmark of modernist literature."
+          },
+          {
+            "topic": "Rhetorical Appeals",
+            "notes": "Rhetorical appeals are strategies writers and speakers use to persuade an audience. Ethos establishes credibility through expertise, fairness, and character. Pathos engages emotions such as hope, fear, pride, or compassion. Logos relies on reasoning, evidence, statistics, and logical structure. Effective rhetoric usually combines all three appeals rather than relying on one. Analyzing appeals reveals how arguments are constructed and where they may be manipulative."
+          },
+          {
+            "topic": "Research Paper",
+            "notes": "A research paper develops an original thesis using scholarly evidence and analysis. The process includes choosing a topic, asking a research question, gathering sources, and outlining. Academic sources should be evaluated for authority, currency, and relevance. Quotations and paraphrases must be cited in a consistent style such as MLA or APA. Counterarguments strengthen credibility when addressed fairly. Revision focuses on argument, organization, evidence, and clarity."
+          }
+        ],
+        "Math/CS": [
+          {
+            "topic": "Functions in Algebra 2",
+            "notes": "Algebra 2 studies families of functions, including linear, quadratic, polynomial, exponential, logarithmic, and rational functions. Function transformations shift, stretch, compress, or reflect graphs. Exponential functions model growth and decay with a constant percent rate. Logarithmic functions are inverses of exponential functions. Rational functions may have asymptotes where the graph approaches but does not cross a line. Understanding function behavior is essential for modeling real-world change."
+          },
+          {
+            "topic": "Sequences and Series",
+            "notes": "A sequence is an ordered list of numbers following a pattern. An arithmetic sequence has a common difference between terms. A geometric sequence has a common ratio between terms. A series is the sum of the terms of a sequence. Finite arithmetic and geometric series have closed formulas for their sums. Infinite geometric series converge when the absolute value of the common ratio is less than 1."
+          },
+          {
+            "topic": "Statistics",
+            "notes": "Statistics involves collecting, analyzing, interpreting, and presenting data. Measures of center include mean, median, and mode. Measures of spread include range, variance, and standard deviation. A normal distribution is symmetric and bell-shaped, with many values near the mean. Scatter plots and correlation describe relationships between two quantitative variables. Sampling methods and bias affect whether conclusions can be generalized to a population."
+          },
+          {
+            "topic": "Object-Oriented Basics",
+            "notes": "Object-oriented programming organizes software around objects that combine data and behavior. A class is a blueprint, and an object is an instance of a class. Attributes store an object's state, and methods define what it can do. Encapsulation hides internal details and exposes a controlled interface. Inheritance allows a new class to reuse and extend an existing class. These ideas help programmers build modular, maintainable software."
+          }
+        ],
+        "Geography": [
+          {
+            "topic": "Political Geography",
+            "notes": "Political geography studies how political power is organized across space. States have defined territory, population, government, and sovereignty. Boundaries can be physical, such as rivers or mountains, or geometric, such as lines of latitude. Centripetal forces unite a state, while centrifugal forces divide it. Capitals, electoral districts, and administrative regions show how power is spatially arranged. Political geography helps explain conflict, cooperation, and national identity."
+          },
+          {
+            "topic": "Borders and Boundaries",
+            "notes": "Borders mark the limits of political control, while boundaries can also be cultural or economic. Some borders are open and encourage exchange, while others are heavily fortified. Disputes arise when groups disagree about where a border should lie. The Berlin Conference created many African borders that ignored ethnic and cultural regions. Maritime boundaries determine rights to fishing and offshore resources. Borders affect migration, trade, security, and daily life."
+          },
+          {
+            "topic": "Geopolitics",
+            "notes": "Geopolitics examines how geography influences international power and strategy. Location, resources, chokepoints, and population shape a state's opportunities and vulnerabilities. Control of oil, water, and shipping lanes has major strategic value. Alliances, spheres of influence, and buffer states are geopolitical tools. Heartland and rimland theories historically linked geography to global power. Modern geopolitics also includes cyber space, climate, and economic interdependence."
+          },
+          {
+            "topic": "Urban Planning",
+            "notes": "Urban planning designs and regulates the growth of cities and towns. Planners consider housing, transportation, parks, utilities, and economic development. Zoning separates or mixes land uses such as residential, commercial, and industrial. Sustainable planning promotes walkability, public transit, and green space. Poor planning can worsen sprawl, segregation, and environmental harm. Community input and data help planners balance growth with quality of life."
+          }
+        ]
+      },
+      "12": {
+        "Science": [
+          {
+            "topic": "Evolution and Ecology",
+            "notes": "Ecology studies interactions among organisms and their environments, while evolution explains how populations change over time. Natural selection, genetic drift, gene flow, and mutation drive evolutionary change. Hardy-Weinberg equilibrium describes a population that is not evolving. Ecosystems cycle nutrients and transfer energy through food webs. Biodiversity supports ecosystem stability and resilience. Human impacts such as habitat destruction and climate change can accelerate extinction and disrupt ecological balance."
+          },
+          {
+            "topic": "Organic Chemistry",
+            "notes": "Organic chemistry studies carbon-containing compounds, which form the basis of living organisms and many materials. Carbon can form four covalent bonds and create chains, branches, and rings. Hydrocarbons contain only carbon and hydrogen and include alkanes, alkenes, and alkynes. Functional groups such as hydroxyl, carbonyl, carboxyl, and amino groups determine chemical behavior. Isomers have the same molecular formula but different structures. Organic reactions include substitution, addition, elimination, and polymerization."
+          },
+          {
+            "topic": "Modern Physics",
+            "notes": "Modern physics includes relativity and quantum theory, which transformed understanding of space, time, and matter. Einstein's special relativity, published in 1905, showed that measurements of time and space depend on relative motion. Mass and energy are related by E = mc^2. Quantum theory describes energy in discrete packets and the wave-particle nature of light and matter. Heisenberg's uncertainty principle limits simultaneous knowledge of position and momentum. These ideas underpin nuclear energy, semiconductors, lasers, and modern electronics."
+          },
+          {
+            "topic": "Environmental Science",
+            "notes": "Environmental science studies interactions between humans and natural systems using biology, chemistry, geology, and social science. Major issues include climate change, pollution, resource depletion, and biodiversity loss. The carbon cycle links fossil fuel combustion to atmospheric carbon dioxide. Sustainability seeks long-term balance among environmental health, economic needs, and social equity. Environmental policy uses regulation, conservation, and technology to reduce harm. Scientific evidence and systems thinking are essential for evaluating environmental solutions."
+          }
+        ],
+        "History": [
+          {
+            "topic": "Globalization",
+            "notes": "Modern globalization intensified after World War II through trade institutions, technology, and multinational business. Organizations such as the World Trade Organization promote rules for international commerce. Container shipping and the internet reduced the cost of moving goods and information. Globalization created economic growth and cultural exchange but also outsourcing and inequality debates. Financial crises can spread quickly across interconnected markets. Historians study globalization as both an economic process and a cultural transformation."
+          },
+          {
+            "topic": "Contemporary Conflicts",
+            "notes": "Contemporary conflicts often involve ethnic, religious, territorial, or ideological disputes rather than only traditional state wars. Civil wars, terrorism, and regional rivalries have shaped the late 20th and early 21st centuries. International organizations and peacekeeping missions attempt to reduce violence. Resource competition and failed states can prolong instability. Media coverage and global public opinion now influence how conflicts are understood. Studying these conflicts requires attention to history, geography, and human rights."
+          },
+          {
+            "topic": "U.S. Foreign Policy",
+            "notes": "U.S. foreign policy is the strategy guiding relations with other nations. After World War II, containment of communism shaped alliances, aid, and military commitments. Diplomacy, trade, sanctions, and defense agreements are major tools of policy. The United Nations, NATO, and bilateral treaties structure international cooperation. Debates continue over intervention, human rights, national interest, and multilateral action. Foreign policy decisions affect security, economics, and America's global role."
+          },
+          {
+            "topic": "Human Rights",
+            "notes": "Human rights are basic rights and freedoms that belong to all people. The Universal Declaration of Human Rights was adopted by the United Nations in 1948. It affirms rights to life, liberty, equality, education, and freedom from torture. Human rights movements have challenged slavery, colonialism, apartheid, and discrimination. Nongovernmental organizations document abuses and advocate for victims. Enforcement remains uneven, but human rights standards shape international law and public debate."
+          }
+        ],
+        "English": [
+          {
+            "topic": "Hamlet",
+            "notes": "Hamlet is a tragedy by William Shakespeare about the prince of Denmark seeking truth and justice after his father's death. The ghost tells Hamlet that Claudius murdered King Hamlet and married Gertrude. Hamlet's famous soliloquies explore doubt, mortality, and action, including To be or not to be. Ophelia's tragedy reflects the play's themes of madness and powerlessness. The play examines revenge, corruption, appearance versus reality, and the difficulty of moral certainty. Hamlet remains one of the most studied works in English literature."
+          },
+          {
+            "topic": "British Literature",
+            "notes": "British literature spans Old English epics, medieval romance, Renaissance drama, and modern novels. Beowulf is a foundational Old English heroic poem. Chaucer's Canterbury Tales portrays medieval society through pilgrimage stories. The Renaissance produced Shakespeare and metaphysical poetry. The 18th and 19th centuries developed the novel through writers such as Austen, Dickens, and the Brontes. Modern British literature includes modernist experiments and postcolonial voices."
+          },
+          {
+            "topic": "Synthesis Essay",
+            "notes": "A synthesis essay combines ideas from multiple sources to support an original argument. Writers must understand each source, identify relationships among sources, and develop a clear thesis. Sources may agree, disagree, or qualify one another. Effective synthesis does more than summarize; it uses evidence to build a new interpretation. Attribution and citation show which ideas come from which sources. Organization should follow the argument, not the order of the source packet."
+          },
+          {
+            "topic": "Critical Theory Introduction",
+            "notes": "Critical theory offers lenses for interpreting literature beyond plot summary. Feminist criticism examines gender roles and power. Marxist criticism focuses on class, labor, and economic structures. Psychoanalytic criticism explores unconscious motives and symbols. Postcolonial criticism studies empire, identity, and cultural domination. Using a critical lens can reveal assumptions in a text and in the reader's own perspective."
+          }
+        ],
+        "Math/CS": [
+          {
+            "topic": "Precalculus",
+            "notes": "Precalculus prepares students for calculus by deepening work with functions, trigonometry, and analytic geometry. Students analyze polynomial, rational, exponential, logarithmic, and trigonometric functions. The unit circle extends trigonometric ratios to all angles. Polar coordinates and vectors provide alternative ways to describe position. Limits are introduced informally as values a function approaches. Precalculus emphasizes modeling, graph behavior, and algebraic fluency."
+          },
+          {
+            "topic": "Introduction to Limits",
+            "notes": "A limit describes the value a function approaches as the input approaches a certain number. Limits can be evaluated from tables, graphs, and algebraic simplification. One-sided limits consider approach from the left or the right. A function is continuous at a point if the limit equals the function value there. Limits are the foundation of derivatives and integrals in calculus. Indeterminate forms such as 0/0 often require factoring or other techniques."
+          },
+          {
+            "topic": "Discrete Mathematics",
+            "notes": "Discrete mathematics studies distinct, countable structures rather than continuous change. Core topics include logic, sets, functions, combinatorics, graph theory, and number theory. Boolean logic uses true and false values and operations such as AND, OR, and NOT. Combinatorics counts arrangements and selections. Graphs model networks with vertices and edges. Discrete math is essential for computer science, cryptography, and algorithm design."
+          },
+          {
+            "topic": "Cybersecurity Basics",
+            "notes": "Cybersecurity protects systems, networks, and data from unauthorized access, damage, or theft. Common threats include malware, phishing, password attacks, and denial-of-service attacks. Strong authentication, software updates, and encryption reduce risk. The CIA triad stands for confidentiality, integrity, and availability. Social engineering manipulates people rather than only technical systems. Good security practices are essential for individuals, businesses, and governments."
+          }
+        ],
+        "Geography": [
+          {
+            "topic": "GIS and Remote Sensing",
+            "notes": "Geographic information systems, or GIS, store, analyze, and display spatial data in layers. GIS can combine roads, population, elevation, and land use on one map. Remote sensing collects information about Earth from satellites or aircraft without direct contact. Satellite imagery helps monitor weather, crops, deforestation, and urban growth. GPS provides precise location data used by GIS applications. These technologies support planning, disaster response, environmental science, and navigation."
+          },
+          {
+            "topic": "Climate Change",
+            "notes": "Climate change refers to long-term shifts in temperature, precipitation, and weather patterns. Human activities, especially burning fossil fuels, have increased greenhouse gas concentrations since the Industrial Revolution. Effects include rising sea levels, melting ice, stronger heat waves, and changing ecosystems. Vulnerable regions include low-lying coasts, Arctic communities, and drought-prone agricultural areas. Mitigation reduces emissions, while adaptation prepares societies for impacts already underway. Geographic analysis shows that climate risks are unevenly distributed."
+          },
+          {
+            "topic": "Sustainability",
+            "notes": "Sustainability means meeting present needs without compromising the ability of future generations to meet theirs. It includes environmental protection, economic viability, and social equity. Sustainable practices include renewable energy, efficient water use, recycling, and responsible land management. The United Nations Sustainable Development Goals provide a global framework for action. Cities and countries measure sustainability with indicators such as emissions, biodiversity, and access to services. Geography helps identify where sustainable solutions are most needed and feasible."
+          },
+          {
+            "topic": "Human-Environment Interaction",
+            "notes": "Human-environment interaction examines how people adapt to, modify, and depend on natural systems. Societies adapt through clothing, housing, irrigation, and technology. People modify environments by building dams, clearing forests, and urbanizing land. Dependence includes reliance on water, soil, energy, and ecosystem services. Feedback occurs when environmental changes affect human choices and human actions reshape the environment. This theme is central to understanding hazards, resources, and cultural landscapes."
+          }
+        ]
+      },
+      "College": {
+        "Science": [
+          {
+            "topic": "Molecular Biology",
+            "notes": "Molecular biology studies the molecular basis of biological activity, especially DNA, RNA, and proteins. The central dogma describes information flow from DNA to RNA to protein. Gene expression is regulated by promoters, transcription factors, and epigenetic modifications. Polymerase chain reaction amplifies DNA, and sequencing reveals nucleotide order. CRISPR-Cas systems allow targeted genome editing. Molecular techniques underpin medicine, biotechnology, and evolutionary research."
+          },
+          {
+            "topic": "Thermodynamics",
+            "notes": "Thermodynamics studies energy, heat, work, and the laws that govern them. The first law states that energy is conserved: the change in internal energy equals heat added plus work done on the system. The second law states that the entropy of an isolated system tends to increase. Entropy measures energy dispersal or disorder in a system. Gibbs free energy predicts whether a process is spontaneous at constant temperature and pressure. Thermodynamics applies to engines, chemical reactions, and living cells."
+          },
+          {
+            "topic": "Quantum Mechanics Basics",
+            "notes": "Quantum mechanics describes matter and energy at atomic and subatomic scales. Particles can exhibit wave behavior, and waves can exhibit particle behavior. The Schrodinger equation describes how a quantum wave function evolves. Wave functions are used to calculate probabilities of measurement outcomes. Quantization means certain properties, such as electron energy in atoms, take discrete values. Quantum mechanics explains atomic spectra, chemical bonding, and semiconductor behavior."
+          },
+          {
+            "topic": "Earth System Science",
+            "notes": "Earth system science studies Earth as an integrated set of physical, chemical, biological, and human processes. It examines feedbacks among climate, oceans, ice, ecosystems, and the solid Earth. Carbon, nitrogen, and water cycles connect these components. Human activities now rival some natural forces in shaping the Earth system, a concept associated with the Anthropocene. Models and observations are combined to understand past change and future risk. This interdisciplinary field informs climate policy, hazard planning, and resource management."
+          }
+        ],
+        "History": [
+          {
+            "topic": "Historiography",
+            "notes": "Historiography is the study of how history is written and interpreted. Historians use primary sources, secondary sources, and critical methods to construct arguments about the past. Different schools of thought emphasize politics, economics, culture, gender, or environment. Bias, perspective, and available evidence shape historical narratives. Revisionist history reexamines accepted interpretations in light of new evidence or questions. Understanding historiography helps readers evaluate claims rather than treat history as a fixed list of facts."
+          },
+          {
+            "topic": "The Atlantic World",
+            "notes": "The Atlantic World refers to the interconnected histories of Europe, Africa, and the Americas from the 15th century onward. Exploration, colonization, and trade linked these regions in a vast system of exchange. The Columbian Exchange transferred crops, animals, people, and diseases across the Atlantic. The transatlantic slave trade forcibly transported millions of Africans to the Americas. Atlantic economies were shaped by sugar, silver, tobacco, and later industrial goods. Studying the Atlantic World highlights connection, violence, and cultural transformation."
+          },
+          {
+            "topic": "Comparative Revolutions",
+            "notes": "Comparative history examines revolutions across different societies to identify patterns and differences. The American, French, Haitian, Russian, and Chinese revolutions each challenged existing authority. Common causes include inequality, fiscal crisis, war, and new political ideas. Outcomes varied from constitutional republics to radical social transformation. Violence, leadership, and international context shaped revolutionary success or failure. Comparison helps historians avoid treating any single revolution as the only model of change."
+          },
+          {
+            "topic": "Modern Nation-States",
+            "notes": "The modern nation-state combines territorial sovereignty with the idea of a national community. Nationalism grew in the 18th and 19th centuries and reshaped Europe, the Americas, and later Asia and Africa. State institutions such as armies, schools, censuses, and bureaucracies helped create national identity. Borders, citizenship laws, and official languages defined who belonged. Many conflicts arose where state borders and ethnic or cultural communities did not match. The nation-state remains a central unit of modern politics."
+          }
+        ],
+        "English": [
+          {
+            "topic": "Close Reading",
+            "notes": "Close reading is careful analysis of a text's language, structure, and patterns. Readers examine diction, syntax, imagery, tone, and shifts in meaning. Evidence comes from the text itself rather than unsupported impression. Annotating passages helps track repetition, contrast, and ambiguity. Close reading asks not only what a text says but how it produces effects. This method is foundational in college literary study and critical writing."
+          },
+          {
+            "topic": "Academic Argument",
+            "notes": "Academic argument advances a debatable claim supported by evidence and reasoning. A thesis should be specific, arguable, and responsive to the assignment or scholarly conversation. Writers use sources as evidence, not as substitutes for their own analysis. Counterarguments and limitations should be addressed fairly. Academic tone is precise, formal, and free of unsupported generalization. Strong arguments contribute to an ongoing discussion rather than merely restating facts."
+          },
+          {
+            "topic": "Literary Theory",
+            "notes": "Literary theory provides frameworks for interpreting texts and the practice of reading. Formalism focuses on structure and language within the work. Reader-response theory emphasizes the reader's role in creating meaning. Structuralism and poststructuralism examine systems of signs and the instability of meaning. Feminist, Marxist, psychoanalytic, and postcolonial theories connect literature to power and society. Theory helps critics ask different questions and notice different features of a text."
+          },
+          {
+            "topic": "Composition Process",
+            "notes": "The composition process includes invention, drafting, revision, and editing. Invention generates ideas through reading, brainstorming, and questioning. Drafting turns ideas into organized prose without demanding perfection immediately. Revision rethinks argument, structure, and evidence at a global level. Editing improves sentence clarity, grammar, and style. Reflection on process helps writers transfer skills across academic disciplines."
+          }
+        ],
+        "Math/CS": [
+          {
+            "topic": "Calculus Derivatives",
+            "notes": "A derivative measures the instantaneous rate of change of a function. It is defined as the limit of the difference quotient as the change in input approaches zero. Graphically, the derivative is the slope of the tangent line. Differentiation rules include the power rule, product rule, quotient rule, and chain rule. Derivatives are used to find maxima, minima, velocity, and marginal change. Understanding derivatives is central to calculus and applied mathematics."
+          },
+          {
+            "topic": "Linear Algebra",
+            "notes": "Linear algebra studies vectors, matrices, and linear transformations. Vectors can represent quantities with magnitude and direction or ordered lists of numbers. Matrices organize coefficients and can represent systems of linear equations. Matrix multiplication corresponds to composing linear transformations. Determinants, eigenvalues, and eigenvectors reveal important properties of transformations. Linear algebra is foundational in computer graphics, data science, engineering, and quantum mechanics."
+          },
+          {
+            "topic": "Data Structures",
+            "notes": "A data structure organizes data so it can be stored and accessed efficiently. Arrays store elements in contiguous memory and allow fast index access. Linked lists connect nodes with pointers and support flexible insertion. Stacks follow last-in, first-out order, while queues follow first-in, first-out order. Trees and hash tables support hierarchical data and fast lookup. Choosing the right data structure affects program speed and memory use."
+          },
+          {
+            "topic": "Algorithm Complexity",
+            "notes": "Algorithm complexity describes how resource use grows as input size grows. Big O notation expresses an upper bound on growth, such as O(n), O(n log n), or O(n^2). Time complexity measures operations, while space complexity measures memory. Efficient algorithms matter because large inputs can make slow methods impractical. Comparing complexity helps choose among sorting, searching, and graph algorithms. Complexity analysis is a core skill in computer science."
+          }
+        ],
+        "Geography": [
+          {
+            "topic": "Spatial Analysis",
+            "notes": "Spatial analysis examines patterns, relationships, and processes using location as a key variable. It asks how phenomena are distributed and why they cluster or disperse. Methods include mapping, spatial statistics, buffering, and overlay analysis. Tobler's first law of geography states that near things are more related than distant things. Spatial autocorrelation measures whether nearby values are similar. Spatial analysis is widely used in epidemiology, urban studies, ecology, and planning."
+          },
+          {
+            "topic": "Cultural Geography",
+            "notes": "Cultural geography studies how culture shapes places and how places shape culture. It examines language, religion, identity, landscape, and everyday practices. Cultural landscapes reveal human values through architecture, land use, and symbols. Diffusion, migration, and globalization continually remake cultural patterns. Geographers also study contested spaces and the politics of belonging. Culture is understood as dynamic rather than fixed or uniform."
+          },
+          {
+            "topic": "Economic Development",
+            "notes": "Economic development geography analyzes uneven wealth, industrialization, and quality of life across regions. Theories include modernization, dependency, world-systems, and sustainable development approaches. Core-periphery patterns describe concentrations of capital and power. Indicators such as GDP, literacy, and health outcomes measure development imperfectly. Globalization, trade policy, and local institutions influence development paths. Geographic context helps explain why similar policies produce different results in different places."
+          },
+          {
+            "topic": "Climate Systems",
+            "notes": "College-level climate geography studies the interacting components of the climate system and their spatial patterns. Atmospheric circulation, including Hadley, Ferrel, and polar cells, redistributes heat. Ocean currents and phenomena such as El Nino-Southern Oscillation affect global weather. Climate classification systems, such as Koppen, group regions by temperature and precipitation. Paleoclimate records show that Earth's climate has changed naturally, while recent warming is strongly linked to human emissions. Spatial analysis reveals regional vulnerability and climate justice concerns."
+          }
+        ]
+      }
+    };
+
     const STORAGE_SETS = "autoQuizzer.sets";
     const STORAGE_THEME = "autoQuizzer.theme";
     const MAX_SETS = 5;
 
+    const notesPanel = document.getElementById("notesPanel");
     const notesEl = document.getElementById("notes");
+    const gradeEl = document.getElementById("gradeSelect");
+    const subjectEl = document.getElementById("subjectSelect");
+    const topicEl = document.getElementById("topicSelect");
+    const clearNotesBtn = document.getElementById("clearNotesBtn");
     const difficultyEl = document.getElementById("difficulty");
     const difficultyLabel = document.getElementById("difficultyLabel");
     const generateBtn = document.getElementById("generateBtn");
@@ -646,6 +1452,7 @@
     const setListEl = document.getElementById("setList");
     const emptySetsEl = document.getElementById("emptySets");
     const themeToggle = document.getElementById("themeToggle");
+    const editNotesBtn = document.getElementById("editNotesBtn");
     const scanBtn = document.getElementById("scanBtn");
     const photoInput = document.getElementById("photoInput");
     const ocrStatus = document.getElementById("ocrStatus");
@@ -668,6 +1475,54 @@
     let timerSeconds = 0;
     let timerPaused = false;
     let timerRunning = false;
+
+
+    function gradeLabel(grade) {
+      return grade === "College" ? "College" : `Grade ${grade}`;
+    }
+
+    function selectedTopicItem() {
+      const grade = gradeEl.value;
+      const subject = subjectEl.value;
+      const topic = topicEl.value;
+      if (!grade || !subject || !topic || !CURRICULUM[grade] || !CURRICULUM[grade][subject]) return null;
+      return CURRICULUM[grade][subject].find((item) => item.topic === topic) || null;
+    }
+
+    function selectionLabel() {
+      const item = selectedTopicItem();
+      if (!item) return "";
+      return `${gradeLabel(gradeEl.value)} · ${subjectEl.value} · ${item.topic}`;
+    }
+
+    function refreshTopics() {
+      const grade = gradeEl.value;
+      const subject = subjectEl.value;
+      topicEl.innerHTML = "";
+      const placeholder = document.createElement("option");
+      placeholder.value = "";
+      placeholder.textContent = "Select topic";
+      topicEl.appendChild(placeholder);
+      const items = grade && subject && CURRICULUM[grade] ? (CURRICULUM[grade][subject] || []) : [];
+      items.forEach((item) => {
+        const option = document.createElement("option");
+        option.value = item.topic;
+        option.textContent = item.topic;
+        topicEl.appendChild(option);
+      });
+      topicEl.disabled = items.length === 0;
+    }
+
+    function applyTopicNotes() {
+      const item = selectedTopicItem();
+      if (!item) return;
+      notesEl.value = item.notes;
+    }
+
+    function clearNotes() {
+      notesEl.value = "";
+      notesEl.focus();
+    }
 
     function currentDifficulty() {
       return DIFFICULTIES[Number(difficultyEl.value)] || DIFFICULTIES[1];
@@ -946,6 +1801,12 @@
       renderTimer();
     }
 
+    function showNotesPanel() {
+      notesPanel.classList.remove("hidden");
+      notesPanel.scrollIntoView({ behavior: "smooth", block: "start" });
+      notesEl.focus();
+    }
+
     function generateQuiz(sourceText, persist) {
       const text = sourceText.replace(/\s+$/g, "");
       if (!text.trim()) {
@@ -971,6 +1832,7 @@
       scoreBox.textContent = "";
       retryBtn.disabled = true;
       quizPanel.classList.remove("hidden");
+      notesPanel.classList.add("hidden");
       renderPassage();
       updateBlankCount();
       if (persist) saveStudySet(text, Number(difficultyEl.value));
@@ -1143,9 +2005,11 @@
           return;
         }
 
+        const label = selectionLabel();
+        const block = label ? `${label}\n${extracted}` : extracted;
         notesEl.value = notesEl.value.trim()
-          ? `${notesEl.value.trim()}\n\n${extracted}`
-          : extracted;
+          ? `${notesEl.value.trim()}\n\n${block}`
+          : block;
         setOcrStatus("Scan complete. Review the extracted notes below.");
       } catch (error) {
         setOcrStatus("Could not read that image. Try another photo or screenshot.");
@@ -1176,9 +2040,19 @@
       setOcrStatus("");
     });
     timerPauseBtn.addEventListener("click", toggleTimerPause);
+    editNotesBtn.addEventListener("click", showNotesPanel);
+    gradeEl.addEventListener("change", () => {
+      refreshTopics();
+    });
+    subjectEl.addEventListener("change", () => {
+      refreshTopics();
+    });
+    topicEl.addEventListener("change", applyTopicNotes);
+    clearNotesBtn.addEventListener("click", clearNotes);
 
     loadTheme();
     updateDifficultyLabel();
+    refreshTopics();
     renderSets();
   </script>
 </body>
