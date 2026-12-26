@@ -4,6 +4,9 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <title>Quiz-My-Noggin-Quizzer</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600&family=Lora:ital,wght@0,500;0,600;1,500&family=Nunito:wght@500;700&family=Patrick+Hand&family=Quicksand:wght@500;700&display=swap" rel="stylesheet" />
   <style>
     :root {
       --bg: #f4f1ea;
@@ -532,6 +535,287 @@
 
     .score strong { font-size: 1.15rem; }
 
+    .mode-row {
+      display: flex;
+      justify-content: center;
+      margin: 0 0 18px;
+    }
+
+    .mode-switch {
+      display: inline-flex;
+      gap: 4px;
+      padding: 4px;
+      border: 1px solid var(--line);
+      border-radius: 999px;
+      background: var(--bg-soft);
+      box-shadow: var(--shadow);
+      font-family: "Segoe UI", system-ui, sans-serif;
+    }
+
+    .mode-tab {
+      border: 0;
+      background: transparent;
+      color: var(--ink-soft);
+      border-radius: 999px;
+      padding: 9px 18px;
+      cursor: pointer;
+      font-weight: 700;
+      font-size: 0.92rem;
+    }
+
+    .mode-tab[aria-selected="true"] {
+      background: var(--bg-elev);
+      color: var(--ink);
+      box-shadow: 0 4px 14px rgba(40, 36, 28, 0.08);
+    }
+
+    .mode-tab:focus-visible { outline: none; box-shadow: var(--focus); }
+
+    .notes-studio {
+      --note-font: "Quicksand", sans-serif;
+    }
+
+    .studio-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-end;
+      gap: 12px;
+      margin-bottom: 14px;
+    }
+
+    .studio-head > div { flex: 1; min-width: 0; }
+
+    .note-title {
+      width: 100%;
+      border: 1px solid var(--line);
+      background: var(--bg);
+      color: var(--ink);
+      border-radius: 14px;
+      padding: 12px 14px;
+      font-family: var(--note-font);
+      font-size: 1.35rem;
+      font-weight: 700;
+    }
+
+    .note-title:focus {
+      outline: none;
+      box-shadow: var(--focus);
+      border-color: var(--accent);
+    }
+
+    .save-status {
+      margin: 0 0 10px;
+      color: var(--ink-soft);
+      font-family: "Segoe UI", system-ui, sans-serif;
+      font-size: 0.82rem;
+      white-space: nowrap;
+    }
+
+    .font-picker,
+    .format-bar,
+    .paper-toggle,
+    .image-tools {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      align-items: center;
+    }
+
+    .font-picker { margin-bottom: 12px; }
+
+    .font-picker button,
+    .format-bar button,
+    .paper-toggle button,
+    .image-tools button,
+    .note-delete {
+      border: 1px solid var(--line);
+      background: var(--bg);
+      color: var(--ink);
+      border-radius: 999px;
+      padding: 7px 12px;
+      cursor: pointer;
+      font-family: "Segoe UI", system-ui, sans-serif;
+      font-size: 0.84rem;
+    }
+
+    .font-picker button[data-font="Quicksand"] { font-family: "Quicksand", sans-serif; font-weight: 700; }
+    .font-picker button[data-font="Patrick Hand"] { font-family: "Patrick Hand", cursive; font-size: 1.05rem; }
+    .font-picker button[data-font="Lora"] { font-family: "Lora", serif; }
+    .font-picker button[data-font="Nunito"] { font-family: "Nunito", sans-serif; font-weight: 700; }
+    .font-picker button[data-font="JetBrains Mono"] { font-family: "JetBrains Mono", ui-monospace, monospace; font-size: 0.78rem; }
+
+    .font-picker button[aria-checked="true"],
+    .paper-toggle button[aria-checked="true"],
+    .format-bar button[aria-pressed="true"] {
+      border-color: var(--accent);
+      background: var(--accent-soft);
+    }
+
+    .font-picker button:focus-visible,
+    .format-bar button:focus-visible,
+    .paper-toggle button:focus-visible,
+    .image-tools button:focus-visible,
+    .note-delete:focus-visible {
+      outline: none;
+      box-shadow: var(--focus);
+    }
+
+    .studio-toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 12px;
+    }
+
+    .hl-swatch {
+      width: 12px;
+      height: 12px;
+      border-radius: 50%;
+      display: inline-block;
+      margin-right: 6px;
+      vertical-align: -1px;
+      border: 1px solid rgba(40, 36, 28, 0.12);
+    }
+
+    .hl-swatch.yellow { background: #ffe58a; }
+    .hl-swatch.mint { background: #b7f0d2; }
+    .hl-swatch.pink { background: #ffd0e0; }
+
+    .image-tools {
+      margin-bottom: 10px;
+      padding: 8px 10px;
+      border-radius: 12px;
+      background: var(--accent-soft);
+      font-family: "Segoe UI", system-ui, sans-serif;
+      font-size: 0.85rem;
+    }
+
+    .note-canvas {
+      min-height: 340px;
+      border: 1px solid var(--line);
+      border-radius: 16px;
+      padding: 18px 18px 28px;
+      background-color: var(--bg);
+      color: var(--ink);
+      font-family: var(--note-font);
+      font-size: 1.08rem;
+      line-height: 1.7;
+      outline: none;
+      overflow-wrap: anywhere;
+    }
+
+    .notes-studio[data-font="Patrick Hand"] .note-canvas,
+    .notes-studio[data-font="Patrick Hand"] .note-title {
+      font-size: 1.28rem;
+    }
+
+    .notes-studio[data-font="JetBrains Mono"] .note-canvas {
+      font-size: 0.95rem;
+    }
+
+    .note-canvas:focus {
+      box-shadow: var(--focus);
+      border-color: var(--accent);
+    }
+
+    .note-canvas.drag-over {
+      border-color: var(--accent);
+      box-shadow: var(--focus);
+    }
+
+    .note-canvas.is-empty::before {
+      content: attr(data-placeholder);
+      color: var(--ink-soft);
+      pointer-events: none;
+    }
+
+    .note-canvas.paper-lined {
+      line-height: 32px;
+      background-image: repeating-linear-gradient(
+        to bottom,
+        transparent 0,
+        transparent 31px,
+        var(--line) 32px
+      );
+      background-attachment: local;
+      background-position: 0 18px;
+    }
+
+    .note-canvas.paper-dotted {
+      background-image: radial-gradient(circle, var(--line) 1.15px, transparent 1.3px);
+      background-size: 22px 22px;
+      background-attachment: local;
+    }
+
+    .note-canvas ul,
+    .note-canvas ol {
+      margin: 0.2em 0 0.2em 1.3em;
+      padding: 0;
+    }
+
+    .note-canvas mark {
+      border-radius: 4px;
+      padding: 0 0.15em;
+      color: #1f2430;
+    }
+
+    .note-canvas mark.hl-yellow { background: #ffe58a; }
+    .note-canvas mark.hl-mint { background: #b7f0d2; }
+    .note-canvas mark.hl-pink { background: #ffd0e0; }
+
+    .note-image {
+      display: block;
+      max-width: 100%;
+      height: auto;
+      margin: 10px 0;
+      border-radius: 12px;
+      cursor: pointer;
+    }
+
+    .note-image[data-size="small"] { width: 40%; }
+    .note-image[data-size="medium"] { width: 70%; }
+    .note-image[data-size="large"],
+    .note-image:not([data-size]) { width: 100%; }
+
+    .note-image.selected {
+      outline: 3px solid var(--accent);
+      outline-offset: 2px;
+    }
+
+    .saved-notes-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 10px;
+    }
+
+    .saved-notes-head h2 {
+      margin: 0;
+      font-size: 1.05rem;
+    }
+
+    .note-chip-row {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      max-width: 100%;
+    }
+
+    .note-chip-row .set-chip.active {
+      border-color: var(--accent);
+      background: var(--accent-soft);
+    }
+
+    .note-delete {
+      width: 28px;
+      height: 28px;
+      padding: 0;
+      line-height: 1;
+    }
+
     .hidden { display: none !important; }
 
     .visually-hidden {
@@ -553,8 +837,12 @@
     @media (max-width: 700px) {
       .controls { grid-template-columns: 1fr; }
       .controls .btn-primary { width: 100%; margin-top: 0; }
-      header, .notes-head { flex-direction: column; align-items: stretch; }
+      header, .notes-head, .studio-head, .saved-notes-head { flex-direction: column; align-items: stretch; }
       .selector-bar { grid-template-columns: 1fr; }
+      .mode-switch { width: 100%; }
+      .mode-tab { flex: 1; }
+      .studio-toolbar { align-items: stretch; }
+      #quizMeBtn { width: 100%; }
     }
   </style>
 </head>
@@ -568,6 +856,14 @@
       <button class="theme-toggle" id="themeToggle" type="button" aria-label="Toggle light and dark mode">Dark mode</button>
     </header>
 
+    <div class="mode-row">
+      <div class="mode-switch" role="tablist" aria-label="App mode">
+        <button class="mode-tab" id="quizzerTab" type="button" role="tab" aria-selected="true" aria-controls="quizzerView">Quizzer</button>
+        <button class="mode-tab" id="notesTab" type="button" role="tab" aria-selected="false" aria-controls="notesStudio">Aesthetic Notes</button>
+      </div>
+    </div>
+
+    <div id="quizzerView" role="tabpanel" aria-labelledby="quizzerTab">
     <section class="panel" id="notesPanel">
       <div class="selector-bar">
         <div>
@@ -668,6 +964,63 @@
         <button class="btn btn-ghost" id="retryBtn" type="button" disabled>Retry Missed Words Only</button>
       </div>
       <div class="score" id="scoreBox"></div>
+    </section>
+    </div>
+
+    <section class="panel notes-studio hidden" id="notesStudio" role="tabpanel" aria-labelledby="notesTab" data-font="Quicksand">
+      <div class="studio-head">
+        <div>
+          <label class="field-label" for="noteTitle">Note title</label>
+          <input id="noteTitle" class="note-title" type="text" maxlength="80" placeholder="Untitled note" />
+        </div>
+        <p class="save-status" id="noteSaveStatus" aria-live="polite">Saved</p>
+      </div>
+
+      <div class="font-picker" role="radiogroup" aria-label="Notebook font">
+        <button type="button" role="radio" data-font="Quicksand" aria-checked="true">Quicksand</button>
+        <button type="button" role="radio" data-font="Patrick Hand" aria-checked="false">Patrick Hand</button>
+        <button type="button" role="radio" data-font="Lora" aria-checked="false">Lora</button>
+        <button type="button" role="radio" data-font="Nunito" aria-checked="false">Nunito</button>
+        <button type="button" role="radio" data-font="JetBrains Mono" aria-checked="false">JetBrains Mono</button>
+      </div>
+
+      <div class="studio-toolbar">
+        <div class="format-bar" role="toolbar" aria-label="Note formatting">
+          <button type="button" data-cmd="bold" aria-pressed="false" aria-label="Bold">B</button>
+          <button type="button" data-cmd="italic" aria-pressed="false" aria-label="Italic">I</button>
+          <button type="button" data-hl="yellow" aria-label="Highlight yellow"><span class="hl-swatch yellow"></span>Yellow</button>
+          <button type="button" data-hl="mint" aria-label="Highlight mint"><span class="hl-swatch mint"></span>Mint</button>
+          <button type="button" data-hl="pink" aria-label="Highlight pink"><span class="hl-swatch pink"></span>Pink</button>
+          <button type="button" data-cmd="list" aria-pressed="false">Bullets</button>
+          <button type="button" id="addPictureBtn">Add Picture</button>
+        </div>
+        <div class="paper-toggle" role="radiogroup" aria-label="Paper style">
+          <button type="button" role="radio" data-paper="lined" aria-checked="true">Lined</button>
+          <button type="button" role="radio" data-paper="dotted" aria-checked="false">Dotted</button>
+          <button type="button" role="radio" data-paper="blank" aria-checked="false">Blank</button>
+        </div>
+        <button class="btn btn-primary" id="quizMeBtn" type="button">Quiz Me on These Notes</button>
+      </div>
+
+      <div class="image-tools hidden" id="imageTools">
+        <span>Selected picture</span>
+        <button type="button" data-size="small">Small</button>
+        <button type="button" data-size="medium">Medium</button>
+        <button type="button" data-size="large">Large</button>
+        <button type="button" id="removePictureBtn">Remove</button>
+      </div>
+
+      <div id="noteCanvas" class="note-canvas paper-lined is-empty" contenteditable="true" role="textbox" aria-multiline="true" aria-label="Notebook" spellcheck="true" data-placeholder="Write your notes here. Drop a picture, or paste one from your clipboard."></div>
+      <input class="visually-hidden" id="noteImageInput" type="file" accept="image/*" multiple />
+
+      <div class="recent">
+        <div class="saved-notes-head">
+          <h2>Saved notes</h2>
+          <button class="btn btn-ghost scan-btn" id="newNoteBtn" type="button">New note</button>
+        </div>
+        <div class="set-list" id="savedNotesList"></div>
+        <p class="empty-note hidden" id="emptyNotes">Your notes will appear here.</p>
+      </div>
     </section>
   </div>
 
@@ -6633,6 +6986,7 @@
     }
 
     function showNotesPanel() {
+      setAppMode("quizzer");
       notesPanel.classList.remove("hidden");
       notesPanel.scrollIntoView({ behavior: "smooth", block: "start" });
       notesEl.focus();
@@ -6851,10 +7205,572 @@
       }
     }
 
+    const STORAGE_NOTES = "autoQuizzer.notes";
+    const STORAGE_ACTIVE_NOTE = "autoQuizzer.activeNote";
+    const NOTE_FONTS = ["Quicksand", "Patrick Hand", "Lora", "Nunito", "JetBrains Mono"];
+    const NOTE_FONT_STACK = {
+      "Quicksand": '"Quicksand", sans-serif',
+      "Patrick Hand": '"Patrick Hand", cursive',
+      "Lora": '"Lora", serif',
+      "Nunito": '"Nunito", sans-serif',
+      "JetBrains Mono": '"JetBrains Mono", ui-monospace, monospace'
+    };
+    const HIGHLIGHT_COLORS = {
+      yellow: "#ffe58a",
+      mint: "#b7f0d2",
+      pink: "#ffd0e0"
+    };
+
+    const quizzerView = document.getElementById("quizzerView");
+    const notesStudio = document.getElementById("notesStudio");
+    const quizzerTab = document.getElementById("quizzerTab");
+    const notesTab = document.getElementById("notesTab");
+    const noteTitleEl = document.getElementById("noteTitle");
+    const noteCanvas = document.getElementById("noteCanvas");
+    const noteSaveStatus = document.getElementById("noteSaveStatus");
+    const fontPicker = document.querySelector(".font-picker");
+    const formatBar = document.querySelector(".format-bar");
+    const paperToggle = document.querySelector(".paper-toggle");
+    const addPictureBtn = document.getElementById("addPictureBtn");
+    const noteImageInput = document.getElementById("noteImageInput");
+    const imageTools = document.getElementById("imageTools");
+    const removePictureBtn = document.getElementById("removePictureBtn");
+    const quizMeBtn = document.getElementById("quizMeBtn");
+    const newNoteBtn = document.getElementById("newNoteBtn");
+    const savedNotesList = document.getElementById("savedNotesList");
+    const emptyNotesEl = document.getElementById("emptyNotes");
+
+    let aestheticNotes = [];
+    let activeNoteId = "";
+    let noteSaveTimer = null;
+    let restoringNote = false;
+    let selectedNoteImage = null;
+
+    function setAppMode(mode) {
+      const notesMode = mode === "notes";
+      quizzerView.classList.toggle("hidden", notesMode);
+      notesStudio.classList.toggle("hidden", !notesMode);
+      quizzerTab.setAttribute("aria-selected", String(!notesMode));
+      notesTab.setAttribute("aria-selected", String(notesMode));
+    }
+
+    function setNoteStatus(message) {
+      noteSaveStatus.textContent = message;
+    }
+
+    function makeNoteId() {
+      if (window.crypto && crypto.randomUUID) return crypto.randomUUID();
+      return "note-" + Date.now() + "-" + Math.random().toString(16).slice(2);
+    }
+
+    function createBlankNote() {
+      return {
+        id: makeNoteId(),
+        title: "",
+        font: "Quicksand",
+        paper: "lined",
+        html: "",
+        updatedAt: Date.now()
+      };
+    }
+
+    function readAestheticNotes() {
+      try {
+        const parsed = JSON.parse(localStorage.getItem(STORAGE_NOTES) || "[]");
+        if (!Array.isArray(parsed)) return [];
+        return parsed.filter((note) => note && typeof note.id === "string").map((note) => ({
+          id: note.id,
+          title: typeof note.title === "string" ? note.title : "",
+          font: NOTE_FONTS.includes(note.font) ? note.font : "Quicksand",
+          paper: ["lined", "dotted", "blank"].includes(note.paper) ? note.paper : "lined",
+          html: typeof note.html === "string" ? note.html : "",
+          updatedAt: Number(note.updatedAt) || Date.now()
+        }));
+      } catch (error) {
+        return [];
+      }
+    }
+
+    function activeNote() {
+      return aestheticNotes.find((note) => note.id === activeNoteId) || null;
+    }
+
+    function sanitizeNoteHtml(html) {
+      const template = document.createElement("template");
+      template.innerHTML = html || "";
+      const allowed = new Set(["B", "STRONG", "I", "EM", "MARK", "UL", "OL", "LI", "BR", "P", "DIV", "SPAN", "IMG"]);
+
+      function clean(node) {
+        [...node.childNodes].forEach((child) => {
+          if (child.nodeType === Node.TEXT_NODE) return;
+          if (child.nodeType !== Node.ELEMENT_NODE) {
+            child.remove();
+            return;
+          }
+          if (!allowed.has(child.tagName)) {
+            child.replaceWith(...child.childNodes);
+            clean(node);
+            return;
+          }
+          [...child.attributes].forEach((attr) => {
+            const name = attr.name.toLowerCase();
+            if (child.tagName === "IMG") {
+              if (name === "src" && attr.value.startsWith("data:image/")) return;
+              if (name === "alt") return;
+              if (name === "class" && attr.value === "note-image") return;
+              if (name === "data-size" && ["small", "medium", "large"].includes(attr.value)) return;
+              if (name === "contenteditable" && attr.value === "false") return;
+              if (name === "draggable" && attr.value === "false") return;
+            }
+            if (name === "class" && /^(hl-yellow|hl-mint|hl-pink)$/.test(attr.value)) return;
+            child.removeAttribute(attr.name);
+          });
+          if (child.tagName === "IMG") {
+            if (!child.getAttribute("src") || !child.getAttribute("src").startsWith("data:image/")) {
+              child.remove();
+              return;
+            }
+            child.className = "note-image";
+            child.setAttribute("contenteditable", "false");
+            child.setAttribute("draggable", "false");
+            if (!child.getAttribute("data-size")) child.setAttribute("data-size", "large");
+          }
+          clean(child);
+        });
+      }
+
+      clean(template.content);
+      return template.innerHTML;
+    }
+
+    function refreshEmptyState() {
+      const hasImage = Boolean(noteCanvas.querySelector("img"));
+      const text = (noteCanvas.textContent || "").replace(/\u00a0/g, " ").trim();
+      noteCanvas.classList.toggle("is-empty", !hasImage && !text);
+    }
+
+    function applyNoteAppearance(note) {
+      notesStudio.dataset.font = note.font;
+      notesStudio.style.setProperty("--note-font", NOTE_FONT_STACK[note.font] || NOTE_FONT_STACK.Quicksand);
+      noteCanvas.classList.remove("paper-lined", "paper-dotted", "paper-blank");
+      noteCanvas.classList.add("paper-" + note.paper);
+      fontPicker.querySelectorAll("button").forEach((button) => {
+        button.setAttribute("aria-checked", String(button.dataset.font === note.font));
+      });
+      paperToggle.querySelectorAll("button").forEach((button) => {
+        button.setAttribute("aria-checked", String(button.dataset.paper === note.paper));
+      });
+    }
+
+    function clearSelectedImage() {
+      noteCanvas.querySelectorAll("img.selected").forEach((img) => img.classList.remove("selected"));
+      selectedNoteImage = null;
+      imageTools.classList.add("hidden");
+    }
+
+    function renderSavedNotes() {
+      const notes = [...aestheticNotes].sort((a, b) => b.updatedAt - a.updatedAt);
+      savedNotesList.innerHTML = "";
+      emptyNotesEl.classList.toggle("hidden", notes.length > 0);
+      notes.forEach((note) => {
+        const row = document.createElement("div");
+        row.className = "note-chip-row";
+        const chip = document.createElement("button");
+        chip.type = "button";
+        chip.className = "set-chip" + (note.id === activeNoteId ? " active" : "");
+        const label = note.title.trim() || "Untitled note";
+        chip.textContent = label;
+        chip.title = label;
+        chip.addEventListener("click", () => openNote(note.id));
+        const remove = document.createElement("button");
+        remove.type = "button";
+        remove.className = "note-delete";
+        remove.setAttribute("aria-label", "Delete " + label);
+        remove.textContent = "×";
+        remove.addEventListener("click", () => deleteNote(note.id));
+        row.appendChild(chip);
+        row.appendChild(remove);
+        savedNotesList.appendChild(row);
+      });
+    }
+
+    function persistAestheticNotes() {
+      try {
+        localStorage.setItem(STORAGE_NOTES, JSON.stringify(aestheticNotes));
+        localStorage.setItem(STORAGE_ACTIVE_NOTE, activeNoteId);
+        setNoteStatus("Saved");
+        return true;
+      } catch (error) {
+        setNoteStatus("Could not save. Remove a picture or an older note.");
+        return false;
+      }
+    }
+
+    function captureActiveNote() {
+      const note = activeNote();
+      if (!note) return;
+      note.title = noteTitleEl.value.trim();
+      note.html = sanitizeNoteHtml(noteCanvas.innerHTML);
+      note.updatedAt = Date.now();
+    }
+
+    function flushNoteSave() {
+      if (noteSaveTimer) {
+        clearTimeout(noteSaveTimer);
+        noteSaveTimer = null;
+      }
+      if (restoringNote) return;
+      captureActiveNote();
+      persistAestheticNotes();
+      renderSavedNotes();
+    }
+
+    function scheduleNoteSave() {
+      if (restoringNote) return;
+      setNoteStatus("Saving...");
+      if (noteSaveTimer) clearTimeout(noteSaveTimer);
+      noteSaveTimer = setTimeout(flushNoteSave, 350);
+    }
+
+    function openNote(id, options) {
+      if (!options || !options.skipSave) flushNoteSave();
+      const note = aestheticNotes.find((item) => item.id === id);
+      if (!note) return;
+      restoringNote = true;
+      activeNoteId = note.id;
+      noteTitleEl.value = note.title;
+      noteCanvas.innerHTML = sanitizeNoteHtml(note.html);
+      applyNoteAppearance(note);
+      refreshEmptyState();
+      clearSelectedImage();
+      localStorage.setItem(STORAGE_ACTIVE_NOTE, activeNoteId);
+      renderSavedNotes();
+      restoringNote = false;
+      setNoteStatus("Saved");
+    }
+
+    function addNewNote() {
+      flushNoteSave();
+      const note = createBlankNote();
+      aestheticNotes.unshift(note);
+      persistAestheticNotes();
+      openNote(note.id);
+      noteTitleEl.focus();
+    }
+
+    function deleteNote(id) {
+      if (id !== activeNoteId) flushNoteSave();
+      aestheticNotes = aestheticNotes.filter((note) => note.id !== id);
+      if (!aestheticNotes.length) aestheticNotes = [createBlankNote()];
+      if (!aestheticNotes.some((note) => note.id === activeNoteId)) {
+        activeNoteId = aestheticNotes[0].id;
+      }
+      persistAestheticNotes();
+      openNote(activeNoteId, { skipSave: true });
+    }
+
+    function initNotesStudio() {
+      aestheticNotes = readAestheticNotes();
+      if (!aestheticNotes.length) aestheticNotes = [createBlankNote()];
+      const savedId = localStorage.getItem(STORAGE_ACTIVE_NOTE);
+      activeNoteId = aestheticNotes.some((note) => note.id === savedId) ? savedId : aestheticNotes[0].id;
+      openNote(activeNoteId, { skipSave: true });
+    }
+
+    function classifyHighlight(color) {
+      const value = (color || "").replace(/\s+/g, "").toLowerCase();
+      if (value.includes("255,229,138") || value.includes("#ffe58a")) return "yellow";
+      if (value.includes("183,240,210") || value.includes("#b7f0d2")) return "mint";
+      if (value.includes("255,208,224") || value.includes("#ffd0e0")) return "pink";
+      return "";
+    }
+
+    function normalizeHighlights() {
+      noteCanvas.querySelectorAll("span, font").forEach((el) => {
+        const kind = classifyHighlight(el.style.backgroundColor || el.getAttribute("color") || "");
+        if (!kind) return;
+        const mark = document.createElement("mark");
+        mark.className = "hl-" + kind;
+        while (el.firstChild) mark.appendChild(el.firstChild);
+        el.replaceWith(mark);
+      });
+    }
+
+    function runFormat(command) {
+      noteCanvas.focus();
+      document.execCommand("styleWithCSS", false, false);
+      if (command === "bold") document.execCommand("bold");
+      if (command === "italic") document.execCommand("italic");
+      if (command === "list") document.execCommand("insertUnorderedList");
+      refreshEmptyState();
+      scheduleNoteSave();
+      updateFormatState();
+    }
+
+    function applyHighlight(kind) {
+      const color = HIGHLIGHT_COLORS[kind];
+      if (!color) return;
+      noteCanvas.focus();
+      document.execCommand("styleWithCSS", false, true);
+      document.execCommand("hiliteColor", false, color);
+      normalizeHighlights();
+      refreshEmptyState();
+      scheduleNoteSave();
+    }
+
+    function updateFormatState() {
+      formatBar.querySelectorAll("[data-cmd]").forEach((button) => {
+        const command = button.dataset.cmd === "list" ? "insertUnorderedList" : button.dataset.cmd;
+        let pressed = false;
+        try { pressed = document.queryCommandState(command); } catch (error) { pressed = false; }
+        button.setAttribute("aria-pressed", String(pressed));
+      });
+    }
+
+    function extractNoteText(root) {
+      const parts = [];
+      function walk(node) {
+        if (node.nodeType === Node.TEXT_NODE) {
+          parts.push(node.textContent);
+          return;
+        }
+        if (node.nodeType !== Node.ELEMENT_NODE) return;
+        if (node.tagName === "IMG") return;
+        if (node.tagName === "BR") {
+          parts.push("\n");
+          return;
+        }
+        if (node.tagName === "LI") parts.push("• ");
+        node.childNodes.forEach(walk);
+        if (/^(DIV|P|LI|H1|H2|H3|UL|OL)$/.test(node.tagName)) parts.push("\n");
+      }
+      walk(root);
+      return parts.join("").replace(/[ \t]+\n/g, "\n").replace(/\n{3,}/g, "\n\n").trim();
+    }
+
+    function loadImageFile(file) {
+      return new Promise((resolve, reject) => {
+        const url = URL.createObjectURL(file);
+        const image = new Image();
+        image.onload = () => {
+          URL.revokeObjectURL(url);
+          resolve(image);
+        };
+        image.onerror = () => {
+          URL.revokeObjectURL(url);
+          reject(new Error("image"));
+        };
+        image.src = url;
+      });
+    }
+
+    async function compressNoteImage(file) {
+      const image = await loadImageFile(file);
+      let width = image.width;
+      let height = image.height;
+      if (width > 800) {
+        height = Math.round(height * (800 / width));
+        width = 800;
+      }
+      const canvas = document.createElement("canvas");
+      const context = canvas.getContext("2d");
+      let dataUrl = "";
+      while (width >= 240) {
+        canvas.width = width;
+        canvas.height = height;
+        context.fillStyle = "#fffdf8";
+        context.fillRect(0, 0, width, height);
+        context.drawImage(image, 0, 0, width, height);
+        dataUrl = canvas.toDataURL("image/jpeg", 0.8);
+        if (dataUrl.length <= 350000) break;
+        width = Math.round(width * 0.75);
+        height = Math.round(height * 0.75);
+      }
+      return dataUrl;
+    }
+
+    function caretRangeFromPoint(x, y) {
+      if (document.caretRangeFromPoint) return document.caretRangeFromPoint(x, y);
+      if (document.caretPositionFromPoint) {
+        const position = document.caretPositionFromPoint(x, y);
+        if (!position) return null;
+        const range = document.createRange();
+        range.setStart(position.offsetNode, position.offset);
+        range.collapse(true);
+        return range;
+      }
+      return null;
+    }
+
+    function insertNoteImage(dataUrl, range) {
+      const image = document.createElement("img");
+      image.src = dataUrl;
+      image.alt = "";
+      image.className = "note-image";
+      image.dataset.size = "large";
+      image.setAttribute("contenteditable", "false");
+      image.setAttribute("draggable", "false");
+
+      const selection = window.getSelection();
+      let insertRange = range;
+      if (!insertRange && selection.rangeCount && noteCanvas.contains(selection.anchorNode)) {
+        insertRange = selection.getRangeAt(0);
+      }
+      if (insertRange && noteCanvas.contains(insertRange.commonAncestorContainer)) {
+        if (!insertRange.collapsed) insertRange.collapse(false);
+        insertRange.insertNode(image);
+        insertRange.setStartAfter(image);
+        insertRange.collapse(true);
+        selection.removeAllRanges();
+        selection.addRange(insertRange);
+      } else {
+        noteCanvas.appendChild(image);
+      }
+      refreshEmptyState();
+      scheduleNoteSave();
+    }
+
+    async function addPictureFile(file, range) {
+      if (!file || !file.type.startsWith("image/")) return;
+      setNoteStatus("Adding picture...");
+      try {
+        const dataUrl = await compressNoteImage(file);
+        insertNoteImage(dataUrl, range);
+      } catch (error) {
+        setNoteStatus("Could not add that picture. Try another image.");
+      }
+    }
+
+    async function addPictureFiles(files, range) {
+      const images = [...files].filter((file) => file && file.type.startsWith("image/"));
+      for (const file of images) {
+        await addPictureFile(file, range);
+        range = null;
+      }
+    }
+
+    function quizMeOnNotes() {
+      flushNoteSave();
+      const body = extractNoteText(noteCanvas);
+      const title = noteTitleEl.value.trim();
+      const text = title && body ? `${title}\n${body}` : (title || body);
+      if (!text) {
+        setNoteStatus("Write some notes before starting a quiz.");
+        noteCanvas.focus();
+        return;
+      }
+      setAppMode("quizzer");
+      notesPanel.classList.remove("hidden");
+      notesEl.value = text;
+      generateQuiz(text, true);
+    }
+
     themeToggle.addEventListener("click", () => {
       const next = document.documentElement.getAttribute("data-theme") === "dark" ? "light" : "dark";
       applyTheme(next);
     });
+
+    quizzerTab.addEventListener("click", () => setAppMode("quizzer"));
+    notesTab.addEventListener("click", () => setAppMode("notes"));
+    noteTitleEl.addEventListener("input", scheduleNoteSave);
+    noteCanvas.addEventListener("input", () => {
+      refreshEmptyState();
+      scheduleNoteSave();
+    });
+    noteCanvas.addEventListener("keyup", updateFormatState);
+    noteCanvas.addEventListener("mouseup", updateFormatState);
+    fontPicker.addEventListener("click", (event) => {
+      const button = event.target.closest("button[data-font]");
+      const note = activeNote();
+      if (!button || !note) return;
+      note.font = button.dataset.font;
+      applyNoteAppearance(note);
+      scheduleNoteSave();
+    });
+    paperToggle.addEventListener("click", (event) => {
+      const button = event.target.closest("button[data-paper]");
+      const note = activeNote();
+      if (!button || !note) return;
+      note.paper = button.dataset.paper;
+      applyNoteAppearance(note);
+      scheduleNoteSave();
+    });
+    formatBar.addEventListener("mousedown", (event) => {
+      if (event.target.closest("button")) event.preventDefault();
+    });
+    formatBar.addEventListener("click", (event) => {
+      const commandButton = event.target.closest("button[data-cmd]");
+      if (commandButton) {
+        runFormat(commandButton.dataset.cmd);
+        return;
+      }
+      const highlightButton = event.target.closest("button[data-hl]");
+      if (highlightButton) applyHighlight(highlightButton.dataset.hl);
+    });
+    addPictureBtn.addEventListener("click", () => noteImageInput.click());
+    noteImageInput.addEventListener("change", () => {
+      addPictureFiles(noteImageInput.files || []);
+      noteImageInput.value = "";
+    });
+    noteCanvas.addEventListener("dragover", (event) => {
+      event.preventDefault();
+      noteCanvas.classList.add("drag-over");
+    });
+    noteCanvas.addEventListener("dragleave", () => noteCanvas.classList.remove("drag-over"));
+    noteCanvas.addEventListener("drop", (event) => {
+      event.preventDefault();
+      noteCanvas.classList.remove("drag-over");
+      const files = event.dataTransfer ? event.dataTransfer.files : [];
+      addPictureFiles(files, caretRangeFromPoint(event.clientX, event.clientY));
+    });
+    notesStudio.addEventListener("dragover", (event) => {
+      if (event.dataTransfer && [...event.dataTransfer.items].some((item) => item.kind === "file")) {
+        event.preventDefault();
+      }
+    });
+    noteCanvas.addEventListener("paste", (event) => {
+      const items = event.clipboardData ? [...event.clipboardData.items] : [];
+      const imageItem = items.find((item) => item.type.startsWith("image/"));
+      if (imageItem) {
+        event.preventDefault();
+        const file = imageItem.getAsFile();
+        if (file) addPictureFile(file);
+        return;
+      }
+      const text = event.clipboardData ? event.clipboardData.getData("text/plain") : "";
+      if (!text) return;
+      event.preventDefault();
+      document.execCommand("insertText", false, text);
+      refreshEmptyState();
+      scheduleNoteSave();
+    });
+    noteCanvas.addEventListener("click", (event) => {
+      const image = event.target.closest("img");
+      clearSelectedImage();
+      if (!image || !noteCanvas.contains(image)) return;
+      image.classList.add("selected");
+      selectedNoteImage = image;
+      imageTools.classList.remove("hidden");
+    });
+    imageTools.addEventListener("click", (event) => {
+      const sizeButton = event.target.closest("button[data-size]");
+      if (sizeButton && selectedNoteImage) {
+        selectedNoteImage.dataset.size = sizeButton.dataset.size;
+        selectedNoteImage.classList.add("selected");
+        scheduleNoteSave();
+        return;
+      }
+    });
+    removePictureBtn.addEventListener("click", () => {
+      if (!selectedNoteImage) return;
+      selectedNoteImage.remove();
+      clearSelectedImage();
+      refreshEmptyState();
+      scheduleNoteSave();
+    });
+    quizMeBtn.addEventListener("click", quizMeOnNotes);
+    newNoteBtn.addEventListener("click", addNewNote);
+    window.addEventListener("beforeunload", flushNoteSave);
 
     difficultyEl.addEventListener("input", updateDifficultyLabel);
     generateBtn.addEventListener("click", () => generateQuiz(notesEl.value, true));
@@ -6882,6 +7798,7 @@
     updateDifficultyLabel();
     loadCurriculum();
     renderSets();
+    initNotesStudio();
   </script>
 </body>
 </html>
