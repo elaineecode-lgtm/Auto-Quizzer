@@ -1,0 +1,852 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Fill-in-the-Blank Auto-Quizzer</title>
+  <style>
+    :root {
+      --bg: #f4f1ea;
+      --bg-elev: #fffdf8;
+      --bg-soft: #ebe6db;
+      --ink: #1f2430;
+      --ink-soft: #5c6474;
+      --line: #d9d2c5;
+      --accent: #2f6f6a;
+      --accent-hover: #255854;
+      --accent-soft: #d7ebe8;
+      --good: #1f7a4d;
+      --good-bg: #d9f3e4;
+      --bad: #b42318;
+      --bad-bg: #fde4e1;
+      --hint: #8a5a12;
+      --hint-bg: #f8ecd4;
+      --shadow: 0 18px 50px rgba(40, 36, 28, 0.08);
+      --radius: 18px;
+      --focus: 0 0 0 3px rgba(47, 111, 106, 0.28);
+    }
+
+    [data-theme="dark"] {
+      --bg: #12151c;
+      --bg-elev: #1a1f2a;
+      --bg-soft: #232936;
+      --ink: #eef1f6;
+      --ink-soft: #a8b0c0;
+      --line: #323a4a;
+      --accent: #6ec4bc;
+      --accent-hover: #8ad4cd;
+      --accent-soft: #1d3332;
+      --good: #7ddea8;
+      --good-bg: #1a3328;
+      --bad: #ff9b92;
+      --bad-bg: #3a2222;
+      --hint: #e6c07b;
+      --hint-bg: #332b1c;
+      --shadow: 0 18px 50px rgba(0, 0, 0, 0.35);
+      --focus: 0 0 0 3px rgba(110, 196, 188, 0.32);
+    }
+
+    * { box-sizing: border-box; }
+
+    html, body {
+      margin: 0;
+      min-height: 100%;
+      background:
+        radial-gradient(1200px 500px at 10% -10%, var(--accent-soft), transparent 55%),
+        var(--bg);
+      color: var(--ink);
+      font-family: "Iowan Old Style", "Palatino Linotype", Palatino, "Book Antiqua", Georgia, serif;
+    }
+
+    body {
+      line-height: 1.55;
+    }
+
+    button, textarea, input, select {
+      font: inherit;
+    }
+
+    .app {
+      width: min(920px, calc(100% - 32px));
+      margin: 0 auto;
+      padding: 28px 0 64px;
+    }
+
+    header {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 16px;
+      margin-bottom: 22px;
+    }
+
+    .brand h1 {
+      margin: 0;
+      font-size: clamp(1.6rem, 3vw, 2.15rem);
+      letter-spacing: -0.03em;
+      font-weight: 700;
+    }
+
+    .brand p {
+      margin: 6px 0 0;
+      color: var(--ink-soft);
+      font-family: "Segoe UI", system-ui, sans-serif;
+      font-size: 0.95rem;
+    }
+
+    .theme-toggle {
+      border: 1px solid var(--line);
+      background: var(--bg-elev);
+      color: var(--ink);
+      border-radius: 999px;
+      padding: 8px 14px;
+      cursor: pointer;
+      font-family: "Segoe UI", system-ui, sans-serif;
+      font-size: 0.88rem;
+      box-shadow: var(--shadow);
+    }
+
+    .theme-toggle:hover { border-color: var(--accent); }
+    .theme-toggle:focus-visible { outline: none; box-shadow: var(--focus); }
+
+    .panel {
+      background: var(--bg-elev);
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      padding: 20px;
+    }
+
+    .panel + .panel { margin-top: 16px; }
+
+    label.field-label {
+      display: block;
+      font-family: "Segoe UI", system-ui, sans-serif;
+      font-size: 0.82rem;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      color: var(--ink-soft);
+      margin-bottom: 8px;
+    }
+
+    textarea {
+      width: 100%;
+      min-height: 180px;
+      resize: vertical;
+      border: 1px solid var(--line);
+      background: var(--bg);
+      color: var(--ink);
+      border-radius: 14px;
+      padding: 14px 16px;
+      line-height: 1.6;
+    }
+
+    textarea:focus {
+      outline: none;
+      box-shadow: var(--focus);
+      border-color: var(--accent);
+    }
+
+    .controls {
+      display: grid;
+      grid-template-columns: 1fr auto;
+      gap: 20px;
+      align-items: center;
+      margin-top: 16px;
+    }
+
+    .controls .btn-primary {
+      margin-top: 18px;
+    }
+
+    .slider-wrap {
+      font-family: "Segoe UI", system-ui, sans-serif;
+    }
+
+    .slider-meta {
+      display: flex;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 8px;
+      color: var(--ink-soft);
+      font-size: 0.9rem;
+    }
+
+    .slider-meta strong { color: var(--ink); }
+
+    input[type="range"] {
+      width: 100%;
+      accent-color: var(--accent);
+    }
+
+    .slider-ticks {
+      display: flex;
+      justify-content: space-between;
+      margin-top: 6px;
+      color: var(--ink-soft);
+      font-size: 0.78rem;
+    }
+
+    .btn {
+      border: 0;
+      border-radius: 12px;
+      padding: 11px 16px;
+      cursor: pointer;
+      font-family: "Segoe UI", system-ui, sans-serif;
+      font-weight: 600;
+      font-size: 0.95rem;
+    }
+
+    .btn:focus-visible { outline: none; box-shadow: var(--focus); }
+
+    .btn-primary {
+      background: var(--accent);
+      color: #fff;
+      min-width: 160px;
+    }
+
+    [data-theme="dark"] .btn-primary { color: #10211f; }
+
+    .btn-primary:hover { background: var(--accent-hover); }
+
+    .btn-ghost {
+      background: var(--bg-soft);
+      color: var(--ink);
+    }
+
+    .btn-ghost:hover { filter: brightness(0.97); }
+
+    .btn:disabled {
+      opacity: 0.45;
+      cursor: not-allowed;
+    }
+
+    .recent {
+      margin-top: 16px;
+    }
+
+    .recent h2, .quiz-head h2 {
+      margin: 0 0 10px;
+      font-size: 1.05rem;
+    }
+
+    .set-list {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .set-chip {
+      border: 1px solid var(--line);
+      background: var(--bg);
+      color: var(--ink);
+      border-radius: 999px;
+      padding: 7px 12px;
+      cursor: pointer;
+      font-family: "Segoe UI", system-ui, sans-serif;
+      font-size: 0.85rem;
+      max-width: 100%;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+
+    .set-chip:hover { border-color: var(--accent); }
+
+    .empty-note {
+      color: var(--ink-soft);
+      font-family: "Segoe UI", system-ui, sans-serif;
+      font-size: 0.9rem;
+      margin: 0;
+    }
+
+    .quiz-head {
+      display: flex;
+      justify-content: space-between;
+      gap: 12px;
+      align-items: baseline;
+      flex-wrap: wrap;
+    }
+
+    .hint-copy {
+      margin: 0 0 14px;
+      color: var(--ink-soft);
+      font-family: "Segoe UI", system-ui, sans-serif;
+      font-size: 0.9rem;
+    }
+
+    .passage {
+      font-size: 1.12rem;
+      line-height: 2.25;
+      white-space: pre-wrap;
+    }
+
+    .word {
+      cursor: pointer;
+      border-radius: 6px;
+      padding: 0 1px;
+    }
+
+    .word:hover {
+      background: var(--accent-soft);
+    }
+
+    .blank-wrap {
+      display: inline-flex;
+      align-items: center;
+      gap: 3px;
+      vertical-align: baseline;
+      margin: 0 2px;
+      white-space: nowrap;
+      position: relative;
+    }
+
+    .blank {
+      border: 0;
+      border-bottom: 2px solid var(--accent);
+      background: transparent;
+      color: var(--ink);
+      padding: 0 4px 1px;
+      min-width: 2.2ch;
+      text-align: center;
+      border-radius: 4px 4px 0 0;
+    }
+
+    .blank:focus {
+      outline: none;
+      background: var(--accent-soft);
+    }
+
+    .blank.correct {
+      border-bottom-color: var(--good);
+      background: var(--good-bg);
+      color: var(--good);
+    }
+
+    .blank.wrong {
+      border-bottom-color: var(--bad);
+      background: var(--bad-bg);
+      color: var(--bad);
+    }
+
+    .blank.hinted {
+      background: var(--hint-bg);
+      color: var(--hint);
+    }
+
+    .reveal-btn {
+      border: 0;
+      background: var(--bg-soft);
+      color: var(--ink-soft);
+      width: 18px;
+      height: 18px;
+      border-radius: 50%;
+      font-size: 12px;
+      line-height: 18px;
+      padding: 0;
+      cursor: pointer;
+      font-family: "Segoe UI", system-ui, sans-serif;
+    }
+
+    .reveal-btn:hover { color: var(--bad); }
+
+    .answer-key {
+      position: absolute;
+      top: calc(100% - 2px);
+      left: 0;
+      font-family: "Segoe UI", system-ui, sans-serif;
+      font-size: 0.72rem;
+      color: var(--bad);
+      line-height: 1;
+      white-space: nowrap;
+    }
+
+    .toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 18px;
+    }
+
+    .score {
+      margin-top: 14px;
+      padding: 12px 14px;
+      border-radius: 12px;
+      background: var(--bg-soft);
+      font-family: "Segoe UI", system-ui, sans-serif;
+      display: none;
+    }
+
+    .score.show { display: block; }
+
+    .score strong { font-size: 1.15rem; }
+
+    .hidden { display: none !important; }
+
+    @media (max-width: 700px) {
+      .controls { grid-template-columns: 1fr; }
+      .controls .btn-primary { width: 100%; margin-top: 0; }
+      header { flex-direction: column; }
+    }
+  </style>
+</head>
+<body>
+  <div class="app">
+    <header>
+      <div class="brand">
+        <h1>Fill-in-the-Blank Auto-Quizzer</h1>
+        <p>Paste notes, hide the key terms, and quiz yourself without leaving the page.</p>
+      </div>
+      <button class="theme-toggle" id="themeToggle" type="button" aria-label="Toggle light and dark mode">Dark mode</button>
+    </header>
+
+    <section class="panel">
+      <label class="field-label" for="notes">Class notes or textbook paragraph</label>
+      <textarea id="notes" placeholder="Paste a paragraph from your notes. Example: The mitochondria is the powerhouse of the cell and produces ATP through cellular respiration."></textarea>
+
+      <div class="controls">
+        <div class="slider-wrap">
+          <div class="slider-meta">
+            <span>Difficulty</span>
+            <strong id="difficultyLabel">Medium · 30% of key words hidden</strong>
+          </div>
+          <input id="difficulty" type="range" min="0" max="2" step="1" value="1" aria-label="Difficulty" aria-valuemin="0" aria-valuemax="2" aria-valuenow="1" />
+          <div class="slider-ticks" aria-hidden="true">
+            <span>Easy 15%</span>
+            <span>Medium 30%</span>
+            <span>Hard 50%</span>
+          </div>
+        </div>
+        <button class="btn btn-primary" id="generateBtn" type="button">Generate Quiz</button>
+      </div>
+
+      <div class="recent">
+        <h2>Recent study sets</h2>
+        <div class="set-list" id="setList"></div>
+        <p class="empty-note" id="emptySets">No saved sets yet. Generated quizzes stay here, even offline.</p>
+      </div>
+    </section>
+
+    <section class="panel hidden" id="quizPanel">
+      <div class="quiz-head">
+        <h2>Your quiz</h2>
+        <span class="empty-note" id="blankCount"></span>
+      </div>
+      <p class="hint-copy">Click any visible word to hide it. Use the small × on a blank to reveal that word again.</p>
+      <div class="passage" id="passage" aria-live="polite"></div>
+      <div class="toolbar">
+        <button class="btn btn-ghost" id="hintBtn" type="button">Hint</button>
+        <button class="btn btn-primary" id="checkBtn" type="button">Check Answers</button>
+        <button class="btn btn-ghost" id="retryBtn" type="button" disabled>Retry Missed Words Only</button>
+      </div>
+      <div class="score" id="scoreBox"></div>
+    </section>
+  </div>
+
+  <script>
+    const STOPWORDS = new Set([
+      "a","an","the","and","or","but","if","then","than","that","this","these","those","is","are","was","were","be","been","being",
+      "am","do","does","did","doing","have","has","had","having","will","would","shall","should","can","could","may","might","must",
+      "of","in","on","at","to","for","from","by","with","about","as","into","through","during","before","after","above","below",
+      "up","down","out","off","over","under","again","further","once","here","there","when","where","why","how","all","any","both",
+      "each","few","more","most","other","some","such","no","nor","not","only","own","same","so","too","very","just","also","because",
+      "until","while","against","between","among","within","without","per","via","etc","it","its","itself","they","them","their",
+      "theirs","he","him","his","she","her","hers","we","us","our","ours","you","your","yours","i","me","my","mine","who","whom",
+      "which","what","whose","whether","although","though","however","therefore","thus","hence","yet","still","even","ever","never",
+      "always","often","sometimes","already","quite","rather","almost","enough","across","along","around","behind","beside","beyond",
+      "near","upon","onto","like","unlike","since","toward","towards"
+    ]);
+
+    const NOUN_SUFFIXES = /(tion|sion|ment|ness|ity|ism|ology|ance|ence|ship|hood|ist|er|or|age|ure|cy|ics)$/i;
+    const DIFFICULTIES = [
+      { name: "Easy", ratio: 0.15 },
+      { name: "Medium", ratio: 0.30 },
+      { name: "Hard", ratio: 0.50 }
+    ];
+    const STORAGE_SETS = "autoQuizzer.sets";
+    const STORAGE_THEME = "autoQuizzer.theme";
+    const MAX_SETS = 5;
+
+    const notesEl = document.getElementById("notes");
+    const difficultyEl = document.getElementById("difficulty");
+    const difficultyLabel = document.getElementById("difficultyLabel");
+    const generateBtn = document.getElementById("generateBtn");
+    const quizPanel = document.getElementById("quizPanel");
+    const passageEl = document.getElementById("passage");
+    const hintBtn = document.getElementById("hintBtn");
+    const checkBtn = document.getElementById("checkBtn");
+    const retryBtn = document.getElementById("retryBtn");
+    const scoreBox = document.getElementById("scoreBox");
+    const blankCountEl = document.getElementById("blankCount");
+    const setListEl = document.getElementById("setList");
+    const emptySetsEl = document.getElementById("emptySets");
+    const themeToggle = document.getElementById("themeToggle");
+
+    let tokens = [];
+    let focusedBlankId = null;
+    let lastScore = null;
+    let currentSource = "";
+
+    function currentDifficulty() {
+      return DIFFICULTIES[Number(difficultyEl.value)] || DIFFICULTIES[1];
+    }
+
+    function updateDifficultyLabel() {
+      const d = currentDifficulty();
+      difficultyLabel.textContent = `${d.name} · ${Math.round(d.ratio * 100)}% of key words hidden`;
+      difficultyEl.setAttribute("aria-valuenow", difficultyEl.value);
+    }
+
+    function applyTheme(theme) {
+      document.documentElement.setAttribute("data-theme", theme);
+      themeToggle.textContent = theme === "dark" ? "Light mode" : "Dark mode";
+      localStorage.setItem(STORAGE_THEME, theme);
+    }
+
+    function loadTheme() {
+      const saved = localStorage.getItem(STORAGE_THEME);
+      if (saved === "dark" || saved === "light") {
+        applyTheme(saved);
+        return;
+      }
+      const prefersDark = window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches;
+      applyTheme(prefersDark ? "dark" : "light");
+    }
+
+    function tokenize(text) {
+      const parts = text.match(/(\s+|\d+(?:[.,]\d+)+%?|\d+%|[A-Za-z0-9]+(?:['’-][A-Za-z0-9]+)*|[^A-Za-z0-9\s])/g) || [];
+      return parts.map((value, index) => ({
+        id: index,
+        value,
+        kind: /^\s+$/.test(value) ? "space" : /^(?:\d+(?:[.,]\d+)+%?|\d+%|[A-Za-z0-9]+(?:['’-][A-Za-z0-9]+)*)$/.test(value) ? "word" : "punct",
+        blank: false,
+        revealed: false
+      }));
+    }
+
+    function isNumber(word) {
+      return /^\d+([.,]\d+)?%?$/.test(word);
+    }
+
+    function isCapitalized(word) {
+      return /^[A-Z][A-Za-z0-9'’-]*$/.test(word) || /^[A-Z0-9]{2,}$/.test(word);
+    }
+
+    function isKeyWord(token, index, allTokens) {
+      if (token.kind !== "word") return false;
+      const word = token.value;
+      const lower = word.toLowerCase();
+      if (STOPWORDS.has(lower)) return false;
+      if (isNumber(word)) return true;
+      if (word.length >= 7) return true;
+      if (isCapitalized(word) && word.length > 1) return true;
+      if (word.length >= 5 && NOUN_SUFFIXES.test(word)) return true;
+      if (word.length >= 6) return true;
+
+      const prev = previousWord(allTokens, index);
+      if (!prev && word.length >= 5) return true;
+      return false;
+    }
+
+    function previousWord(allTokens, index) {
+      for (let i = index - 1; i >= 0; i -= 1) {
+        if (allTokens[i].kind === "word") return allTokens[i];
+        if (allTokens[i].kind === "punct" && /[.!?]/.test(allTokens[i].value)) return null;
+      }
+      return null;
+    }
+
+    function scoreWord(token) {
+      const word = token.value;
+      let score = 1;
+      if (isNumber(word)) score += 6;
+      if (/^[A-Z0-9]{2,}$/.test(word)) score += 5;
+      if (isCapitalized(word)) score += 4;
+      if (NOUN_SUFFIXES.test(word)) score += 3;
+      score += Math.min(word.length, 12) / 3;
+      return score;
+    }
+
+    function chooseBlanks(allTokens, ratio) {
+      const keyIndexes = allTokens
+        .map((token, index) => ({ token, index }))
+        .filter(({ token, index }) => isKeyWord(token, index, allTokens));
+
+      if (!keyIndexes.length) {
+        return allTokens
+          .map((token, index) => ({ token, index }))
+          .filter(({ token }) => token.kind === "word" && !STOPWORDS.has(token.value.toLowerCase()) && token.value.length >= 4)
+          .map(({ index }) => index);
+      }
+
+      const hideCount = Math.max(1, Math.round(keyIndexes.length * ratio));
+      return keyIndexes
+        .slice()
+        .sort((a, b) => scoreWord(b.token) - scoreWord(a.token) || a.index - b.index)
+        .slice(0, hideCount)
+        .map(({ index }) => index);
+    }
+
+    function blankWidth(word) {
+      return Math.max(3, word.length + 1) + "ch";
+    }
+
+    function renderPassage() {
+      passageEl.innerHTML = "";
+      tokens.forEach((token) => {
+        if (token.kind === "space" || token.kind === "punct") {
+          passageEl.appendChild(document.createTextNode(token.value));
+          return;
+        }
+
+        if (token.blank) {
+          const wrap = document.createElement("span");
+          wrap.className = "blank-wrap";
+          wrap.dataset.id = String(token.id);
+
+          const input = document.createElement("input");
+          input.className = "blank";
+          input.type = "text";
+          input.autocomplete = "off";
+          input.spellcheck = false;
+          input.dataset.id = String(token.id);
+          input.style.width = blankWidth(token.value);
+          input.setAttribute("aria-label", "Fill in the blank");
+          input.value = token.userValue || "";
+          if (token.grade === "correct") input.classList.add("correct");
+          if (token.grade === "wrong") input.classList.add("wrong");
+          if (token.hinted) input.classList.add("hinted");
+
+          input.addEventListener("focus", () => {
+            focusedBlankId = token.id;
+          });
+          input.addEventListener("input", () => {
+            token.userValue = input.value;
+            token.grade = null;
+            token.hinted = false;
+            input.classList.remove("correct", "wrong", "hinted");
+            const key = wrap.querySelector(".answer-key");
+            if (key) key.remove();
+          });
+          input.addEventListener("keydown", (event) => {
+            if (event.key === "Enter") {
+              event.preventDefault();
+              focusNextBlank(token.id);
+            }
+          });
+
+          const reveal = document.createElement("button");
+          reveal.type = "button";
+          reveal.className = "reveal-btn";
+          reveal.title = "Reveal word";
+          reveal.setAttribute("aria-label", "Reveal this word");
+          reveal.textContent = "×";
+          reveal.addEventListener("click", () => {
+            token.blank = false;
+            token.userValue = "";
+            token.grade = null;
+            token.hinted = false;
+            renderPassage();
+            updateBlankCount();
+          });
+
+          wrap.appendChild(input);
+          wrap.appendChild(reveal);
+
+          if (token.grade === "wrong") {
+            const key = document.createElement("span");
+            key.className = "answer-key";
+            key.textContent = token.value;
+            wrap.appendChild(key);
+          }
+
+          passageEl.appendChild(wrap);
+          return;
+        }
+
+        const span = document.createElement("span");
+        span.className = "word";
+        span.textContent = token.value;
+        span.title = "Click to hide this word";
+        span.addEventListener("click", () => {
+          token.blank = true;
+          token.userValue = "";
+          token.grade = null;
+          renderPassage();
+          updateBlankCount();
+          const next = passageEl.querySelector(`.blank[data-id="${token.id}"]`);
+          if (next) next.focus();
+        });
+        passageEl.appendChild(span);
+      });
+    }
+
+    function blanks() {
+      return tokens.filter((token) => token.blank);
+    }
+
+    function updateBlankCount() {
+      const count = blanks().length;
+      blankCountEl.textContent = count === 1 ? "1 blank" : `${count} blanks`;
+    }
+
+    function focusNextBlank(currentId) {
+      const ids = blanks().map((token) => token.id);
+      const pos = ids.indexOf(currentId);
+      const nextId = ids[(pos + 1) % ids.length];
+      const next = passageEl.querySelector(`.blank[data-id="${nextId}"]`);
+      if (next) next.focus();
+    }
+
+    function normalize(value) {
+      return value.trim().toLowerCase().replace(/[’]/g, "'");
+    }
+
+    function generateQuiz(sourceText, persist) {
+      const text = sourceText.replace(/\s+$/g, "");
+      if (!text.trim()) {
+        notesEl.focus();
+        return;
+      }
+
+      currentSource = text;
+      tokens = tokenize(text);
+      const ratio = currentDifficulty().ratio;
+      const chosen = new Set(chooseBlanks(tokens, ratio));
+      tokens.forEach((token, index) => {
+        token.blank = chosen.has(index);
+        token.userValue = "";
+        token.grade = null;
+        token.hinted = false;
+      });
+
+      lastScore = null;
+      focusedBlankId = null;
+      scoreBox.classList.remove("show");
+      scoreBox.textContent = "";
+      retryBtn.disabled = true;
+      quizPanel.classList.remove("hidden");
+      renderPassage();
+      updateBlankCount();
+      if (persist) saveStudySet(text, Number(difficultyEl.value));
+      quizPanel.scrollIntoView({ behavior: "smooth", block: "start" });
+      const firstBlank = passageEl.querySelector(".blank");
+      if (firstBlank) firstBlank.focus();
+    }
+
+    function checkAnswers() {
+      const items = blanks();
+      if (!items.length) return;
+
+      let correct = 0;
+      items.forEach((token) => {
+        const ok = normalize(token.userValue || "") === normalize(token.value);
+        token.grade = ok ? "correct" : "wrong";
+        if (ok) correct += 1;
+      });
+
+      const percent = Math.round((correct / items.length) * 100);
+      lastScore = { correct, total: items.length, percent };
+      scoreBox.classList.add("show");
+      scoreBox.innerHTML = `<strong>${percent}%</strong> · ${correct} of ${items.length} blanks correct`;
+      retryBtn.disabled = correct === items.length;
+      renderPassage();
+    }
+
+    function retryMissed() {
+      if (!lastScore) return;
+      tokens.forEach((token) => {
+        if (!token.blank) return;
+        if (token.grade === "correct") {
+          token.blank = false;
+          token.userValue = "";
+          token.grade = null;
+          token.hinted = false;
+        } else {
+          token.userValue = "";
+          token.grade = null;
+          token.hinted = false;
+        }
+      });
+      lastScore = null;
+      scoreBox.classList.remove("show");
+      retryBtn.disabled = true;
+      renderPassage();
+      updateBlankCount();
+      const firstBlank = passageEl.querySelector(".blank");
+      if (firstBlank) firstBlank.focus();
+    }
+
+    function giveHint() {
+      const items = blanks();
+      if (!items.length) return;
+      let token = items.find((item) => item.id === focusedBlankId);
+      if (!token) token = items.find((item) => !(item.userValue || "").trim()) || items[0];
+      token.userValue = token.value.charAt(0);
+      token.hinted = true;
+      token.grade = null;
+      renderPassage();
+      const input = passageEl.querySelector(`.blank[data-id="${token.id}"]`);
+      if (input) {
+        input.focus();
+        input.setSelectionRange(input.value.length, input.value.length);
+      }
+    }
+
+    function readSets() {
+      try {
+        const parsed = JSON.parse(localStorage.getItem(STORAGE_SETS) || "[]");
+        return Array.isArray(parsed) ? parsed : [];
+      } catch (error) {
+        return [];
+      }
+    }
+
+    function saveStudySet(text, difficulty) {
+      const preview = text.replace(/\s+/g, " ").trim().slice(0, 48);
+      const next = [
+        { text, difficulty, preview, savedAt: Date.now() },
+        ...readSets().filter((set) => set.text !== text)
+      ].slice(0, MAX_SETS);
+      localStorage.setItem(STORAGE_SETS, JSON.stringify(next));
+      renderSets();
+    }
+
+    function renderSets() {
+      const sets = readSets();
+      setListEl.innerHTML = "";
+      emptySetsEl.classList.toggle("hidden", sets.length > 0);
+      sets.forEach((set) => {
+        const chip = document.createElement("button");
+        chip.type = "button";
+        chip.className = "set-chip";
+        const level = DIFFICULTIES[set.difficulty] ? DIFFICULTIES[set.difficulty].name : "Medium";
+        chip.textContent = `${set.preview}${set.text.length > 48 ? "…" : ""} · ${level}`;
+        chip.title = set.text;
+        chip.addEventListener("click", () => {
+          notesEl.value = set.text;
+          difficultyEl.value = String(set.difficulty ?? 1);
+          updateDifficultyLabel();
+          generateQuiz(set.text, false);
+        });
+        setListEl.appendChild(chip);
+      });
+    }
+
+    themeToggle.addEventListener("click", () => {
+      const next = document.documentElement.getAttribute("data-theme") === "dark" ? "light" : "dark";
+      applyTheme(next);
+    });
+
+    difficultyEl.addEventListener("input", updateDifficultyLabel);
+    generateBtn.addEventListener("click", () => generateQuiz(notesEl.value, true));
+    hintBtn.addEventListener("click", giveHint);
+    checkBtn.addEventListener("click", checkAnswers);
+    retryBtn.addEventListener("click", retryMissed);
+
+    loadTheme();
+    updateDifficultyLabel();
+    renderSets();
+  </script>
+</body>
+</html>
