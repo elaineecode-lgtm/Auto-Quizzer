@@ -1380,6 +1380,127 @@
     .wordle-key.present { background: #c9a227; color: #fff; }
     .wordle-key.absent { background: #6b7280; color: #fff; }
 
+    .noggin-canvas-wrap {
+      position: relative;
+      width: min(100%, 360px);
+      margin: 0 auto;
+    }
+
+    .noggin-canvas {
+      display: block;
+      width: 100%;
+      height: auto;
+      border: 1px solid var(--line);
+      border-radius: 16px;
+      background: var(--bg-soft);
+      touch-action: none;
+      cursor: pointer;
+    }
+
+    .canvas-overlay {
+      position: absolute;
+      inset: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 18px;
+      border-radius: 16px;
+      background: rgba(31, 36, 48, 0.28);
+      color: #fff;
+      font-family: "Segoe UI", system-ui, sans-serif;
+      font-weight: 700;
+      text-align: center;
+      pointer-events: none;
+    }
+
+    [data-theme="dark"] .canvas-overlay {
+      background: rgba(8, 10, 16, 0.42);
+    }
+
+    .blast-layout {
+      display: grid;
+      gap: 14px;
+      justify-items: center;
+    }
+
+    .blast-board {
+      display: grid;
+      grid-template-columns: repeat(8, minmax(0, 1fr));
+      gap: 4px;
+      width: min(100%, 360px);
+      padding: 8px;
+      border-radius: 16px;
+      background: var(--bg-soft);
+      touch-action: none;
+    }
+
+    .blast-cell {
+      aspect-ratio: 1;
+      border-radius: 7px;
+      background: var(--bg-elev);
+      border: 1px solid var(--line);
+    }
+
+    .blast-cell.filled { border-color: transparent; }
+    .blast-cell.preview { outline: 2px solid var(--accent); outline-offset: -2px; }
+    .blast-cell.invalid { outline: 2px solid var(--bad); outline-offset: -2px; }
+    .blast-cell.pop {
+      animation: blast-pop 0.28s ease forwards;
+    }
+
+    @keyframes blast-pop {
+      0% { transform: scale(1); opacity: 1; }
+      55% { transform: scale(1.18); opacity: 0.85; }
+      100% { transform: scale(0.2); opacity: 0; }
+    }
+
+    .blast-tray {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 10px;
+      width: min(100%, 360px);
+    }
+
+    .blast-piece {
+      min-height: 88px;
+      border: 1px solid var(--line);
+      border-radius: 14px;
+      background: var(--bg);
+      cursor: pointer;
+      padding: 8px;
+    }
+
+    .blast-piece.selected {
+      border-color: var(--accent);
+      box-shadow: var(--focus);
+    }
+
+    .blast-piece.used {
+      opacity: 0.35;
+      pointer-events: none;
+    }
+
+    .blast-mini {
+      display: grid;
+      gap: 3px;
+      justify-content: center;
+    }
+
+    .blast-mini span {
+      width: 14px;
+      height: 14px;
+      border-radius: 4px;
+    }
+
+    .hide-hint-pulse {
+      animation: hide-pulse 0.7s ease 2;
+    }
+
+    @keyframes hide-pulse {
+      0%, 100% { filter: none; }
+      50% { filter: drop-shadow(0 0 10px #f0c14b); }
+    }
+
     .planner-studio h2 {
       margin: 0 0 6px;
       font-size: 1.2rem;
@@ -2179,6 +2300,8 @@
       .wordle-key { min-width: 28px; padding: 0 6px; }
       .wordle-row { grid-template-columns: repeat(5, 42px); }
       .wordle-tile { width: 42px; height: 42px; }
+      .blast-board { width: min(100%, 340px); }
+      .blast-mini span { width: 12px; height: 12px; }
       .planner-fields { grid-template-columns: 1fr; }
       .planner-actions .btn { width: 100%; }
       .booster-layout,
@@ -2429,6 +2552,21 @@
             <strong>Color Harmony Match</strong>
             <span>Tap the exact matching pastel shade before time runs out.</span>
           </button>
+          <button class="game-card" type="button" data-game="flappy">
+            <div class="game-emoji" aria-hidden="true">🧠</div>
+            <strong>Flappy Noggin</strong>
+            <span>Flap a brain through teal study pillars. Best score is saved.</span>
+          </button>
+          <button class="game-card" type="button" data-game="blast">
+            <div class="game-emoji" aria-hidden="true">🧩</div>
+            <strong>Noggin Block Blast</strong>
+            <span>Place pastel blocks on an 8×8 grid and clear full rows or columns.</span>
+          </button>
+          <button class="game-card" type="button" data-game="hide">
+            <div class="game-emoji" aria-hidden="true">🔍</div>
+            <strong>Where's Noggin?</strong>
+            <span>Find the hidden brain in a crowded study scene before time runs out.</span>
+          </button>
         </div>
       </div>
 
@@ -2595,6 +2733,64 @@
           <button class="btn btn-primary" id="colorStartBtn" type="button">Start match</button>
         </div>
         <p class="game-status" id="colorStatus" aria-live="polite"></p>
+      </div>
+
+      <div class="game-panel hidden" id="flappyGame">
+        <div class="game-toolbar">
+          <button class="btn btn-ghost" id="flappyBackBtn" type="button">All games</button>
+          <div class="game-meta">
+            <span class="game-pill" id="flappyScore">Score 0</span>
+            <span class="game-pill" id="flappyBest">Best 0</span>
+          </div>
+        </div>
+        <p class="game-kicker">Click, tap, or press Space to flap through the teal pillars.</p>
+        <div class="noggin-canvas-wrap">
+          <canvas class="noggin-canvas" id="flappyCanvas" width="360" height="460" aria-label="Flappy Noggin playfield"></canvas>
+          <div class="canvas-overlay" id="flappyOverlay">Tap or Press Space to Start</div>
+        </div>
+        <div class="game-actions">
+          <button class="btn btn-primary hidden" id="flappyAgainBtn" type="button">Play Again</button>
+        </div>
+        <p class="game-status" id="flappyStatus" aria-live="polite"></p>
+      </div>
+
+      <div class="game-panel hidden" id="blastGame">
+        <div class="game-toolbar">
+          <button class="btn btn-ghost" id="blastBackBtn" type="button">All games</button>
+          <div class="game-meta">
+            <span class="game-pill" id="blastScore">Score 0</span>
+            <span class="game-pill" id="blastHigh">High 0</span>
+          </div>
+        </div>
+        <p class="game-kicker">Select a pastel piece, preview it on the board, then tap to place it.</p>
+        <div class="blast-layout">
+          <div class="blast-board" id="blastBoard" aria-label="8 by 8 block board"></div>
+          <div class="blast-tray" id="blastTray" aria-label="Block pieces"></div>
+        </div>
+        <div class="game-actions">
+          <button class="btn btn-primary" id="blastNewBtn" type="button">New game</button>
+        </div>
+        <p class="game-status" id="blastStatus" aria-live="polite"></p>
+      </div>
+
+      <div class="game-panel hidden" id="hideGame">
+        <div class="game-toolbar">
+          <button class="btn btn-ghost" id="hideBackBtn" type="button">All games</button>
+          <div class="game-meta">
+            <span class="game-pill" id="hideRound">Round 1</span>
+            <span class="game-pill" id="hideBest">Best 0</span>
+            <span class="game-pill" id="hideTimer">0:45</span>
+          </div>
+        </div>
+        <p class="game-kicker">Find the brain in the tiny red-and-white hat. Crowds get denser each round.</p>
+        <div class="noggin-canvas-wrap">
+          <canvas class="noggin-canvas" id="hideCanvas" width="360" height="460" aria-label="Hidden character search scene"></canvas>
+        </div>
+        <div class="game-actions">
+          <button class="btn btn-primary" id="hideStartBtn" type="button">Start search</button>
+          <button class="btn btn-ghost" id="hideHintBtn" type="button">Hint Pulse</button>
+        </div>
+        <p class="game-status" id="hideStatus" aria-live="polite"></p>
       </div>
     </section>
 
@@ -9657,6 +9853,9 @@
     const STORAGE_MERGE = "autoQuizzer.mergeBest";
     const STORAGE_TRIVIA = "autoQuizzer.triviaHigh";
     const STORAGE_COLOR = "autoQuizzer.colorBest";
+    const STORAGE_FLAPPY = "autoQuizzer.flappyBest";
+    const STORAGE_BLAST = "autoQuizzer.blastHigh";
+    const STORAGE_HIDE = "autoQuizzer.hideBest";
     const VOCAB_BANK = [
       "fraction", "habitat", "democracy", "equation", "latitude", "citizen",
       "ecosystem", "algorithm", "revolution", "molecule", "geometry", "climate",
@@ -9678,7 +9877,10 @@
     const triviaGame = document.getElementById("triviaGame");
     const wordleGame = document.getElementById("wordleGame");
     const colorGame = document.getElementById("colorGame");
-    const GAME_PANELS = [scrambleGame, memoryGame, mathGame, mergeGame, typingGame, oddGame, triviaGame, wordleGame, colorGame];
+    const flappyGame = document.getElementById("flappyGame");
+    const blastGame = document.getElementById("blastGame");
+    const hideGame = document.getElementById("hideGame");
+    const GAME_PANELS = [scrambleGame, memoryGame, mathGame, mergeGame, typingGame, oddGame, triviaGame, wordleGame, colorGame, flappyGame, blastGame, hideGame];
     const scrambleLetters = document.getElementById("scrambleLetters");
     const scrambleAnswer = document.getElementById("scrambleAnswer");
     const scrambleStreakEl = document.getElementById("scrambleStreak");
@@ -9763,6 +9965,33 @@
     let colorBusy = false;
     let colorAnswer = "";
 
+    let flappyRaf = 0;
+    let flappyRunning = false;
+    let flappyWaiting = true;
+    let flappyOver = false;
+    let flappyScore = 0;
+    let flappyBird = { x: 78, y: 210, vy: 0, r: 16 };
+    let flappyPipes = [];
+    let flappySpawn = 0;
+
+    let blastBoard = [];
+    let blastPieces = [];
+    let blastSelected = -1;
+    let blastScore = 0;
+    let blastLocked = false;
+    let blastPreview = null;
+    let blastDelayId = null;
+    let blastCombo = 0;
+
+    let hideRaf = 0;
+    let hideTimerId = null;
+    let hideRunning = false;
+    let hideSeconds = 45;
+    let hideRound = 1;
+    let hideItems = [];
+    let hideTarget = null;
+    let hideHintUntil = 0;
+
     function shuffleList(list) {
       const copy = [...list];
       for (let i = copy.length - 1; i > 0; i -= 1) {
@@ -9803,6 +10032,9 @@
       triviaGame.classList.toggle("hidden", name !== "trivia");
       wordleGame.classList.toggle("hidden", name !== "wordle");
       colorGame.classList.toggle("hidden", name !== "color");
+      flappyGame.classList.toggle("hidden", name !== "flappy");
+      blastGame.classList.toggle("hidden", name !== "blast");
+      hideGame.classList.toggle("hidden", name !== "hide");
       if (name === "scramble") startScrambleRound();
       if (name === "memory") startMemoryGame();
       if (name === "math") resetMathGame();
@@ -9812,6 +10044,9 @@
       if (name === "trivia") resetTriviaGame();
       if (name === "wordle") startWordleGame();
       if (name === "color") resetColorGame();
+      if (name === "flappy") resetFlappyGame();
+      if (name === "blast") startBlastGame();
+      if (name === "hide") resetHideGame();
     }
 
     function clearGameTimer(timerId) {
@@ -9831,11 +10066,20 @@
       typingTimerId = clearGameTimer(typingTimerId);
       oddTimerId = clearGameTimer(oddTimerId);
       colorTimerId = clearGameTimer(colorTimerId);
+      hideTimerId = clearGameTimer(hideTimerId);
       mathDelayId = clearGameTimeout(mathDelayId);
       memoryDelayId = clearGameTimeout(memoryDelayId);
       triviaDelayId = clearGameTimeout(triviaDelayId);
       oddDelayId = clearGameTimeout(oddDelayId);
       colorDelayId = clearGameTimeout(colorDelayId);
+      blastDelayId = clearGameTimeout(blastDelayId);
+      flappyRaf = cancelGameFrame(flappyRaf);
+      hideRaf = cancelGameFrame(hideRaf);
+    }
+
+    function cancelGameFrame(frameId) {
+      if (frameId) cancelAnimationFrame(frameId);
+      return 0;
     }
 
     function stopAllMiniGames() {
@@ -9850,6 +10094,10 @@
       colorBusy = true;
       mergeLocked = true;
       wordleLocked = true;
+      flappyRunning = false;
+      flappyWaiting = true;
+      blastLocked = true;
+      hideRunning = false;
     }
 
     function resumeMiniGames() {
@@ -9882,6 +10130,19 @@
           document.getElementById("colorTimer").textContent = formatClock(colorSeconds);
           if (colorSeconds <= 0) finishColorGame();
         }, 1000);
+      }
+      if (!flappyGame.classList.contains("hidden") && flappyRunning && !flappyOver && !flappyRaf) {
+        flappyLoop();
+      }
+      if (!hideGame.classList.contains("hidden") && hideRunning && hideSeconds > 0 && !hideTimerId) {
+        hideTimerId = setInterval(() => {
+          hideSeconds -= 1;
+          document.getElementById("hideTimer").textContent = formatClock(hideSeconds);
+          if (hideSeconds <= 0) finishHideRound(false);
+        }, 1000);
+      }
+      if (!hideGame.classList.contains("hidden") && hideRunning && !hideRaf) {
+        hideLoop();
       }
     }
 
@@ -10839,8 +11100,518 @@
       setGameStatus(document.getElementById("colorStatus"), `Time. Streak ${colorStreak}.`, colorStreak >= best ? "good" : "");
     }
 
+    function themeColor(name) {
+      return getComputedStyle(document.documentElement).getPropertyValue(name).trim();
+    }
+
+    function fitCanvas(canvas) {
+      const ratio = Math.max(1, window.devicePixelRatio || 1);
+      if (canvas.width !== 360 * ratio || canvas.height !== 460 * ratio) {
+        canvas.width = 360 * ratio;
+        canvas.height = 460 * ratio;
+      }
+      const ctx = canvas.getContext("2d");
+      ctx.setTransform(ratio, 0, 0, ratio, 0, 0);
+      return ctx;
+    }
+
+    function canvasPoint(canvas, event) {
+      const rect = canvas.getBoundingClientRect();
+      return {
+        x: ((event.clientX - rect.left) / rect.width) * 360,
+        y: ((event.clientY - rect.top) / rect.height) * 460
+      };
+    }
+
+    function resetFlappyGame() {
+      flappyRaf = cancelGameFrame(flappyRaf);
+      flappyRunning = false;
+      flappyWaiting = true;
+      flappyOver = false;
+      flappyScore = 0;
+      flappyBird = { x: 78, y: 210, vy: 0, r: 16 };
+      flappyPipes = [];
+      flappySpawn = 0;
+      document.getElementById("flappyScore").textContent = "Score 0";
+      document.getElementById("flappyBest").textContent = `Best ${readStoredNumber(STORAGE_FLAPPY)}`;
+      document.getElementById("flappyAgainBtn").classList.add("hidden");
+      document.getElementById("flappyOverlay").classList.remove("hidden");
+      document.getElementById("flappyOverlay").textContent = "Tap or Press Space to Start";
+      setGameStatus(document.getElementById("flappyStatus"), "Tap or Press Space to Start.", "");
+      drawFlappy();
+    }
+
+    function startFlappyGame() {
+      if (flappyOver) resetFlappyGame();
+      flappyWaiting = false;
+      flappyRunning = true;
+      flappyOver = false;
+      document.getElementById("flappyOverlay").classList.add("hidden");
+      document.getElementById("flappyAgainBtn").classList.add("hidden");
+      setGameStatus(document.getElementById("flappyStatus"), "Flap through the pillars.", "");
+      flapNoggin();
+      if (!flappyRaf) flappyLoop();
+    }
+
+    function flapNoggin() {
+      if (flappyGame.classList.contains("hidden") || flappyOver) return;
+      if (flappyWaiting) {
+        startFlappyGame();
+        return;
+      }
+      if (!flappyRunning) return;
+      flappyBird.vy = -6.4;
+    }
+
+    function spawnFlappyPipe() {
+      const gap = 128;
+      const top = 48 + Math.random() * 200;
+      flappyPipes.push({ x: 380, top, gap, scored: false });
+    }
+
+    function flappyLoop() {
+      flappyRaf = 0;
+      if (!flappyRunning || flappyGame.classList.contains("hidden") || gamesStudio.classList.contains("hidden")) return;
+      updateFlappy();
+      drawFlappy();
+      if (flappyRunning && !flappyOver) flappyRaf = requestAnimationFrame(flappyLoop);
+    }
+
+    function updateFlappy() {
+      flappyBird.vy += 0.32;
+      flappyBird.y += flappyBird.vy;
+      flappySpawn += 1;
+      if (flappySpawn > 92) {
+        spawnFlappyPipe();
+        flappySpawn = 0;
+      }
+      flappyPipes.forEach((pipe) => {
+        pipe.x -= 2.35;
+        if (!pipe.scored && pipe.x + 52 < flappyBird.x) {
+          pipe.scored = true;
+          flappyScore += 1;
+          document.getElementById("flappyScore").textContent = `Score ${flappyScore}`;
+        }
+      });
+      flappyPipes = flappyPipes.filter((pipe) => pipe.x > -60);
+      const hitPipe = flappyPipes.some((pipe) => {
+        const inX = flappyBird.x + flappyBird.r > pipe.x && flappyBird.x - flappyBird.r < pipe.x + 52;
+        const inGap = flappyBird.y - flappyBird.r > pipe.top && flappyBird.y + flappyBird.r < pipe.top + pipe.gap;
+        return inX && !inGap;
+      });
+      if (flappyBird.y + flappyBird.r >= 460 || flappyBird.y - flappyBird.r <= 0 || hitPipe) finishFlappyGame();
+    }
+
+    function drawFlappy() {
+      const canvas = document.getElementById("flappyCanvas");
+      const ctx = fitCanvas(canvas);
+      ctx.clearRect(0, 0, 360, 460);
+      ctx.fillStyle = themeColor("--bg-soft");
+      ctx.fillRect(0, 0, 360, 460);
+      ctx.fillStyle = themeColor("--accent");
+      flappyPipes.forEach((pipe) => {
+        ctx.fillRect(pipe.x, 0, 52, pipe.top);
+        ctx.fillRect(pipe.x, pipe.top + pipe.gap, 52, 460 - pipe.top - pipe.gap);
+        ctx.fillStyle = themeColor("--accent-hover");
+        ctx.fillRect(pipe.x - 3, pipe.top - 14, 58, 14);
+        ctx.fillRect(pipe.x - 3, pipe.top + pipe.gap, 58, 14);
+        ctx.fillStyle = themeColor("--accent");
+      });
+      ctx.font = '32px "Noto Color Emoji", "Segoe UI Emoji", sans-serif';
+      ctx.textAlign = "center";
+      ctx.textBaseline = "middle";
+      ctx.fillText("🧠", flappyBird.x, flappyBird.y);
+    }
+
+    function finishFlappyGame() {
+      flappyRunning = false;
+      flappyOver = true;
+      flappyRaf = cancelGameFrame(flappyRaf);
+      const best = readStoredNumber(STORAGE_FLAPPY);
+      if (flappyScore > best) localStorage.setItem(STORAGE_FLAPPY, String(flappyScore));
+      document.getElementById("flappyBest").textContent = `Best ${readStoredNumber(STORAGE_FLAPPY)}`;
+      document.getElementById("flappyOverlay").classList.remove("hidden");
+      document.getElementById("flappyOverlay").textContent = `Score ${flappyScore}`;
+      document.getElementById("flappyAgainBtn").classList.remove("hidden");
+      setGameStatus(document.getElementById("flappyStatus"), `Crashed at ${flappyScore}. Play again?`, flappyScore >= best ? "good" : "bad");
+      drawFlappy();
+    }
+
+    const BLAST_SHAPES = [
+      [[0, 0]],
+      [[0, 0], [0, 1]],
+      [[0, 0], [1, 0]],
+      [[0, 0], [0, 1], [0, 2]],
+      [[0, 0], [1, 0], [2, 0]],
+      [[0, 0], [0, 1], [0, 2], [0, 3]],
+      [[0, 0], [1, 0], [2, 0], [3, 0]],
+      [[0, 0], [0, 1], [1, 0], [1, 1]],
+      [[0, 0], [1, 0], [2, 0], [2, 1]],
+      [[0, 0], [0, 1], [0, 2], [1, 2]],
+      [[0, 1], [1, 1], [2, 1], [2, 0]],
+      [[0, 0], [0, 1], [1, 1], [1, 2]],
+      [[0, 0], [0, 1], [0, 2], [1, 0], [1, 1], [1, 2], [2, 0], [2, 1], [2, 2]]
+    ];
+    const BLAST_COLORS = ["#f3c6b8", "#f0d59a", "#c9dfb8", "#b7d4e8", "#d7c4e8", "#f2c6d8", "#cfe3d8"];
+
+    function startBlastGame() {
+      blastDelayId = clearGameTimeout(blastDelayId);
+      blastBoard = Array.from({ length: 8 }, () => Array(8).fill(""));
+      blastScore = 0;
+      blastCombo = 0;
+      blastLocked = false;
+      blastSelected = -1;
+      blastPreview = null;
+      dealBlastPieces();
+      renderBlast();
+      document.getElementById("blastHigh").textContent = `High ${readStoredNumber(STORAGE_BLAST)}`;
+      setGameStatus(document.getElementById("blastStatus"), "Select a piece, then tap the board.", "");
+    }
+
+    function dealBlastPieces() {
+      blastPieces = Array.from({ length: 3 }, () => ({
+        shape: BLAST_SHAPES[Math.floor(Math.random() * BLAST_SHAPES.length)],
+        color: BLAST_COLORS[Math.floor(Math.random() * BLAST_COLORS.length)],
+        used: false
+      }));
+      blastSelected = -1;
+    }
+
+    function blastShapeSize(shape) {
+      return {
+        rows: Math.max(...shape.map((cell) => cell[0])) + 1,
+        cols: Math.max(...shape.map((cell) => cell[1])) + 1
+      };
+    }
+
+    function canPlaceBlast(shape, row, col) {
+      return shape.every(([dr, dc]) => {
+        const r = row + dr;
+        const c = col + dc;
+        return r >= 0 && c >= 0 && r < 8 && c < 8 && !blastBoard[r][c];
+      });
+    }
+
+    function blastHasMove() {
+      return blastPieces.some((piece) => {
+        if (piece.used) return false;
+        for (let r = 0; r < 8; r += 1) {
+          for (let c = 0; c < 8; c += 1) {
+            if (canPlaceBlast(piece.shape, r, c)) return true;
+          }
+        }
+        return false;
+      });
+    }
+
+    function renderBlast() {
+      const board = document.getElementById("blastBoard");
+      board.innerHTML = "";
+      for (let r = 0; r < 8; r += 1) {
+        for (let c = 0; c < 8; c += 1) {
+          const cell = document.createElement("button");
+          cell.type = "button";
+          cell.className = "blast-cell";
+          cell.dataset.row = String(r);
+          cell.dataset.col = String(c);
+          if (blastBoard[r][c]) {
+            cell.classList.add("filled");
+            cell.style.background = blastBoard[r][c];
+          }
+          board.appendChild(cell);
+        }
+      }
+      paintBlastPreview();
+      const tray = document.getElementById("blastTray");
+      tray.innerHTML = "";
+      blastPieces.forEach((piece, index) => {
+        const button = document.createElement("button");
+        button.type = "button";
+        button.className = "blast-piece" + (blastSelected === index ? " selected" : "") + (piece.used ? " used" : "");
+        const size = blastShapeSize(piece.shape);
+        const mini = document.createElement("div");
+        mini.className = "blast-mini";
+        mini.style.gridTemplateColumns = `repeat(${size.cols}, 14px)`;
+        for (let r = 0; r < size.rows; r += 1) {
+          for (let c = 0; c < size.cols; c += 1) {
+            const block = document.createElement("span");
+            const filled = piece.shape.some(([dr, dc]) => dr === r && dc === c);
+            block.style.background = filled ? piece.color : "transparent";
+            mini.appendChild(block);
+          }
+        }
+        button.appendChild(mini);
+        button.addEventListener("click", () => selectBlastPiece(index));
+        tray.appendChild(button);
+      });
+      document.getElementById("blastScore").textContent = `Score ${blastScore}`;
+    }
+
+    function selectBlastPiece(index) {
+      if (blastLocked || blastPieces[index].used) return;
+      blastSelected = index;
+      renderBlast();
+      setGameStatus(document.getElementById("blastStatus"), "Preview the piece on the board, then tap to place.", "");
+    }
+
+    function blastCellFromEvent(event) {
+      const cell = event.target.closest(".blast-cell");
+      if (!cell) return null;
+      return { row: Number(cell.dataset.row), col: Number(cell.dataset.col) };
+    }
+
+    function paintBlastPreview() {
+      document.querySelectorAll(".blast-cell").forEach((cell) => {
+        const r = Number(cell.dataset.row);
+        const c = Number(cell.dataset.col);
+        cell.classList.remove("preview", "invalid");
+        cell.style.background = blastBoard[r][c] || "";
+      });
+      if (!blastPreview || blastSelected < 0) return;
+      const piece = blastPieces[blastSelected];
+      const valid = canPlaceBlast(piece.shape, blastPreview.row, blastPreview.col);
+      piece.shape.forEach(([dr, dc]) => {
+        const r = blastPreview.row + dr;
+        const c = blastPreview.col + dc;
+        const cell = document.querySelector(`.blast-cell[data-row="${r}"][data-col="${c}"]`);
+        if (!cell) return;
+        cell.classList.add(valid ? "preview" : "invalid");
+        if (valid && !blastBoard[r][c]) cell.style.background = piece.color;
+      });
+    }
+
+    function previewBlastAt(row, col) {
+      if (blastLocked || blastSelected < 0) return;
+      if (blastPreview && blastPreview.row === row && blastPreview.col === col) return;
+      blastPreview = { row, col };
+      paintBlastPreview();
+    }
+
+    function placeBlastPiece(row, col) {
+      if (blastLocked || blastSelected < 0) return;
+      const piece = blastPieces[blastSelected];
+      if (!canPlaceBlast(piece.shape, row, col)) {
+        setGameStatus(document.getElementById("blastStatus"), "That piece does not fit there.", "bad");
+        return;
+      }
+      piece.shape.forEach(([dr, dc]) => {
+        blastBoard[row + dr][col + dc] = piece.color;
+      });
+      blastScore += piece.shape.length;
+      piece.used = true;
+      blastSelected = -1;
+      blastPreview = null;
+      clearBlastLines();
+    }
+
+    function clearBlastLines() {
+      const rows = [];
+      const cols = [];
+      for (let r = 0; r < 8; r += 1) {
+        if (blastBoard[r].every(Boolean)) rows.push(r);
+      }
+      for (let c = 0; c < 8; c += 1) {
+        if (blastBoard.every((row) => row[c])) cols.push(c);
+      }
+      const lines = rows.length + cols.length;
+      if (!lines) {
+        blastCombo = 0;
+        finishBlastTurn();
+        return;
+      }
+      blastCombo += 1;
+      blastScore += lines * 10 * blastCombo;
+      blastLocked = true;
+      renderBlast();
+      rows.forEach((r) => {
+        for (let c = 0; c < 8; c += 1) {
+          document.querySelector(`.blast-cell[data-row="${r}"][data-col="${c}"]`)?.classList.add("pop");
+        }
+      });
+      cols.forEach((c) => {
+        for (let r = 0; r < 8; r += 1) {
+          document.querySelector(`.blast-cell[data-row="${r}"][data-col="${c}"]`)?.classList.add("pop");
+        }
+      });
+      setGameStatus(document.getElementById("blastStatus"), `Cleared ${lines} line${lines > 1 ? "s" : ""}! Combo x${blastCombo}.`, "good");
+      blastDelayId = setTimeout(() => {
+        blastDelayId = null;
+        if (blastGame.classList.contains("hidden")) return;
+        rows.forEach((r) => {
+          blastBoard[r] = Array(8).fill("");
+        });
+        cols.forEach((c) => {
+          blastBoard.forEach((row) => {
+            row[c] = "";
+          });
+        });
+        blastLocked = false;
+        finishBlastTurn();
+      }, 280);
+    }
+
+    function finishBlastTurn() {
+      if (blastPieces.every((piece) => piece.used)) dealBlastPieces();
+      const high = readStoredNumber(STORAGE_BLAST);
+      if (blastScore > high) localStorage.setItem(STORAGE_BLAST, String(blastScore));
+      document.getElementById("blastHigh").textContent = `High ${readStoredNumber(STORAGE_BLAST)}`;
+      renderBlast();
+      if (!blastHasMove()) {
+        blastLocked = true;
+        setGameStatus(document.getElementById("blastStatus"), `No more moves. Score ${blastScore}.`, "bad");
+      } else {
+        setGameStatus(document.getElementById("blastStatus"), "Select a piece, then tap the board.", "");
+      }
+    }
+
+    const HIDE_CROWD = ["🤓", "🧐", "🥸", "👩‍🎓", "🧑‍🔬", "📚", "📖", "✏️", "👓", "🌍", "🌎", "📝", "🎒", "🔬", "🧪", "🗺️", "📐", "🖊️"];
+
+    function resetHideGame() {
+      hideTimerId = clearGameTimer(hideTimerId);
+      hideRaf = cancelGameFrame(hideRaf);
+      hideRunning = false;
+      hideSeconds = 45;
+      hideRound = 1;
+      hideItems = [];
+      hideTarget = null;
+      hideHintUntil = 0;
+      document.getElementById("hideRound").textContent = "Round 1";
+      document.getElementById("hideBest").textContent = `Best ${readStoredNumber(STORAGE_HIDE)}`;
+      document.getElementById("hideTimer").textContent = "0:45";
+      document.getElementById("hideStartBtn").classList.remove("hidden");
+      document.getElementById("hideStartBtn").textContent = "Start search";
+      setGameStatus(document.getElementById("hideStatus"), "Tap Start search, then find the brain in the striped hat.", "");
+      drawHideScene();
+    }
+
+    function startHideSearch() {
+      hideTimerId = clearGameTimer(hideTimerId);
+      hideRaf = cancelGameFrame(hideRaf);
+      hideRunning = true;
+      hideSeconds = 45;
+      hideHintUntil = 0;
+      document.getElementById("hideStartBtn").classList.add("hidden");
+      document.getElementById("hideTimer").textContent = "0:45";
+      document.getElementById("hideRound").textContent = `Round ${hideRound}`;
+      buildHideScene();
+      setGameStatus(document.getElementById("hideStatus"), "Find Noggin in the crowd.", "");
+      hideTimerId = setInterval(() => {
+        hideSeconds -= 1;
+        document.getElementById("hideTimer").textContent = formatClock(hideSeconds);
+        if (hideSeconds <= 0) finishHideRound(false);
+      }, 1000);
+      hideLoop();
+    }
+
+    function hideCrowdCount() {
+      return Math.min(120, 80 + (hideRound - 1) * 8);
+    }
+
+    function buildHideScene() {
+      const count = hideCrowdCount();
+      hideItems = [];
+      for (let i = 0; i < count; i += 1) {
+        hideItems.push({
+          x: 18 + Math.random() * 324,
+          y: 22 + Math.random() * 416,
+          emoji: HIDE_CROWD[Math.floor(Math.random() * HIDE_CROWD.length)],
+          size: 16 + Math.random() * 10,
+          rot: (Math.random() - 0.5) * 0.7,
+          target: false
+        });
+      }
+      hideTarget = {
+        x: 24 + Math.random() * 312,
+        y: 28 + Math.random() * 404,
+        emoji: "🧠",
+        size: 22,
+        rot: 0,
+        target: true
+      };
+      hideItems.push(hideTarget);
+    }
+
+    function hideLoop() {
+      hideRaf = 0;
+      if (hideGame.classList.contains("hidden") || gamesStudio.classList.contains("hidden")) return;
+      drawHideScene();
+      if (hideRunning || hideHintUntil > Date.now()) hideRaf = requestAnimationFrame(hideLoop);
+    }
+
+    function drawHideScene() {
+      const canvas = document.getElementById("hideCanvas");
+      const ctx = fitCanvas(canvas);
+      ctx.clearRect(0, 0, 360, 460);
+      ctx.fillStyle = themeColor("--bg-soft");
+      ctx.fillRect(0, 0, 360, 460);
+      hideItems.forEach((item) => {
+        ctx.save();
+        ctx.translate(item.x, item.y);
+        ctx.rotate(item.rot);
+        ctx.font = `${item.size}px "Noto Color Emoji", "Segoe UI Emoji", sans-serif`;
+        ctx.textAlign = "center";
+        ctx.textBaseline = "middle";
+        ctx.fillText(item.emoji, 0, 0);
+        if (item.target) {
+          ctx.fillStyle = "#d64545";
+          ctx.fillRect(-9, -18, 18, 7);
+          ctx.fillStyle = "#fff";
+          ctx.fillRect(-9, -16, 18, 2);
+          ctx.fillRect(-9, -13, 18, 2);
+          if (hideHintUntil > Date.now()) {
+            const pulse = 10 + Math.sin(Date.now() / 90) * 4;
+            ctx.strokeStyle = "#f0c14b";
+            ctx.lineWidth = 3;
+            ctx.beginPath();
+            ctx.arc(0, 0, pulse + 8, 0, Math.PI * 2);
+            ctx.stroke();
+          }
+        }
+        ctx.restore();
+      });
+    }
+
+    function chooseHidePoint(event) {
+      if (!hideRunning) return;
+      const point = canvasPoint(event.currentTarget, event);
+      const hit = [...hideItems].reverse().find((item) => Math.hypot(item.x - point.x, item.y - point.y) <= item.size * 0.7);
+      if (hit && hit.target) finishHideRound(true);
+      else setGameStatus(document.getElementById("hideStatus"), "Keep looking for the striped hat.", "bad");
+    }
+
+    function pulseHideHint() {
+      if (!hideRunning || !hideTarget) return;
+      hideHintUntil = Date.now() + 1600;
+      if (!hideRaf) hideLoop();
+      setGameStatus(document.getElementById("hideStatus"), "Noggin is pulsing gold for a moment.", "");
+    }
+
+    function finishHideRound(found) {
+      hideTimerId = clearGameTimer(hideTimerId);
+      hideRunning = false;
+      hideRaf = cancelGameFrame(hideRaf);
+      drawHideScene();
+      document.getElementById("hideStartBtn").classList.remove("hidden");
+      if (found) {
+        const best = readStoredNumber(STORAGE_HIDE);
+        if (hideRound > best) localStorage.setItem(STORAGE_HIDE, String(hideRound));
+        document.getElementById("hideBest").textContent = `Best ${readStoredNumber(STORAGE_HIDE)}`;
+        hideRound += 1;
+        document.getElementById("hideStartBtn").textContent = "Next round";
+        setGameStatus(document.getElementById("hideStatus"), "Found Noggin! The next crowd is denser.", "good");
+      } else {
+        hideRound = 1;
+        document.getElementById("hideStartBtn").textContent = "Play again";
+        setGameStatus(document.getElementById("hideStatus"), "Time. Noggin stayed hidden.", "bad");
+      }
+    }
+
     function handleMiniGameKeys(event) {
       if (gamesStudio.classList.contains("hidden")) return;
+      if (!flappyGame.classList.contains("hidden") && (event.key === " " || event.key === "Spacebar")) {
+        event.preventDefault();
+        flapNoggin();
+      }
       if (!mergeGame.classList.contains("hidden")) {
         const map = { ArrowUp: "up", ArrowDown: "down", ArrowLeft: "left", ArrowRight: "right" };
         if (map[event.key]) {
@@ -10865,7 +11636,7 @@
       document.querySelectorAll(".game-card").forEach((card) => {
         card.addEventListener("click", () => openMiniGame(card.dataset.game));
       });
-      ["scramble", "memory", "math", "merge", "typing", "odd", "trivia", "wordle", "color"].forEach((name) => {
+      ["scramble", "memory", "math", "merge", "typing", "odd", "trivia", "wordle", "color", "flappy", "blast", "hide"].forEach((name) => {
         document.getElementById(`${name}BackBtn`).addEventListener("click", showGamePicker);
       });
       document.getElementById("scrambleHintBtn").addEventListener("click", hintScramble);
@@ -10899,12 +11670,42 @@
       document.getElementById("triviaStartBtn").addEventListener("click", startTriviaBlitz);
       document.getElementById("wordleNewBtn").addEventListener("click", startWordleGame);
       document.getElementById("colorStartBtn").addEventListener("click", startColorSprint);
+      const flappyCanvas = document.getElementById("flappyCanvas");
+      flappyCanvas.addEventListener("pointerdown", (event) => {
+        event.preventDefault();
+        flapNoggin();
+      });
+      document.getElementById("flappyAgainBtn").addEventListener("click", () => {
+        resetFlappyGame();
+        startFlappyGame();
+      });
+      document.getElementById("blastNewBtn").addEventListener("click", startBlastGame);
+      const blastBoardEl = document.getElementById("blastBoard");
+      blastBoardEl.addEventListener("pointermove", (event) => {
+        const cell = blastCellFromEvent(event);
+        if (cell) previewBlastAt(cell.row, cell.col);
+      });
+      blastBoardEl.addEventListener("pointerdown", (event) => {
+        const cell = blastCellFromEvent(event);
+        if (!cell) return;
+        previewBlastAt(cell.row, cell.col);
+      });
+      blastBoardEl.addEventListener("click", (event) => {
+        const cell = blastCellFromEvent(event);
+        if (cell) placeBlastPiece(cell.row, cell.col);
+      });
+      document.getElementById("hideStartBtn").addEventListener("click", startHideSearch);
+      document.getElementById("hideHintBtn").addEventListener("click", pulseHideHint);
+      document.getElementById("hideCanvas").addEventListener("pointerdown", chooseHidePoint);
       document.addEventListener("keydown", handleMiniGameKeys);
       renderMemoryBest();
       mathHighEl.textContent = `High ${readMathHigh()}`;
       document.getElementById("mergeBest").textContent = `Best ${readStoredNumber(STORAGE_MERGE)}`;
       document.getElementById("triviaHigh").textContent = `High ${readStoredNumber(STORAGE_TRIVIA)}`;
       document.getElementById("colorBest").textContent = `Best ${readStoredNumber(STORAGE_COLOR)}`;
+      document.getElementById("flappyBest").textContent = `Best ${readStoredNumber(STORAGE_FLAPPY)}`;
+      document.getElementById("blastHigh").textContent = `High ${readStoredNumber(STORAGE_BLAST)}`;
+      document.getElementById("hideBest").textContent = `Best ${readStoredNumber(STORAGE_HIDE)}`;
     }
 
     const STORAGE_PLAN = "autoQuizzer.projectPlan";
