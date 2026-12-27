@@ -539,6 +539,7 @@
       display: flex;
       justify-content: center;
       margin: 0 0 18px;
+      max-width: 100%;
     }
 
     .mode-switch {
@@ -550,6 +551,10 @@
       background: var(--bg-soft);
       box-shadow: var(--shadow);
       font-family: "Segoe UI", system-ui, sans-serif;
+      max-width: 100%;
+      flex-wrap: nowrap;
+      white-space: nowrap;
+      overflow-x: auto;
     }
 
     .mode-tab {
@@ -557,10 +562,12 @@
       background: transparent;
       color: var(--ink-soft);
       border-radius: 999px;
-      padding: 9px 18px;
+      padding: 9px 14px;
       cursor: pointer;
       font-weight: 700;
-      font-size: 0.92rem;
+      font-size: 0.88rem;
+      white-space: nowrap;
+      flex: 0 0 auto;
     }
 
     .mode-tab[aria-selected="true"] {
@@ -1421,6 +1428,361 @@
       margin-top: 10px;
     }
 
+    .flash-studio h2,
+    .calc-studio h2 {
+      margin: 0 0 6px;
+      font-size: 1.2rem;
+    }
+
+    .flash-lead,
+    .calc-lead,
+    .flash-status,
+    .flash-meta,
+    .flash-progress-label,
+    .calc-history,
+    .calc-display,
+    .tint-picker,
+    .deck-list,
+    .card-editor-list {
+      font-family: "Segoe UI", system-ui, sans-serif;
+    }
+
+    .flash-lead,
+    .calc-lead {
+      margin: 0 0 16px;
+      color: var(--ink-soft);
+    }
+
+    .flash-layout,
+    .calc-layout {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+      gap: 16px;
+    }
+
+    .flash-block,
+    .calc-block {
+      border: 1px solid var(--line);
+      background: var(--bg);
+      border-radius: var(--radius);
+      padding: 14px;
+    }
+
+    .flash-block h3,
+    .calc-block h3 {
+      margin: 0 0 10px;
+      font-size: 1.02rem;
+    }
+
+    .flash-fields {
+      display: grid;
+      gap: 10px;
+    }
+
+    .flash-fields input,
+    .flash-fields textarea,
+    .deck-name-row input {
+      width: 100%;
+      border: 1px solid var(--line);
+      background: var(--bg-elev);
+      color: var(--ink);
+      border-radius: 12px;
+      padding: 10px 12px;
+    }
+
+    .flash-fields textarea { min-height: 78px; }
+
+    .flash-fields input:focus,
+    .flash-fields textarea:focus,
+    .deck-name-row input:focus {
+      outline: none;
+      box-shadow: var(--focus);
+      border-color: var(--accent);
+    }
+
+    .deck-name-row {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) auto;
+      gap: 8px;
+      margin-bottom: 10px;
+    }
+
+    .tint-picker {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin: 4px 0 12px;
+    }
+
+    .tint-swatch {
+      border: 1px solid var(--line);
+      border-radius: 999px;
+      padding: 8px 12px;
+      cursor: pointer;
+      font-weight: 700;
+      font-size: 0.82rem;
+      min-height: 44px;
+    }
+
+    .tint-swatch[aria-pressed="true"] {
+      box-shadow: var(--focus);
+      border-color: var(--accent);
+    }
+
+    .tint-cream { background: #fff6e4; color: #3d3424; }
+    .tint-mint { background: #e4f3ea; color: #1e3d32; }
+    .tint-lavender { background: #eee6f6; color: #3a2d4a; }
+    .tint-peach { background: #fde8dc; color: #4a2f24; }
+
+    [data-theme="dark"] .tint-cream { background: #3a3324; color: #f6ead0; }
+    [data-theme="dark"] .tint-mint { background: #1e332c; color: #d7f0e4; }
+    [data-theme="dark"] .tint-lavender { background: #2d2740; color: #eadff8; }
+    [data-theme="dark"] .tint-peach { background: #3a2a24; color: #f8ddd0; }
+
+    .flash-actions,
+    .study-actions,
+    .mastery-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 10px;
+    }
+
+    .flash-actions .btn,
+    .study-actions .btn,
+    .mastery-actions .btn,
+    .tint-swatch { min-height: 48px; }
+
+    .deck-list,
+    .card-editor-list {
+      display: grid;
+      gap: 8px;
+      margin-top: 12px;
+      max-height: 220px;
+      overflow: auto;
+    }
+
+    .deck-chip,
+    .card-editor-item {
+      border: 1px solid var(--line);
+      background: var(--bg-elev);
+      border-radius: 12px;
+      padding: 10px 12px;
+    }
+
+    .deck-chip {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      cursor: pointer;
+      width: 100%;
+      text-align: left;
+      color: var(--ink);
+    }
+
+    .deck-chip[aria-pressed="true"] { border-color: var(--accent); }
+
+    .card-editor-item strong { display: block; }
+    .card-editor-item span { color: var(--ink-soft); font-size: 0.88rem; }
+
+    .flash-status {
+      min-height: 1.4em;
+      margin: 10px 0 0;
+      color: var(--ink-soft);
+    }
+
+    .flash-status.good { color: var(--good); }
+    .flash-status.bad { color: var(--bad); }
+
+    .flash-progress-wrap { margin: 0 0 12px; }
+
+    .flash-progress-label {
+      display: flex;
+      justify-content: space-between;
+      margin-bottom: 6px;
+      color: var(--ink-soft);
+      font-size: 0.88rem;
+    }
+
+    .flash-progress-track {
+      height: 10px;
+      border-radius: 999px;
+      background: var(--bg-soft);
+      overflow: hidden;
+    }
+
+    .flash-progress-bar {
+      height: 100%;
+      width: 0;
+      background: var(--accent);
+      border-radius: inherit;
+      transition: width 0.25s ease;
+    }
+
+    .flash-scene {
+      perspective: 1200px;
+      margin: 8px 0 12px;
+    }
+
+    .flash-card {
+      width: 100%;
+      min-height: 240px;
+      border: 0;
+      background: transparent;
+      padding: 0;
+      cursor: pointer;
+      perspective: 1200px;
+    }
+
+    .flash-card-inner {
+      position: relative;
+      width: 100%;
+      min-height: 240px;
+      transform-style: preserve-3d;
+      transition: transform 0.55s ease;
+    }
+
+    .flash-card.flipped .flash-card-inner { transform: rotateY(180deg); }
+
+    .flash-face {
+      position: absolute;
+      inset: 0;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      text-align: center;
+      padding: 22px;
+      border: 1px solid var(--line);
+      border-radius: 22px;
+      backface-visibility: hidden;
+      box-shadow: var(--shadow);
+    }
+
+    .flash-face small {
+      font-family: "Segoe UI", system-ui, sans-serif;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      font-size: 0.72rem;
+      margin-bottom: 10px;
+      opacity: 0.75;
+    }
+
+    .flash-face p {
+      margin: 0;
+      font-size: 1.25rem;
+      line-height: 1.45;
+    }
+
+    .flash-back { transform: rotateY(180deg); }
+
+    .flash-card.tint-cream .flash-face { background: #fff6e4; color: #3d3424; }
+    .flash-card.tint-mint .flash-face { background: #e4f3ea; color: #1e3d32; }
+    .flash-card.tint-lavender .flash-face { background: #eee6f6; color: #3a2d4a; }
+    .flash-card.tint-peach .flash-face { background: #fde8dc; color: #4a2f24; }
+
+    [data-theme="dark"] .flash-card.tint-cream .flash-face { background: #3a3324; color: #f6ead0; }
+    [data-theme="dark"] .flash-card.tint-mint .flash-face { background: #1e332c; color: #d7f0e4; }
+    [data-theme="dark"] .flash-card.tint-lavender .flash-face { background: #2d2740; color: #eadff8; }
+    [data-theme="dark"] .flash-card.tint-peach .flash-face { background: #3a2a24; color: #f8ddd0; }
+
+    .flash-meta {
+      margin: 0;
+      color: var(--ink-soft);
+      font-size: 0.88rem;
+    }
+
+    .shuffle-toggle[aria-pressed="true"] {
+      background: var(--accent-soft);
+      color: var(--accent);
+    }
+
+    .calc-display {
+      border: 1px solid var(--line);
+      background: var(--bg-elev);
+      border-radius: 16px;
+      padding: 14px 16px;
+      margin-bottom: 12px;
+      min-height: 92px;
+    }
+
+    .calc-expression {
+      min-height: 1.3em;
+      color: var(--ink-soft);
+      font-size: 0.92rem;
+      word-break: break-all;
+    }
+
+    .calc-result {
+      margin-top: 6px;
+      font-size: 1.8rem;
+      font-weight: 700;
+      word-break: break-all;
+    }
+
+    .calc-keys {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 8px;
+    }
+
+    .calc-key {
+      min-height: 54px;
+      border: 1px solid var(--line);
+      background: var(--bg-elev);
+      color: var(--ink);
+      border-radius: 16px;
+      box-shadow: 0 4px 0 rgba(40, 36, 28, 0.08);
+      cursor: pointer;
+      font-family: "Segoe UI", system-ui, sans-serif;
+      font-weight: 700;
+      font-size: 1.05rem;
+    }
+
+    .calc-key:hover { border-color: var(--accent); }
+    .calc-key:active { transform: translateY(2px); box-shadow: none; }
+    .calc-key:focus-visible { outline: none; box-shadow: var(--focus); }
+
+    .calc-key.op,
+    .calc-key.eq {
+      background: var(--accent);
+      color: #fff;
+      border-color: var(--accent);
+    }
+
+    [data-theme="dark"] .calc-key.op,
+    [data-theme="dark"] .calc-key.eq { color: #10211f; }
+
+    .calc-key.fn { background: var(--accent-soft); color: var(--accent); }
+    .calc-key.wide { grid-column: span 2; }
+
+    .calc-history {
+      display: grid;
+      gap: 8px;
+      max-height: 460px;
+      overflow: auto;
+    }
+
+    .calc-history-item {
+      border: 1px solid var(--line);
+      background: var(--bg-elev);
+      border-radius: 12px;
+      padding: 10px 12px;
+    }
+
+    .calc-history-item p { margin: 0; }
+    .calc-history-item .calc-history-result {
+      margin-top: 4px;
+      font-weight: 700;
+    }
+
+    .calc-history-actions {
+      display: flex;
+      gap: 8px;
+      margin-top: 8px;
+    }
+
     .hidden { display: none !important; }
 
     .visually-hidden {
@@ -1444,8 +1806,17 @@
       .controls .btn-primary { width: 100%; margin-top: 0; }
       header, .notes-head, .studio-head, .saved-notes-head { flex-direction: column; align-items: stretch; }
       .selector-bar { grid-template-columns: 1fr; }
-      .mode-switch { width: 100%; flex-wrap: wrap; justify-content: center; border-radius: 22px; }
-      .mode-tab { flex: 1 1 calc(50% - 4px); padding: 10px 8px; font-size: 0.82rem; min-height: 44px; }
+      .mode-row { justify-content: flex-start; overflow-x: auto; -webkit-overflow-scrolling: touch; }
+      .mode-switch {
+        width: max-content;
+        max-width: none;
+        flex-wrap: nowrap;
+        justify-content: flex-start;
+        overflow-x: auto;
+        white-space: nowrap;
+        border-radius: 999px;
+      }
+      .mode-tab { flex: 0 0 auto; padding: 10px 14px; font-size: 0.82rem; min-height: 44px; white-space: nowrap; }
       .studio-toolbar { align-items: stretch; }
       #quizMeBtn { width: 100%; }
       .game-cards { grid-template-columns: 1fr; }
@@ -1455,6 +1826,12 @@
       .booster-layout,
       .word-grid { grid-template-columns: 1fr; }
       .booster-actions .btn { width: 100%; }
+      .flash-layout,
+      .calc-layout { grid-template-columns: 1fr; }
+      .flash-actions .btn,
+      .study-actions .btn,
+      .mastery-actions .btn { width: 100%; }
+      .deck-name-row { grid-template-columns: 1fr; }
     }
   </style>
 </head>
@@ -1475,6 +1852,8 @@
         <button class="mode-tab" id="gamesTab" type="button" role="tab" aria-selected="false" aria-controls="gamesStudio">Mini Games</button>
         <button class="mode-tab" id="plannerTab" type="button" role="tab" aria-selected="false" aria-controls="plannerStudio">Project Planner</button>
         <button class="mode-tab" id="boosterTab" type="button" role="tab" aria-selected="false" aria-controls="boosterStudio">Word Booster</button>
+        <button class="mode-tab" id="flashTab" type="button" role="tab" aria-selected="false" aria-controls="flashStudio">Flashcards</button>
+        <button class="mode-tab" id="calcTab" type="button" role="tab" aria-selected="false" aria-controls="calcStudio">Calculator</button>
       </div>
     </div>
 
@@ -1814,6 +2193,132 @@
             <button class="set-chip" type="button" data-category="Science &amp; Argument Terms" aria-pressed="false">Science &amp; Argument Terms</button>
           </div>
           <div class="word-grid" id="wordBankGrid"></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="panel flash-studio hidden" id="flashStudio" role="tabpanel" aria-labelledby="flashTab">
+      <h2>Flashcards</h2>
+      <p class="flash-lead">Build pastel study decks, flip through cards, and track what you have mastered.</p>
+      <div class="flash-layout">
+        <div class="flash-block">
+          <h3>Deck Builder</h3>
+          <div class="deck-name-row">
+            <input id="deckNameInput" type="text" maxlength="60" placeholder="Deck name, like Cell Biology" aria-label="Deck name" />
+            <button class="btn btn-ghost" id="newDeckBtn" type="button">New Deck</button>
+          </div>
+          <p class="field-label">Card tint</p>
+          <div class="tint-picker" id="tintPicker" role="radiogroup" aria-label="Card tint">
+            <button class="tint-swatch tint-cream" type="button" data-tint="cream" aria-pressed="true">Cream</button>
+            <button class="tint-swatch tint-mint" type="button" data-tint="mint" aria-pressed="false">Sage Mint</button>
+            <button class="tint-swatch tint-lavender" type="button" data-tint="lavender" aria-pressed="false">Soft Lavender</button>
+            <button class="tint-swatch tint-peach" type="button" data-tint="peach" aria-pressed="false">Warm Peach</button>
+          </div>
+          <div class="flash-fields">
+            <div>
+              <label class="field-label" for="flashTermInput">Term / Question</label>
+              <textarea id="flashTermInput" placeholder="Mitochondria"></textarea>
+            </div>
+            <div>
+              <label class="field-label" for="flashDefInput">Definition / Answer</label>
+              <textarea id="flashDefInput" placeholder="The organelle that produces ATP through cellular respiration."></textarea>
+            </div>
+          </div>
+          <div class="flash-actions">
+            <button class="btn btn-primary" id="addCardBtn" type="button">Add Card</button>
+            <button class="btn btn-ghost" id="saveDeckBtn" type="button">Save Deck</button>
+            <button class="btn btn-ghost" id="generateDeckBtn" type="button">Generate from My Notes</button>
+          </div>
+          <p class="flash-status" id="flashStatus" aria-live="polite"></p>
+          <p class="field-label" style="margin-top:14px;">Saved decks</p>
+          <div class="deck-list" id="deckList"></div>
+          <p class="field-label" style="margin-top:14px;">Cards in this deck</p>
+          <div class="card-editor-list" id="cardEditorList"></div>
+        </div>
+        <div class="flash-block">
+          <h3>Flip Card Viewer</h3>
+          <div class="flash-progress-wrap">
+            <div class="flash-progress-label">
+              <span>Mastery</span>
+              <strong id="flashMasteryLabel">0%</strong>
+            </div>
+            <div class="flash-progress-track" aria-hidden="true">
+              <div class="flash-progress-bar" id="flashMasteryBar"></div>
+            </div>
+          </div>
+          <div class="flash-scene">
+            <button class="flash-card tint-cream" id="flashCard" type="button" aria-label="Flip flashcard">
+              <div class="flash-card-inner">
+                <div class="flash-face flash-front">
+                  <small>Term / Question</small>
+                  <p id="flashFrontText">Add a card or generate a deck to start studying.</p>
+                </div>
+                <div class="flash-face flash-back">
+                  <small>Definition / Answer</small>
+                  <p id="flashBackText">The answer will appear here.</p>
+                </div>
+              </div>
+            </button>
+          </div>
+          <p class="flash-meta" id="flashMeta">Card 0 of 0 · Click the card or press Space to flip.</p>
+          <div class="study-actions">
+            <button class="btn btn-ghost" id="prevCardBtn" type="button">Previous</button>
+            <button class="btn btn-ghost" id="nextCardBtn" type="button">Next</button>
+            <button class="btn btn-ghost shuffle-toggle" id="shuffleDeckBtn" type="button" aria-pressed="false">Shuffle Deck</button>
+          </div>
+          <div class="mastery-actions">
+            <button class="btn btn-ghost" id="stillLearningBtn" type="button">Still Learning</button>
+            <button class="btn btn-primary" id="masteredBtn" type="button">Mastered</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="panel calc-studio hidden" id="calcStudio" role="tabpanel" aria-labelledby="calcTab">
+      <h2>Study Calculator</h2>
+      <p class="calc-lead">Use the tactile keypad or your keyboard for homework arithmetic, roots, and fractions.</p>
+      <div class="calc-layout">
+        <div class="calc-block">
+          <h3>Standard &amp; Scientific</h3>
+          <div class="calc-display" aria-live="polite">
+            <div class="calc-expression" id="calcExpression">0</div>
+            <div class="calc-result" id="calcResult">0</div>
+          </div>
+          <div class="calc-keys" id="calcKeys">
+            <button class="calc-key fn" type="button" data-calc="clear">C</button>
+            <button class="calc-key fn" type="button" data-calc="sign">±</button>
+            <button class="calc-key fn" type="button" data-calc="percent">%</button>
+            <button class="calc-key fn" type="button" data-calc="back">Del</button>
+            <button class="calc-key fn" type="button" data-calc="(">(</button>
+            <button class="calc-key fn" type="button" data-calc=")">)</button>
+            <button class="calc-key fn" type="button" data-calc="pi">π</button>
+            <button class="calc-key op" type="button" data-calc="/">÷</button>
+            <button class="calc-key fn" type="button" data-calc="square">x²</button>
+            <button class="calc-key fn" type="button" data-calc="sqrt">√</button>
+            <button class="calc-key fn" type="button" data-calc="fraction">Frac ↔ Dec</button>
+            <button class="calc-key op" type="button" data-calc="*">×</button>
+            <button class="calc-key" type="button" data-calc="7">7</button>
+            <button class="calc-key" type="button" data-calc="8">8</button>
+            <button class="calc-key" type="button" data-calc="9">9</button>
+            <button class="calc-key op" type="button" data-calc="-">−</button>
+            <button class="calc-key" type="button" data-calc="4">4</button>
+            <button class="calc-key" type="button" data-calc="5">5</button>
+            <button class="calc-key" type="button" data-calc="6">6</button>
+            <button class="calc-key op" type="button" data-calc="+">+</button>
+            <button class="calc-key" type="button" data-calc="1">1</button>
+            <button class="calc-key" type="button" data-calc="2">2</button>
+            <button class="calc-key" type="button" data-calc="3">3</button>
+            <button class="calc-key eq" type="button" data-calc="equals">=</button>
+            <button class="calc-key wide" type="button" data-calc="0">0</button>
+            <button class="calc-key" type="button" data-calc=".">.</button>
+          </div>
+        </div>
+        <div class="calc-block">
+          <h3>Calculation Tape</h3>
+          <div class="flash-actions" style="margin-top:0;margin-bottom:10px;">
+            <button class="btn btn-ghost" id="clearTapeBtn" type="button">Clear Tape</button>
+          </div>
+          <div class="calc-history" id="calcHistory"></div>
         </div>
       </div>
     </section>
@@ -8021,11 +8526,15 @@
     const gamesStudio = document.getElementById("gamesStudio");
     const plannerStudio = document.getElementById("plannerStudio");
     const boosterStudio = document.getElementById("boosterStudio");
+    const flashStudio = document.getElementById("flashStudio");
+    const calcStudio = document.getElementById("calcStudio");
     const quizzerTab = document.getElementById("quizzerTab");
     const notesTab = document.getElementById("notesTab");
     const gamesTab = document.getElementById("gamesTab");
     const plannerTab = document.getElementById("plannerTab");
     const boosterTab = document.getElementById("boosterTab");
+    const flashTab = document.getElementById("flashTab");
+    const calcTab = document.getElementById("calcTab");
     const noteTitleEl = document.getElementById("noteTitle");
     const noteCanvas = document.getElementById("noteCanvas");
     const noteSaveStatus = document.getElementById("noteSaveStatus");
@@ -8053,16 +8562,22 @@
       const gamesMode = mode === "games";
       const plannerMode = mode === "planner";
       const boosterMode = mode === "booster";
+      const flashMode = mode === "flash";
+      const calcMode = mode === "calc";
       quizzerView.classList.toggle("hidden", !quizzerMode);
       notesStudio.classList.toggle("hidden", !notesMode);
       gamesStudio.classList.toggle("hidden", !gamesMode);
       plannerStudio.classList.toggle("hidden", !plannerMode);
       boosterStudio.classList.toggle("hidden", !boosterMode);
+      flashStudio.classList.toggle("hidden", !flashMode);
+      calcStudio.classList.toggle("hidden", !calcMode);
       quizzerTab.setAttribute("aria-selected", String(quizzerMode));
       notesTab.setAttribute("aria-selected", String(notesMode));
       gamesTab.setAttribute("aria-selected", String(gamesMode));
       plannerTab.setAttribute("aria-selected", String(plannerMode));
       boosterTab.setAttribute("aria-selected", String(boosterMode));
+      flashTab.setAttribute("aria-selected", String(flashMode));
+      calcTab.setAttribute("aria-selected", String(calcMode));
       if (!boosterMode) hideSynonymPopover();
       if (gamesMode) resumeMiniGames();
       else pauseMiniGames();
@@ -8489,6 +9004,8 @@
     gamesTab.addEventListener("click", () => setAppMode("games"));
     plannerTab.addEventListener("click", () => setAppMode("planner"));
     boosterTab.addEventListener("click", () => setAppMode("booster"));
+    flashTab.addEventListener("click", () => setAppMode("flash"));
+    calcTab.addEventListener("click", () => setAppMode("calc"));
     noteTitleEl.addEventListener("input", scheduleNoteSave);
     noteCanvas.addEventListener("input", () => {
       refreshEmptyState();
@@ -10264,6 +10781,763 @@
       });
     }
 
+    const STORAGE_FLASH = "autoQuizzer.flashcards";
+    const STORAGE_CALC = "autoQuizzer.calcHistory";
+    const FLASH_TINTS = ["cream", "mint", "lavender", "peach"];
+    const deckNameInput = document.getElementById("deckNameInput");
+    const newDeckBtn = document.getElementById("newDeckBtn");
+    const tintPicker = document.getElementById("tintPicker");
+    const flashTermInput = document.getElementById("flashTermInput");
+    const flashDefInput = document.getElementById("flashDefInput");
+    const addCardBtn = document.getElementById("addCardBtn");
+    const saveDeckBtn = document.getElementById("saveDeckBtn");
+    const generateDeckBtn = document.getElementById("generateDeckBtn");
+    const flashStatus = document.getElementById("flashStatus");
+    const deckList = document.getElementById("deckList");
+    const cardEditorList = document.getElementById("cardEditorList");
+    const flashCard = document.getElementById("flashCard");
+    const flashFrontText = document.getElementById("flashFrontText");
+    const flashBackText = document.getElementById("flashBackText");
+    const flashMeta = document.getElementById("flashMeta");
+    const flashMasteryLabel = document.getElementById("flashMasteryLabel");
+    const flashMasteryBar = document.getElementById("flashMasteryBar");
+    const prevCardBtn = document.getElementById("prevCardBtn");
+    const nextCardBtn = document.getElementById("nextCardBtn");
+    const shuffleDeckBtn = document.getElementById("shuffleDeckBtn");
+    const stillLearningBtn = document.getElementById("stillLearningBtn");
+    const masteredBtn = document.getElementById("masteredBtn");
+    const calcExpression = document.getElementById("calcExpression");
+    const calcResult = document.getElementById("calcResult");
+    const calcKeys = document.getElementById("calcKeys");
+    const calcHistoryEl = document.getElementById("calcHistory");
+    const clearTapeBtn = document.getElementById("clearTapeBtn");
+
+    let flashDecks = [];
+    let activeDeckId = "";
+    let flashTint = "cream";
+    let studyIndex = 0;
+    let studyOrder = [];
+    let cardFlipped = false;
+    let shuffleOn = false;
+    let calcExpr = "";
+    let calcJustEvaluated = false;
+    let calcTape = [];
+
+    function setFlashStatus(message, kind) {
+      flashStatus.textContent = message || "";
+      flashStatus.classList.toggle("good", kind === "good");
+      flashStatus.classList.toggle("bad", kind === "bad");
+    }
+
+    function makeFlashId() {
+      if (window.crypto && crypto.randomUUID) return crypto.randomUUID();
+      return "flash-" + Date.now() + "-" + Math.random().toString(16).slice(2);
+    }
+
+    function activeDeck() {
+      return flashDecks.find((deck) => deck.id === activeDeckId) || null;
+    }
+
+    function persistFlashcards() {
+      localStorage.setItem(STORAGE_FLASH, JSON.stringify({
+        decks: flashDecks,
+        activeDeckId,
+        flashTint,
+        shuffleOn
+      }));
+    }
+
+    function restoreFlashcards() {
+      try {
+        const saved = JSON.parse(localStorage.getItem(STORAGE_FLASH) || "null");
+        if (!saved || !Array.isArray(saved.decks)) return;
+        flashDecks = saved.decks.filter((deck) => deck && typeof deck.id === "string").map((deck) => ({
+          id: deck.id,
+          name: typeof deck.name === "string" && deck.name.trim() ? deck.name.trim() : "Untitled deck",
+          tint: FLASH_TINTS.includes(deck.tint) ? deck.tint : "cream",
+          cards: Array.isArray(deck.cards) ? deck.cards.filter((card) => card && typeof card.term === "string" && typeof card.definition === "string").map((card) => ({
+            id: typeof card.id === "string" ? card.id : makeFlashId(),
+            term: card.term,
+            definition: card.definition,
+            mastery: card.mastery === "mastered" || card.mastery === "learning" ? card.mastery : ""
+          })) : []
+        }));
+        activeDeckId = typeof saved.activeDeckId === "string" ? saved.activeDeckId : "";
+        flashTint = FLASH_TINTS.includes(saved.flashTint) ? saved.flashTint : "cream";
+        shuffleOn = Boolean(saved.shuffleOn);
+      } catch (error) {
+        flashDecks = [];
+      }
+    }
+
+    function ensureActiveDeck() {
+      let deck = activeDeck();
+      if (deck) return deck;
+      deck = {
+        id: makeFlashId(),
+        name: deckNameInput.value.trim() || "My study deck",
+        tint: flashTint,
+        cards: []
+      };
+      flashDecks.unshift(deck);
+      activeDeckId = deck.id;
+      return deck;
+    }
+
+    function rebuildStudyOrder() {
+      const deck = activeDeck();
+      studyOrder = deck ? deck.cards.map((card) => card.id) : [];
+      if (shuffleOn) {
+        for (let i = studyOrder.length - 1; i > 0; i -= 1) {
+          const j = Math.floor(Math.random() * (i + 1));
+          const swap = studyOrder[i];
+          studyOrder[i] = studyOrder[j];
+          studyOrder[j] = swap;
+        }
+      }
+      if (studyIndex >= studyOrder.length) studyIndex = Math.max(0, studyOrder.length - 1);
+    }
+
+    function currentStudyCard() {
+      const deck = activeDeck();
+      if (!deck || !studyOrder.length) return null;
+      return deck.cards.find((card) => card.id === studyOrder[studyIndex]) || null;
+    }
+
+    function renderTintPicker() {
+      tintPicker.querySelectorAll("[data-tint]").forEach((button) => {
+        button.setAttribute("aria-pressed", String(button.dataset.tint === flashTint));
+      });
+    }
+
+    function renderDeckList() {
+      deckList.innerHTML = "";
+      if (!flashDecks.length) {
+        const empty = document.createElement("p");
+        empty.className = "empty-note";
+        empty.textContent = "No saved decks yet. Add a card or generate one from your notes.";
+        deckList.appendChild(empty);
+        return;
+      }
+      flashDecks.forEach((deck) => {
+        const button = document.createElement("button");
+        button.type = "button";
+        button.className = "deck-chip";
+        button.setAttribute("aria-pressed", String(deck.id === activeDeckId));
+        button.innerHTML = "<span>" + escapeHtml(deck.name) + "</span><span>" + deck.cards.length + " cards</span>";
+        button.addEventListener("click", () => {
+          activeDeckId = deck.id;
+          flashTint = deck.tint;
+          deckNameInput.value = deck.name;
+          studyIndex = 0;
+          cardFlipped = false;
+          rebuildStudyOrder();
+          persistFlashcards();
+          renderFlashStudio();
+        });
+        deckList.appendChild(button);
+      });
+    }
+
+    function renderCardEditor() {
+      const deck = activeDeck();
+      cardEditorList.innerHTML = "";
+      if (!deck || !deck.cards.length) {
+        const empty = document.createElement("p");
+        empty.className = "empty-note";
+        empty.textContent = "This deck has no cards yet.";
+        cardEditorList.appendChild(empty);
+        return;
+      }
+      deck.cards.forEach((card) => {
+        const item = document.createElement("div");
+        item.className = "card-editor-item";
+        const title = document.createElement("strong");
+        title.textContent = card.term;
+        const detail = document.createElement("span");
+        detail.textContent = card.definition;
+        const remove = document.createElement("button");
+        remove.type = "button";
+        remove.className = "btn btn-ghost";
+        remove.textContent = "Remove";
+        remove.addEventListener("click", () => {
+          deck.cards = deck.cards.filter((entry) => entry.id !== card.id);
+          rebuildStudyOrder();
+          persistFlashcards();
+          renderFlashStudio();
+          setFlashStatus("Card removed.", "good");
+        });
+        item.appendChild(title);
+        item.appendChild(detail);
+        item.appendChild(remove);
+        cardEditorList.appendChild(item);
+      });
+    }
+
+    function renderStudyCard() {
+      const deck = activeDeck();
+      const card = currentStudyCard();
+      const tint = deck ? deck.tint : flashTint;
+      flashCard.className = "flash-card tint-" + tint + (cardFlipped ? " flipped" : "");
+      if (!card) {
+        flashFrontText.textContent = "Add a card or generate a deck to start studying.";
+        flashBackText.textContent = "The answer will appear here.";
+        flashMeta.textContent = "Card 0 of 0 · Click the card or press Space to flip.";
+      } else {
+        flashFrontText.textContent = card.term;
+        flashBackText.textContent = card.definition;
+        const mastery = card.mastery === "mastered" ? "Mastered" : card.mastery === "learning" ? "Still learning" : "Not marked yet";
+        flashMeta.textContent = "Card " + (studyIndex + 1) + " of " + studyOrder.length + " · " + mastery + " · Click the card or press Space to flip.";
+      }
+      const total = deck ? deck.cards.length : 0;
+      const mastered = deck ? deck.cards.filter((entry) => entry.mastery === "mastered").length : 0;
+      const percent = total ? Math.round((mastered / total) * 100) : 0;
+      flashMasteryLabel.textContent = percent + "% · " + mastered + "/" + total;
+      flashMasteryBar.style.width = percent + "%";
+      shuffleDeckBtn.setAttribute("aria-pressed", String(shuffleOn));
+    }
+
+    function renderFlashStudio() {
+      const deck = activeDeck();
+      if (deck) {
+        deckNameInput.value = deck.name;
+        flashTint = deck.tint;
+      }
+      renderTintPicker();
+      renderDeckList();
+      renderCardEditor();
+      renderStudyCard();
+    }
+
+    function flipFlashCard() {
+      if (!currentStudyCard()) return;
+      cardFlipped = !cardFlipped;
+      renderStudyCard();
+    }
+
+    function moveStudyCard(step) {
+      if (!studyOrder.length) return;
+      studyIndex = (studyIndex + step + studyOrder.length) % studyOrder.length;
+      cardFlipped = false;
+      renderStudyCard();
+    }
+
+    function markMastery(value) {
+      const card = currentStudyCard();
+      if (!card) {
+        setFlashStatus("Add a card before tracking mastery.", "bad");
+        return;
+      }
+      card.mastery = value;
+      persistFlashcards();
+      renderStudyCard();
+      setFlashStatus(value === "mastered" ? "Marked as mastered." : "Marked as still learning.", "good");
+    }
+
+    function pickNoteTerm(sentence) {
+      const words = sentence.replace(/[^A-Za-z0-9\s'-]/g, " ").split(/\s+/).filter(Boolean);
+      const ranked = words
+        .filter((word) => word.length > 3 && !STOPWORDS.has(word.toLowerCase()))
+        .sort((a, b) => b.length - a.length);
+      return ranked[0] || "";
+    }
+
+    function cardsFromNotes(text) {
+      const cards = [];
+      const leftover = [];
+      text.split(/\n+/).forEach((line) => {
+        const trimmed = line.trim();
+        if (!trimmed) return;
+        const match = trimmed.match(/^(.{1,80}?)\s*[:：\-–—]\s+(.+)$/);
+        if (match) {
+          cards.push({ term: match[1].trim(), definition: match[2].trim() });
+        } else {
+          leftover.push(trimmed);
+        }
+      });
+      leftover.join(" ").split(/(?<=[.!?])\s+/).forEach((sentence) => {
+        const clean = sentence.trim();
+        if (clean.length < 12) return;
+        const term = pickNoteTerm(clean);
+        cards.push({
+          term: term || "Recall this idea",
+          definition: clean
+        });
+      });
+      return cards;
+    }
+
+    function initFlashcards() {
+      restoreFlashcards();
+      if (!activeDeck() && flashDecks.length) activeDeckId = flashDecks[0].id;
+      rebuildStudyOrder();
+      renderFlashStudio();
+
+      tintPicker.addEventListener("click", (event) => {
+        const button = event.target.closest("[data-tint]");
+        if (!button) return;
+        flashTint = button.dataset.tint;
+        const deck = activeDeck();
+        if (deck) deck.tint = flashTint;
+        persistFlashcards();
+        renderFlashStudio();
+      });
+
+      newDeckBtn.addEventListener("click", () => {
+        const deck = {
+          id: makeFlashId(),
+          name: deckNameInput.value.trim() || "My study deck",
+          tint: flashTint,
+          cards: []
+        };
+        flashDecks.unshift(deck);
+        activeDeckId = deck.id;
+        studyIndex = 0;
+        cardFlipped = false;
+        rebuildStudyOrder();
+        persistFlashcards();
+        renderFlashStudio();
+        setFlashStatus("New deck ready. Add Term / Definition cards.", "good");
+      });
+
+      addCardBtn.addEventListener("click", () => {
+        const term = flashTermInput.value.trim();
+        const definition = flashDefInput.value.trim();
+        if (!term || !definition) {
+          setFlashStatus("Add both a term and a definition.", "bad");
+          return;
+        }
+        const deck = ensureActiveDeck();
+        deck.name = deckNameInput.value.trim() || deck.name;
+        deck.tint = flashTint;
+        deck.cards.push({ id: makeFlashId(), term, definition, mastery: "" });
+        flashTermInput.value = "";
+        flashDefInput.value = "";
+        rebuildStudyOrder();
+        persistFlashcards();
+        renderFlashStudio();
+        setFlashStatus("Card added to " + deck.name + ".", "good");
+      });
+
+      saveDeckBtn.addEventListener("click", () => {
+        const deck = ensureActiveDeck();
+        deck.name = deckNameInput.value.trim() || deck.name || "My study deck";
+        deck.tint = flashTint;
+        persistFlashcards();
+        renderFlashStudio();
+        setFlashStatus("Deck saved.", "good");
+      });
+
+      generateDeckBtn.addEventListener("click", () => {
+        const source = notesEl.value.trim();
+        if (!source) {
+          setFlashStatus("Paste notes in the Quizzer notes box first.", "bad");
+          return;
+        }
+        const cards = cardsFromNotes(source);
+        if (!cards.length) {
+          setFlashStatus("Could not find sentences or Term: Definition lines in your notes.", "bad");
+          return;
+        }
+        const deck = {
+          id: makeFlashId(),
+          name: deckNameInput.value.trim() || "Notes deck",
+          tint: flashTint,
+          cards: cards.map((card) => ({ id: makeFlashId(), term: card.term, definition: card.definition, mastery: "" }))
+        };
+        flashDecks.unshift(deck);
+        activeDeckId = deck.id;
+        studyIndex = 0;
+        cardFlipped = false;
+        rebuildStudyOrder();
+        persistFlashcards();
+        renderFlashStudio();
+        setFlashStatus("Generated " + deck.cards.length + " cards from your notes.", "good");
+      });
+
+      flashCard.addEventListener("click", flipFlashCard);
+      prevCardBtn.addEventListener("click", () => moveStudyCard(-1));
+      nextCardBtn.addEventListener("click", () => moveStudyCard(1));
+      shuffleDeckBtn.addEventListener("click", () => {
+        shuffleOn = !shuffleOn;
+        studyIndex = 0;
+        cardFlipped = false;
+        rebuildStudyOrder();
+        persistFlashcards();
+        renderStudyCard();
+        setFlashStatus(shuffleOn ? "Deck shuffled." : "Deck restored to original order.", "good");
+      });
+      stillLearningBtn.addEventListener("click", () => markMastery("learning"));
+      masteredBtn.addEventListener("click", () => markMastery("mastered"));
+      document.addEventListener("keydown", (event) => {
+        if (flashStudio.classList.contains("hidden")) return;
+        if (event.key !== " " && event.code !== "Space") return;
+        const tag = (event.target.tagName || "").toLowerCase();
+        if (tag === "input" || tag === "textarea" || tag === "select") return;
+        if (tag === "button" && event.target !== flashCard) return;
+        event.preventDefault();
+        flipFlashCard();
+      });
+    }
+
+    function formatCalcNumber(value) {
+      if (!Number.isFinite(value)) return "Error";
+      const rounded = Math.round((value + Number.EPSILON) * 1e10) / 1e10;
+      return String(rounded);
+    }
+
+    function tokenizeCalc(input) {
+      const source = input.replace(/×/g, "*").replace(/÷/g, "/").replace(/−/g, "-").replace(/π/g, "pi");
+      const tokens = [];
+      let i = 0;
+      while (i < source.length) {
+        const char = source[i];
+        if (char === " ") {
+          i += 1;
+          continue;
+        }
+        if (/[0-9.]/.test(char)) {
+          let j = i + 1;
+          while (j < source.length && /[0-9.]/.test(source[j])) j += 1;
+          const raw = source.slice(i, j);
+          if ((raw.match(/\./g) || []).length > 1) throw new Error("Invalid number");
+          tokens.push({ type: "num", value: Number(raw) });
+          i = j;
+          continue;
+        }
+        if (source.slice(i, i + 2) === "pi") {
+          tokens.push({ type: "num", value: Math.PI });
+          i += 2;
+          continue;
+        }
+        if ("+-*/()%".includes(char)) {
+          tokens.push({ type: char });
+          i += 1;
+          continue;
+        }
+        throw new Error("Invalid input");
+      }
+      return tokens;
+    }
+
+    function evaluateCalc(input) {
+      const tokens = tokenizeCalc(input);
+      let index = 0;
+
+      function peek() { return tokens[index]; }
+      function take() { return tokens[index++]; }
+
+      function parseExpression() {
+        let value = parseTerm();
+        while (peek() && (peek().type === "+" || peek().type === "-")) {
+          const op = take().type;
+          const right = parseTerm();
+          value = op === "+" ? value + right : value - right;
+        }
+        return value;
+      }
+
+      function parseTerm() {
+        let value = parseFactor();
+        while (peek() && (peek().type === "*" || peek().type === "/")) {
+          const op = take().type;
+          const right = parseFactor();
+          if (op === "/" && right === 0) throw new Error("Cannot divide by zero");
+          value = op === "*" ? value * right : value / right;
+        }
+        return value;
+      }
+
+      function parseFactor() {
+        let value = parsePrimary();
+        while (peek() && peek().type === "%") {
+          take();
+          value = value / 100;
+        }
+        return value;
+      }
+
+      function parsePrimary() {
+        const token = peek();
+        if (!token) throw new Error("Incomplete expression");
+        if (token.type === "+") {
+          take();
+          return parsePrimary();
+        }
+        if (token.type === "-") {
+          take();
+          return -parsePrimary();
+        }
+        if (token.type === "num") {
+          take();
+          return token.value;
+        }
+        if (token.type === "(") {
+          take();
+          const value = parseExpression();
+          if (!peek() || peek().type !== ")") throw new Error("Missing )");
+          take();
+          return value;
+        }
+        throw new Error("Invalid expression");
+      }
+
+      const result = parseExpression();
+      if (index !== tokens.length) throw new Error("Invalid expression");
+      if (!Number.isFinite(result)) throw new Error("Invalid result");
+      return result;
+    }
+
+    function decimalToFraction(value) {
+      if (!Number.isFinite(value)) return "Error";
+      const sign = value < 0 ? -1 : 1;
+      const absolute = Math.abs(value);
+      if (Math.abs(absolute - Math.round(absolute)) < 1e-10) return String(sign * Math.round(absolute));
+      let h1 = 1;
+      let h2 = 0;
+      let k1 = 0;
+      let k2 = 1;
+      let b = absolute;
+      do {
+        const a = Math.floor(b);
+        let aux = h1;
+        h1 = a * h1 + h2;
+        h2 = aux;
+        aux = k1;
+        k1 = a * k1 + k2;
+        k2 = aux;
+        b = 1 / (b - a);
+      } while (Math.abs(absolute - h1 / k1) > absolute * 1e-10 && k1 < 10000 && Number.isFinite(b));
+      return (sign * h1) + "/" + k1;
+    }
+
+    function persistCalcTape() {
+      localStorage.setItem(STORAGE_CALC, JSON.stringify(calcTape.slice(0, 40)));
+    }
+
+    function renderCalcTape() {
+      calcHistoryEl.innerHTML = "";
+      if (!calcTape.length) {
+        const empty = document.createElement("p");
+        empty.className = "empty-note";
+        empty.textContent = "Your homework steps will appear here after you press =.";
+        calcHistoryEl.appendChild(empty);
+        return;
+      }
+      calcTape.forEach((entry) => {
+        const item = document.createElement("div");
+        item.className = "calc-history-item";
+        const expr = document.createElement("p");
+        expr.textContent = entry.expression;
+        const result = document.createElement("p");
+        result.className = "calc-history-result";
+        result.textContent = entry.result;
+        const actions = document.createElement("div");
+        actions.className = "calc-history-actions";
+        const reuse = document.createElement("button");
+        reuse.type = "button";
+        reuse.className = "btn btn-ghost";
+        reuse.textContent = "Use result";
+        reuse.addEventListener("click", () => {
+          calcExpr = String(entry.result);
+          calcJustEvaluated = true;
+          updateCalcDisplay(entry.result);
+        });
+        const copy = document.createElement("button");
+        copy.type = "button";
+        copy.className = "btn btn-ghost";
+        copy.textContent = "Copy";
+        copy.addEventListener("click", async () => {
+          const text = entry.expression + " = " + entry.result;
+          try {
+            if (navigator.clipboard && navigator.clipboard.writeText) {
+              await navigator.clipboard.writeText(text);
+              copy.textContent = "Copied";
+              return;
+            }
+          } catch (error) {}
+          copy.textContent = text;
+        });
+        actions.appendChild(reuse);
+        actions.appendChild(copy);
+        item.appendChild(expr);
+        item.appendChild(result);
+        item.appendChild(actions);
+        calcHistoryEl.appendChild(item);
+      });
+    }
+
+    function updateCalcDisplay(preview) {
+      calcExpression.textContent = calcExpr || "0";
+      calcResult.textContent = preview == null ? (calcExpr || "0") : String(preview);
+    }
+
+    function currentCalcValue() {
+      if (!calcExpr) return 0;
+      try {
+        return evaluateCalc(calcExpr);
+      } catch (error) {
+        const match = calcExpr.match(/-?\d*\.?\d+$/);
+        return match ? Number(match[0]) : NaN;
+      }
+    }
+
+    function appendCalc(value) {
+      if (calcJustEvaluated && /[0-9.π(]|pi/.test(value)) calcExpr = "";
+      calcJustEvaluated = false;
+      if (value === "." && /\d*\.\d*$/.test((calcExpr.match(/[\d.]+$/) || [""])[0])) return;
+      calcExpr += value;
+      updateCalcDisplay();
+    }
+
+    function applyCalcAction(action) {
+      if (action === "clear") {
+        calcExpr = "";
+        calcJustEvaluated = false;
+        updateCalcDisplay("0");
+        return;
+      }
+      if (action === "back") {
+        calcExpr = calcExpr.slice(0, -1);
+        calcJustEvaluated = false;
+        updateCalcDisplay();
+        return;
+      }
+      if (action === "equals") {
+        if (!calcExpr) return;
+        try {
+          const result = formatCalcNumber(evaluateCalc(calcExpr));
+          calcTape.unshift({ expression: calcExpr, result });
+          persistCalcTape();
+          renderCalcTape();
+          calcExpr = result;
+          calcJustEvaluated = true;
+          updateCalcDisplay(result);
+        } catch (error) {
+          updateCalcDisplay(error.message || "Error");
+        }
+        return;
+      }
+      if (action === "percent") {
+        appendCalc("%");
+        return;
+      }
+      if (action === "sign") {
+        if (!calcExpr) {
+          calcExpr = "-";
+        } else if (calcExpr.startsWith("-(") && calcExpr.endsWith(")")) {
+          calcExpr = calcExpr.slice(2, -1);
+        } else {
+          calcExpr = "-(" + calcExpr + ")";
+        }
+        calcJustEvaluated = false;
+        updateCalcDisplay();
+        return;
+      }
+      if (action === "square" || action === "sqrt") {
+        try {
+          const value = currentCalcValue();
+          if (!Number.isFinite(value)) throw new Error("Enter a number first");
+          if (action === "sqrt" && value < 0) throw new Error("Cannot take √ of a negative");
+          const result = formatCalcNumber(action === "square" ? value * value : Math.sqrt(value));
+          const expression = action === "square" ? "(" + (calcExpr || "0") + ")²" : "√(" + (calcExpr || "0") + ")";
+          calcTape.unshift({ expression, result });
+          persistCalcTape();
+          renderCalcTape();
+          calcExpr = result;
+          calcJustEvaluated = true;
+          updateCalcDisplay(result);
+        } catch (error) {
+          updateCalcDisplay(error.message || "Error");
+        }
+        return;
+      }
+      if (action === "fraction") {
+        const raw = (calcExpr || calcResult.textContent || "").trim();
+        if (/^-?\d+\/\d+$/.test(raw)) {
+          const parts = raw.split("/");
+          const result = formatCalcNumber(Number(parts[0]) / Number(parts[1]));
+          calcExpr = result;
+          calcJustEvaluated = true;
+          updateCalcDisplay(result);
+          return;
+        }
+        try {
+          const value = currentCalcValue();
+          if (!Number.isFinite(value)) throw new Error("Enter a number first");
+          const fraction = decimalToFraction(value);
+          calcExpr = fraction;
+          calcJustEvaluated = true;
+          updateCalcDisplay(fraction);
+        } catch (error) {
+          updateCalcDisplay(error.message || "Error");
+        }
+        return;
+      }
+      if (action === "pi") {
+        appendCalc("π");
+        return;
+      }
+      appendCalc(action);
+    }
+
+    function restoreCalcTape() {
+      try {
+        const saved = JSON.parse(localStorage.getItem(STORAGE_CALC) || "[]");
+        calcTape = Array.isArray(saved) ? saved.filter((entry) => entry && entry.expression && entry.result).slice(0, 40) : [];
+      } catch (error) {
+        calcTape = [];
+      }
+    }
+
+    function initCalculator() {
+      restoreCalcTape();
+      renderCalcTape();
+      updateCalcDisplay("0");
+      calcKeys.addEventListener("click", (event) => {
+        const button = event.target.closest("[data-calc]");
+        if (!button) return;
+        applyCalcAction(button.dataset.calc);
+      });
+      clearTapeBtn.addEventListener("click", () => {
+        calcTape = [];
+        persistCalcTape();
+        renderCalcTape();
+      });
+      document.addEventListener("keydown", (event) => {
+        if (calcStudio.classList.contains("hidden")) return;
+        const tag = (event.target.tagName || "").toLowerCase();
+        if (tag === "input" || tag === "textarea" || tag === "select") return;
+        const key = event.key;
+        const map = {
+          Enter: "equals",
+          "=": "equals",
+          Backspace: "back",
+          Escape: "clear",
+          Delete: "clear",
+          "%": "percent",
+          "(": "(",
+          ")": ")",
+          ".": ".",
+          "+": "+",
+          "-": "-",
+          "*": "*",
+          "/": "/",
+          x: "*",
+          X: "*"
+        };
+        if (/^[0-9]$/.test(key)) {
+          event.preventDefault();
+          applyCalcAction(key);
+          return;
+        }
+        if (map[key]) {
+          event.preventDefault();
+          applyCalcAction(map[key]);
+        }
+      });
+    }
+
     loadTheme();
     updateDifficultyLabel();
     loadCurriculum();
@@ -10272,6 +11546,8 @@
     initMiniGames();
     initProjectPlanner();
     initWordBooster();
+    initFlashcards();
+    initCalculator();
   </script>
 </body>
 </html>
