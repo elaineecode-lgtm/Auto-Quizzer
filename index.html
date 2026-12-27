@@ -329,7 +329,8 @@
       flex-wrap: wrap;
     }
 
-    .ocr-status {
+    .ocr-status,
+    #definitionTip {
       margin: 10px 0 0;
       color: var(--ink-soft);
       font-family: "Segoe UI", system-ui, sans-serif;
@@ -2483,6 +2484,7 @@
       <textarea id="notes" placeholder="Paste a paragraph from your notes. Example: The mitochondria is the powerhouse of the cell and produces ATP through cellular respiration."></textarea>
       <input class="visually-hidden" id="photoInput" type="file" accept="image/*" capture="environment" />
       <p class="ocr-status hidden" id="ocrStatus" aria-live="polite"></p>
+      <p class="empty-note hidden" id="definitionTip" aria-live="polite"></p>
       <div class="ocr-preview hidden" id="ocrPreview">
         <img id="ocrThumb" alt="Homework photo preview" />
         <button class="ocr-remove" id="ocrRemove" type="button">Remove</button>
@@ -3179,6 +3181,7 @@
 
     const notesPanel = document.getElementById("notesPanel");
     const notesEl = document.getElementById("notes");
+    const definitionTipEl = document.getElementById("definitionTip");
     const quizTypePills = document.getElementById("quizTypePills");
     const hintCopyEl = document.getElementById("hintCopy");
     const quizBoardEl = document.getElementById("quizBoard");
@@ -3243,6 +3246,7 @@
       quizTypePills.querySelectorAll("[data-quiz-type]").forEach((button) => {
         button.setAttribute("aria-pressed", String(button.dataset.quizType === quizType));
       });
+      if (quizType !== "definition") setDefinitionTip("");
       updateDifficultyLabel();
     }
 
@@ -3306,10 +3310,58 @@
       return sentences;
     }
 
+    const DEFINITION_TIP = 'Paste a full sentence or "Term: Definition" from your notes so we can quiz you on its meaning (or click Try a Sample!).';
+
+    function setDefinitionTip(message) {
+      if (!definitionTipEl) return;
+      definitionTipEl.textContent = message || "";
+      definitionTipEl.classList.toggle("hidden", !message);
+    }
+
+    function meaningfulDefinitionWords(term, definition) {
+      const blocked = new Set(
+        term.toLowerCase().split(/\s+/).filter(Boolean)
+      );
+      return (definition || "")
+        .toLowerCase()
+        .replace(/[^a-z0-9'’\-\s]/g, " ")
+        .split(/\s+/)
+        .filter((word) => word && word.length >= 2 && !STOPWORDS.has(word) && !blocked.has(word));
+    }
+
+    function cleanDefinition(term, definition) {
+      let def = (definition || "").trim().replace(/[.]+$/, "");
+      const escaped = escapeRegExp(term.trim());
+      const verbs = "(?:is defined as|are defined as|defined as|refers to|means|is|are)";
+      [
+        new RegExp(`^(?:the|a|an)\\s+${escaped}\\s+${verbs}\\s+`, "i"),
+        new RegExp(`^${escaped}\\s+${verbs}\\s+`, "i"),
+        new RegExp(`^(?:the|a|an)\\s+${escaped}\\s*[:：\\-–—]\\s+`, "i"),
+        new RegExp(`^${escaped}\\s*[:：\\-–—]\\s+`, "i")
+      ].forEach((pattern) => {
+        def = def.replace(pattern, "");
+      });
+      def = def.trim().replace(/^[,:\-–—]\s*/, "");
+      if (def) def = def.charAt(0).toUpperCase() + def.slice(1);
+      return def;
+    }
+
+    function isCircularDefinition(term, definition) {
+      const cleanTerm = term.toLowerCase().trim();
+      const cleanDef = definition.toLowerCase().trim();
+      if (!cleanTerm || !cleanDef) return true;
+      if (cleanDef === cleanTerm) return true;
+      if (cleanDef === `the ${cleanTerm}` || cleanDef === `a ${cleanTerm}` || cleanDef === `an ${cleanTerm}`) return true;
+      return meaningfulDefinitionWords(term, definition).length === 0;
+    }
+
     function addDefinitionPair(pairs, seen, term, definition) {
       const cleanTerm = term.trim().replace(/^(the|a|an)\s+/i, "");
-      const cleanDef = definition.trim().replace(/[.]+$/, "");
+      const cleanDef = cleanDefinition(cleanTerm, definition);
       if (cleanTerm.length < 2 || cleanDef.length < 4) return;
+      if (cleanDef.toLowerCase().trim() === cleanTerm.toLowerCase().trim()) return;
+      if (isCircularDefinition(cleanTerm, cleanDef)) return;
+      if (meaningfulDefinitionWords(cleanTerm, cleanDef).length < 3) return;
       const key = cleanTerm.toLowerCase();
       if (seen.has(key)) return;
       seen.add(key);
@@ -3418,10 +3470,18 @@
       return unique;
     }
 
-    function fallbackDefinitionChoices(text, answer, reverse) {
+    function choiceGivesAwayTerm(choice, term) {
+      if (!term) return false;
+      return new RegExp(`\\b${escapeRegExp(term)}\\b`, "i").test(choice || "");
+    }
+
+    function fallbackDefinitionChoices(text, answer, reverse, term) {
       const extras = reverse
         ? keyTermsFromNotes(text)
-        : splitNoteSentences(text);
+        : [
+            ...extractDefinitionPairs(text).map((pair) => pair.definition),
+            ...splitNoteSentences(text).map((sentence) => cleanDefinition(term || "", sentence))
+          ];
       const smart = reverse
         ? ["Chloroplast", "Nucleus", "Habitat", "Producer", "Osmosis", "Starch"]
         : [
@@ -3432,7 +3492,7 @@
             "A community of organisms interacting with their environment",
             "The rigid outer layer that gives plant cells their shape"
           ];
-      return uniqueChoices([...extras, ...smart], answer);
+      return uniqueChoices([...extras, ...smart], answer).filter((choice) => reverse || !choiceGivesAwayTerm(choice, term));
     }
 
     function buildDefinitionQuestions(text) {
@@ -3446,9 +3506,9 @@
           : pairs.filter((item) => item.definition !== pair.definition).map((item) => item.definition);
         const answer = reverse ? pair.term : pair.definition;
         const distractors = uniqueChoices(
-          [...shuffleItems(pool), ...fallbackDefinitionChoices(text, answer, reverse)],
+          [...shuffleItems(pool), ...fallbackDefinitionChoices(text, answer, reverse, pair.term)],
           answer
-        ).slice(0, 3);
+        ).filter((choice) => reverse || !choiceGivesAwayTerm(choice, pair.term)).slice(0, 3);
         while (distractors.length < 3) {
           distractors.push(reverse ? `Study term ${distractors.length + 1}` : `A related idea from these notes ${distractors.length + 1}`);
         }
@@ -3503,6 +3563,7 @@
 
     function clearNotes() {
       notesEl.value = "";
+      setDefinitionTip("");
       notesEl.focus();
     }
 
@@ -3966,6 +4027,16 @@
         return;
       }
 
+      if (quizType === "definition" && !buildDefinitionQuestions(text).length) {
+        stopTimer(true);
+        quizPanel.classList.add("hidden");
+        notesPanel.classList.remove("hidden");
+        setDefinitionTip(DEFINITION_TIP);
+        notesEl.focus();
+        return;
+      }
+
+      setDefinitionTip("");
       stopTimer(true);
       currentSource = text;
       lastScore = null;
