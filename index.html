@@ -253,7 +253,17 @@
       color: var(--accent);
     }
 
-    .theme-toggle {
+    .header-actions {
+      display: flex;
+      align-items: center;
+      justify-content: flex-end;
+      gap: 8px;
+      flex-wrap: nowrap;
+      flex: 0 0 auto;
+    }
+
+    .theme-toggle,
+    .sound-toggle {
       border: 1px solid var(--line);
       background: var(--bg-elev);
       color: var(--ink);
@@ -265,8 +275,10 @@
       box-shadow: var(--shadow);
     }
 
-    .theme-toggle:hover { border-color: var(--accent); }
-    .theme-toggle:focus-visible { outline: none; box-shadow: var(--focus); }
+    .theme-toggle:hover,
+    .sound-toggle:hover { border-color: var(--accent); }
+    .theme-toggle:focus-visible,
+    .sound-toggle:focus-visible { outline: none; box-shadow: var(--focus); }
 
     .panel {
       background: var(--bg-elev);
@@ -568,7 +580,7 @@
     }
 
     .btn {
-      border: 0;
+      border: 1px solid transparent;
       border-radius: 12px;
       padding: 11px 16px;
       cursor: pointer;
@@ -833,7 +845,7 @@
     }
 
     .mode-tab {
-      border: 0;
+      border: 1px solid transparent;
       background: transparent;
       color: var(--ink-soft);
       border-radius: 999px;
@@ -1132,9 +1144,11 @@
       box-shadow: var(--shadow);
     }
 
-    .game-card:hover,
-    .game-card:focus-visible {
+    .game-card:hover {
       border-color: var(--accent);
+    }
+
+    .game-card:focus-visible {
       outline: none;
       box-shadow: var(--focus);
     }
@@ -1499,7 +1513,7 @@
       min-width: 32px;
       min-height: 44px;
       padding: 0 8px;
-      border: 0;
+      border: 1px solid transparent;
       border-radius: 8px;
       background: var(--bg-soft);
       color: var(--ink);
@@ -2322,7 +2336,6 @@
     }
 
     .calc-key:hover { border-color: var(--accent); }
-    .calc-key:active { transform: translateY(2px); box-shadow: none; }
     .calc-key:focus-visible { outline: none; box-shadow: var(--focus); }
 
     .calc-key.op,
@@ -2378,10 +2391,43 @@
       border: 0;
     }
 
+    button {
+      transition: transform 0.16s ease, box-shadow 0.16s ease, background-color 0.16s ease, border-color 0.16s ease;
+    }
+
+    button:hover:not(:disabled) {
+      transform: translateY(-2px);
+      border-color: var(--accent);
+      box-shadow: 0 10px 22px rgba(40, 36, 28, 0.16);
+    }
+
+    [data-theme="dark"] button:hover:not(:disabled) {
+      box-shadow: 0 10px 22px rgba(0, 0, 0, 0.38);
+    }
+
+    button:active:not(:disabled) {
+      transform: translateY(0px) scale(0.98);
+    }
+
+    button:focus-visible {
+      outline: none;
+      box-shadow: var(--focus);
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      button,
+      button:hover:not(:disabled),
+      button:active:not(:disabled) {
+        transition: none;
+        transform: none;
+      }
+    }
+
     @media (max-width: 700px) {
       .controls { grid-template-columns: 1fr; }
       .controls .btn-primary { width: 100%; margin-top: 0; }
       header { flex-direction: column; align-items: center; }
+      .header-actions { justify-content: center; }
       .notes-head, .studio-head, .saved-notes-head { flex-direction: column; align-items: stretch; }
       .brand { width: 100%; }
       .brand-title { justify-content: center; }
@@ -2456,7 +2502,10 @@
         <p>Paste notes, choose a quiz type, and quiz yourself without leaving the page.</p>
         <p class="trust-pill">100% Free · No AI · Private &amp; Offline</p>
       </div>
-      <button class="theme-toggle" id="themeToggle" type="button" aria-label="Toggle light and dark mode">Dark mode</button>
+      <div class="header-actions">
+        <button class="sound-toggle" id="soundToggle" type="button" aria-pressed="true" aria-label="Turn sound off">Sound: On (🔊)</button>
+        <button class="theme-toggle" id="themeToggle" type="button" aria-label="Toggle light and dark mode">Dark mode</button>
+      </div>
     </header>
 
     <div class="mode-row">
@@ -3177,6 +3226,7 @@
     ];
     const STORAGE_SETS = "autoQuizzer.sets";
     const STORAGE_THEME = "autoQuizzer.theme";
+    const STORAGE_SOUND = "autoQuizzer.sound";
     const MAX_SETS = 5;
 
     const notesPanel = document.getElementById("notesPanel");
@@ -3200,6 +3250,7 @@
     const setListEl = document.getElementById("setList");
     const emptySetsEl = document.getElementById("emptySets");
     const themeToggle = document.getElementById("themeToggle");
+    const soundToggle = document.getElementById("soundToggle");
     const editNotesBtn = document.getElementById("editNotesBtn");
     const scanBtn = document.getElementById("scanBtn");
     const photoInput = document.getElementById("photoInput");
@@ -3585,6 +3636,44 @@
       document.documentElement.setAttribute("data-theme", theme);
       themeToggle.textContent = theme === "dark" ? "Light mode" : "Dark mode";
       localStorage.setItem(STORAGE_THEME, theme);
+    }
+
+    let soundOn = true;
+    let audioCtx = null;
+
+    function applySound(enabled) {
+      soundOn = Boolean(enabled);
+      if (soundToggle) {
+        soundToggle.textContent = soundOn ? "Sound: On (🔊)" : "Sound: Off (🔇)";
+        soundToggle.setAttribute("aria-pressed", String(soundOn));
+        soundToggle.setAttribute("aria-label", soundOn ? "Turn sound off" : "Turn sound on");
+      }
+      localStorage.setItem(STORAGE_SOUND, soundOn ? "on" : "off");
+    }
+
+    function loadSound() {
+      applySound(localStorage.getItem(STORAGE_SOUND) !== "off");
+    }
+
+    function playClickChime() {
+      if (!soundOn) return;
+      const AudioCtx = window.AudioContext || window.webkitAudioContext;
+      if (!AudioCtx) return;
+      if (!audioCtx) audioCtx = new AudioCtx();
+      if (audioCtx.state === "suspended") audioCtx.resume();
+      const now = audioCtx.currentTime;
+      const osc = audioCtx.createOscillator();
+      const gain = audioCtx.createGain();
+      osc.type = "triangle";
+      osc.frequency.setValueAtTime(587, now);
+      osc.frequency.exponentialRampToValueAtTime(880, now + 0.05);
+      gain.gain.setValueAtTime(0.0001, now);
+      gain.gain.exponentialRampToValueAtTime(0.07, now + 0.012);
+      gain.gain.exponentialRampToValueAtTime(0.0001, now + 0.12);
+      osc.connect(gain);
+      gain.connect(audioCtx.destination);
+      osc.start(now);
+      osc.stop(now + 0.13);
     }
 
     function loadTheme() {
@@ -4795,6 +4884,14 @@
     themeToggle.addEventListener("click", () => {
       const next = document.documentElement.getAttribute("data-theme") === "dark" ? "light" : "dark";
       applyTheme(next);
+    });
+    soundToggle.addEventListener("click", () => {
+      applySound(!soundOn);
+    });
+    document.addEventListener("click", (event) => {
+      const button = event.target.closest("button");
+      if (!button || button.disabled) return;
+      playClickChime();
     });
 
     quizzerTab.addEventListener("click", () => setAppMode("quizzer"));
@@ -8699,6 +8796,7 @@
     }
 
     loadTheme();
+    loadSound();
     setQuizType("blank");
     updateDifficultyLabel();
     renderSets();
