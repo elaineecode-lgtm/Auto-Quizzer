@@ -1887,16 +1887,32 @@
       .brand { text-align: center; }
       .site-footer { justify-content: center; text-align: center; }
       .selector-bar { grid-template-columns: 1fr; }
-      .mode-row { justify-content: flex-start; overflow-x: auto; -webkit-overflow-scrolling: touch; }
-      .mode-switch {
-        width: max-content;
-        max-width: none;
+      .mode-row {
+        display: flex;
         flex-wrap: nowrap;
         justify-content: flex-start;
         overflow-x: auto;
+        -webkit-overflow-scrolling: touch;
+        scrollbar-width: none;
+        width: 100%;
+        max-width: 100%;
+        min-width: 0;
+      }
+      .mode-row::-webkit-scrollbar { display: none; }
+      .mode-switch {
+        display: flex;
+        flex-wrap: nowrap;
+        justify-content: flex-start;
+        overflow-x: auto;
+        -webkit-overflow-scrolling: touch;
+        scrollbar-width: none;
+        width: 100%;
+        max-width: 100%;
+        min-width: 0;
         white-space: nowrap;
         border-radius: 999px;
       }
+      .mode-switch::-webkit-scrollbar { display: none; }
       .mode-tab { flex: 0 0 auto; padding: 10px 14px; font-size: 0.82rem; min-height: 44px; white-space: nowrap; }
       .studio-toolbar { align-items: stretch; }
       #quizMeBtn { width: 100%; }
