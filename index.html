@@ -437,6 +437,14 @@
     .quiz-card.correct { border-color: var(--good); background: var(--good-bg); }
     .quiz-card.wrong { border-color: var(--bad); background: var(--bad-bg); }
 
+    .quiz-kicker {
+      margin: 0 0 6px;
+      color: var(--ink-soft);
+      font-family: "Segoe UI", system-ui, sans-serif;
+      font-size: 0.82rem;
+      letter-spacing: 0.02em;
+    }
+
     .quiz-prompt {
       margin: 0 0 12px;
       font-size: 1.08rem;
@@ -2467,6 +2475,7 @@
       <div class="notes-head">
         <label class="field-label" for="notes">Class notes or textbook paragraph</label>
         <div class="notes-actions">
+          <button class="btn btn-ghost scan-btn" id="sampleNotesBtn" type="button">Try a Sample</button>
           <button class="btn btn-ghost scan-btn" id="clearNotesBtn" type="button">Clear</button>
           <button class="btn btn-ghost scan-btn" id="scanBtn" type="button">Scan Homework / Photo</button>
         </div>
@@ -2492,13 +2501,13 @@
         <div class="slider-wrap">
           <div class="slider-meta">
             <span>Difficulty</span>
-            <strong id="difficultyLabel">Medium · 30% of key words hidden</strong>
+            <strong id="difficultyLabel">Medium · up to 15 blanks</strong>
           </div>
           <input id="difficulty" type="range" min="0" max="2" step="1" value="1" aria-label="Difficulty" aria-valuemin="0" aria-valuemax="2" aria-valuenow="1" />
           <div class="slider-ticks" aria-hidden="true">
-            <span>Easy 15%</span>
-            <span>Medium 30%</span>
-            <span>Hard 50%</span>
+            <span>Easy 10</span>
+            <span>Medium 15</span>
+            <span>Hard 20</span>
           </div>
         </div>
         <div class="timer-wrap">
@@ -2539,7 +2548,7 @@
       <div class="toolbar">
         <button class="btn btn-ghost" id="hintBtn" type="button">Hint</button>
         <button class="btn btn-primary" id="checkBtn" type="button">Check Answers</button>
-        <button class="btn btn-ghost" id="retryBtn" type="button" disabled>Retry Missed Words Only</button>
+        <button class="btn btn-ghost" id="retryBtn" type="button" disabled>Retry Missed Questions Only</button>
       </div>
       <div class="score" id="scoreBox"></div>
     </section>
@@ -3160,9 +3169,9 @@
 
     const NOUN_SUFFIXES = /(tion|sion|ment|ness|ity|ism|ology|ance|ence|ship|hood|ist|er|or|age|ure|cy|ics)$/i;
     const DIFFICULTIES = [
-      { name: "Easy", ratio: 0.15 },
-      { name: "Medium", ratio: 0.30 },
-      { name: "Hard", ratio: 0.50 }
+      { name: "Easy", ratio: 0.15, count: 10 },
+      { name: "Medium", ratio: 0.30, count: 15 },
+      { name: "Hard", ratio: 0.50, count: 20 }
     ];
     const STORAGE_SETS = "autoQuizzer.sets";
     const STORAGE_THEME = "autoQuizzer.theme";
@@ -3173,6 +3182,7 @@
     const quizTypePills = document.getElementById("quizTypePills");
     const hintCopyEl = document.getElementById("hintCopy");
     const quizBoardEl = document.getElementById("quizBoard");
+    const sampleNotesBtn = document.getElementById("sampleNotesBtn");
     const clearNotesBtn = document.getElementById("clearNotesBtn");
     const difficultyEl = document.getElementById("difficulty");
     const difficultyLabel = document.getElementById("difficultyLabel");
@@ -3216,15 +3226,15 @@
     const QUIZ_TYPE_COPY = {
       blank: {
         hint: "Click any visible word to hide it. Use the small × on a blank to reveal that word again.",
-        retry: "Retry Missed Words Only"
+        retry: "Retry Missed Questions Only"
       },
       definition: {
-        hint: "Choose the matching definition, or type the answer. Instant green or red feedback appears after each question.",
-        retry: "Retry Missed Questions"
+        hint: "Choose the matching definition or term, or type the answer. Instant green or red feedback appears after each question.",
+        retry: "Retry Missed Questions Only"
       },
       truefalse: {
         hint: "Decide whether each statement matches your notes. Half the statements swap a key term or number.",
-        retry: "Retry Missed Questions"
+        retry: "Retry Missed Questions Only"
       }
     };
 
@@ -3237,11 +3247,37 @@
     }
 
     function quizQuestionCount() {
-      const level = Number(difficultyEl.value);
-      if (level === 0) return 4;
-      if (level === 2) return 8;
-      return 6;
+      return currentDifficulty().count || 15;
     }
+
+    const SAMPLE_NOTES = [
+      "Cell Biology and Photosynthesis",
+      "",
+      "Mitochondria: The organelle that produces ATP through cellular respiration.",
+      "Chlorophyll: The green pigment that captures sunlight for photosynthesis.",
+      "Nucleus: The control center of the cell that stores DNA.",
+      "Ribosome: The cell structure that builds proteins from amino acids.",
+      "Chloroplast: The organelle where photosynthesis takes place in plant cells.",
+      "Cell membrane: The thin barrier that controls what enters and leaves a cell.",
+      "Cytoplasm: The jelly-like fluid that holds organelles in place.",
+      "Vacuole: The storage sac that holds water and nutrients, especially in plant cells.",
+      "Starch: The storage form of glucose made during photosynthesis.",
+      "Cellulose: The tough material that makes up a plant cell wall.",
+      "",
+      "• Photosynthesis is the process plants use to make glucose from light, water, and carbon dioxide.",
+      "• Cellular respiration means cells break down glucose to release usable energy.",
+      "• DNA refers to the molecule that stores genetic instructions for living things.",
+      "• Homeostasis is defined as keeping internal conditions stable.",
+      "• Osmosis is the movement of water across a membrane from high to low concentration.",
+      "• Diffusion means particles spread from an area of high concentration to low concentration.",
+      "Decomposers: Organisms that break down dead material and return nutrients to the soil.",
+      "",
+      "A habitat refers to the natural home of a plant or animal. An ecosystem is a community of living things interacting with their environment. Producers are organisms that make their own food. Consumers are organisms that eat other organisms.",
+      "",
+      "Plant cells have a cell wall made of cellulose, which gives the cell a rigid shape. Animal cells do not have a cell wall. Both plant and animal cells have a nucleus, mitochondria, and a cell membrane. The human body has about 37 trillion cells. A typical cell is about 10 micrometers wide.",
+      "",
+      "During photosynthesis, plants take in carbon dioxide and release oxygen. The glucose made in photosynthesis can be stored as starch. Sunlight, water, and carbon dioxide are the three raw materials plants need. Without chlorophyll, a plant cannot capture enough light energy to make food."
+    ].join("\n");
 
     function shuffleItems(list) {
       const copy = [...list];
@@ -3252,17 +3288,21 @@
       return copy;
     }
 
+    function stripNoteBullet(value) {
+      return value.replace(/^\s*(?:[•\-\*\u2022]|\d+[.)])\s+/, "").trim();
+    }
+
     function splitNoteSentences(text) {
       const sentences = [];
       text.split(/\n+/).forEach((line) => {
-        const trimmed = line.trim();
+        const trimmed = stripNoteBullet(line);
         if (!trimmed) return;
         trimmed.split(/(?<=[.!?])\s+/).forEach((sentence) => {
-          const clean = sentence.trim();
+          const clean = stripNoteBullet(sentence);
           if (clean.length >= 12) sentences.push(clean);
         });
       });
-      if (!sentences.length && text.trim()) sentences.push(text.trim());
+      if (!sentences.length && text.trim()) sentences.push(stripNoteBullet(text));
       return sentences;
     }
 
@@ -3280,13 +3320,18 @@
       const pairs = [];
       const seen = new Set();
       text.split(/\n+/).forEach((line) => {
-        const trimmed = line.trim();
+        const trimmed = stripNoteBullet(line);
         const colon = trimmed.match(/^(.{1,80}?)\s*[:：\-–—]\s+(.+)$/);
         if (colon) addDefinitionPair(pairs, seen, colon[1], colon[2]);
       });
       splitNoteSentences(text).forEach((sentence) => {
-        const match = sentence.match(/\b([A-Za-z][A-Za-z0-9'’\-]*(?:\s+[A-Za-z][A-Za-z0-9'’\-]*){0,4})\s+(is|are|means|refers to)\s+(.+)/i);
-        if (match) addDefinitionPair(pairs, seen, match[1], match[3]);
+        const match = sentence.match(/^(?:(?:The|A|An)\s+)?([A-Za-z][A-Za-z0-9'’\-]*(?:\s+[A-Za-z][A-Za-z0-9'’\-]*){0,3})\s+(is defined as|are defined as|defined as|refers to|means|is|are)\s+(.+)$/i);
+        if (!match) return;
+        const term = match[1].trim();
+        const definition = match[3].trim();
+        if (/\b(is|are|means|defined)\b/i.test(term)) return;
+        if (/^(about|around|approximately|\d)/i.test(definition)) return;
+        addDefinitionPair(pairs, seen, term, definition);
       });
       if (pairs.length < 4) {
         splitNoteSentences(text).forEach((sentence) => {
@@ -3320,7 +3365,15 @@
       return value.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
     }
 
-    function makeFalseStatement(sentence, terms) {
+    function isQuizFact(sentence) {
+      if (!sentence || sentence.length < 20) return false;
+      if (/[:：]/.test(sentence)) return true;
+      if (/\b(is|are|means|refers to|defined as|has|have|can|cannot|does|do)\b/i.test(sentence)) return true;
+      if (/\d/.test(sentence)) return true;
+      return sentence.split(/\s+/).length >= 8;
+    }
+
+    function makeFalseStatement(sentence, terms, pairTerms) {
       const numberMatch = sentence.match(/\d+(?:[.,]\d+)?%?/);
       if (numberMatch) {
         const original = numberMatch[0];
@@ -3328,21 +3381,58 @@
         const replacement = original.includes("%") ? `${numeric + 7}%` : String(numeric + 3);
         return sentence.replace(original, replacement);
       }
-      const colon = sentence.match(/^(.{1,80}?)\s*[:：]\s+(.+)$/);
+      const colon = stripNoteBullet(sentence).match(/^(.{1,80}?)\s*[:：]\s+(.+)$/);
       const ranked = [...terms].sort((a, b) => b.length - a.length);
       const inSentence = ranked.filter((term) => new RegExp(`\\b${escapeRegExp(term)}\\b`, "i").test(sentence));
       const others = ranked.filter((term) => !inSentence.some((item) => item.toLowerCase() === term.toLowerCase()));
-      if (colon && others.length) {
-        return `${others[Math.floor(Math.random() * others.length)]}: ${colon[2]}`;
+      const preferred = others.filter((term) => (pairTerms || []).some((item) => item.toLowerCase() === term.toLowerCase()));
+      const pool = preferred.length ? preferred : others;
+      if (colon && pool.length) {
+        return `${pool[Math.floor(Math.random() * pool.length)]}: ${colon[2]}`;
       }
-      if (inSentence.length && others.length) {
-        const from = inSentence[0];
-        const to = others[Math.floor(Math.random() * others.length)];
-        return sentence.replace(new RegExp(escapeRegExp(from), "i"), to);
+      if (inSentence.length && pool.length) {
+        const pairHits = inSentence.filter((term) => (pairTerms || []).some((item) => item.toLowerCase() === term.toLowerCase()));
+        const from = (pairHits[0] || inSentence[0]);
+        const to = pool[Math.floor(Math.random() * pool.length)];
+        const swapped = sentence.replace(new RegExp(escapeRegExp(from), "i"), to);
+        return swapped.replace(/^(A|An)\s+([A-Za-z])/i, (_, article, letter) => {
+          const next = /^[aeiou]/i.test(letter) ? "An" : "A";
+          return `${article[0] === article[0].toUpperCase() ? next : next.toLowerCase()} ${letter}`;
+        });
       }
       if (/\bis\b/i.test(sentence)) return sentence.replace(/\bis\b/i, "is not");
       if (/\bare\b/i.test(sentence)) return sentence.replace(/\bare\b/i, "are not");
       return `It is not true that ${sentence.charAt(0).toLowerCase()}${sentence.slice(1)}`;
+    }
+
+    function uniqueChoices(values, answer) {
+      const seen = new Set([normalize(answer)]);
+      const unique = [];
+      values.forEach((value) => {
+        const clean = (value || "").trim();
+        const key = normalize(clean);
+        if (!clean || seen.has(key)) return;
+        seen.add(key);
+        unique.push(clean);
+      });
+      return unique;
+    }
+
+    function fallbackDefinitionChoices(text, answer, reverse) {
+      const extras = reverse
+        ? keyTermsFromNotes(text)
+        : splitNoteSentences(text);
+      const smart = reverse
+        ? ["Chloroplast", "Nucleus", "Habitat", "Producer", "Osmosis", "Starch"]
+        : [
+            "A structure that stores energy until the cell needs it",
+            "A process that moves materials across a membrane",
+            "A living thing that makes its own food from sunlight",
+            "The genetic material that carries inherited instructions",
+            "A community of organisms interacting with their environment",
+            "The rigid outer layer that gives plant cells their shape"
+          ];
+      return uniqueChoices([...extras, ...smart], answer);
     }
 
     function buildDefinitionQuestions(text) {
@@ -3350,19 +3440,28 @@
       if (!pairs.length) return [];
       const count = Math.min(quizQuestionCount(), pairs.length);
       return shuffleItems(pairs).slice(0, count).map((pair, index) => {
-        const distractors = shuffleItems(pairs.filter((item) => item.definition !== pair.definition))
-          .slice(0, 3)
-          .map((item) => item.definition);
+        const reverse = index % 2 === 1;
+        const pool = reverse
+          ? pairs.filter((item) => item.term !== pair.term).map((item) => item.term)
+          : pairs.filter((item) => item.definition !== pair.definition).map((item) => item.definition);
+        const answer = reverse ? pair.term : pair.definition;
+        const distractors = uniqueChoices(
+          [...shuffleItems(pool), ...fallbackDefinitionChoices(text, answer, reverse)],
+          answer
+        ).slice(0, 3);
         while (distractors.length < 3) {
-          distractors.push(`A related idea from the notes, option ${distractors.length + 1}`);
+          distractors.push(reverse ? `Study term ${distractors.length + 1}` : `A related idea from these notes ${distractors.length + 1}`);
         }
         return {
           id: index,
           kind: "definition",
           term: pair.term,
-          prompt: `What is the definition of ${pair.term}?`,
-          answer: pair.definition,
-          options: shuffleItems([pair.definition, ...distractors]),
+          reverse,
+          prompt: reverse
+            ? `Which term matches this definition? ${pair.definition}`
+            : `What is the definition of ${pair.term}?`,
+          answer,
+          options: shuffleItems([answer, ...distractors]),
           userChoice: "",
           typed: "",
           grade: null,
@@ -3373,26 +3472,33 @@
     }
 
     function buildTrueFalseQuestions(text) {
-      const facts = splitNoteSentences(text);
-      if (!facts.length) return [];
+      const facts = splitNoteSentences(text).filter(isQuizFact);
+      const usable = facts.length ? facts : splitNoteSentences(text);
+      if (!usable.length) return [];
       const terms = keyTermsFromNotes(text);
-      const count = Math.min(quizQuestionCount(), Math.max(facts.length, 2));
-      const chosen = [];
-      while (chosen.length < count) chosen.push(facts[chosen.length % facts.length]);
-      const falseCount = Math.floor(count / 2);
+      const pairTerms = extractDefinitionPairs(text).map((pair) => pair.term);
+      const chosen = shuffleItems(usable).slice(0, Math.min(quizQuestionCount(), usable.length));
+      const falseCount = Math.floor(chosen.length / 2);
       return shuffleItems(chosen.map((fact, index) => {
         const makeFalse = index < falseCount;
         return {
           id: index,
           kind: "truefalse",
           source: fact,
-          prompt: makeFalse ? makeFalseStatement(fact, terms) : fact,
+          prompt: makeFalse ? makeFalseStatement(fact, terms, pairTerms) : fact,
           answer: !makeFalse,
           userAnswer: null,
           grade: null,
           hinted: false
         };
       }));
+    }
+
+    function trySampleNotes() {
+      notesEl.value = SAMPLE_NOTES;
+      difficultyEl.value = "2";
+      updateDifficultyLabel();
+      generateQuiz(SAMPLE_NOTES, true);
     }
 
     function clearNotes() {
@@ -3407,9 +3513,9 @@
     function updateDifficultyLabel() {
       const d = currentDifficulty();
       if (quizType === "blank") {
-        difficultyLabel.textContent = `${d.name} · ${Math.round(d.ratio * 100)}% of key words hidden`;
+        difficultyLabel.textContent = `${d.name} · up to ${quizQuestionCount()} blanks`;
       } else {
-        difficultyLabel.textContent = `${d.name} · ${quizQuestionCount()} questions`;
+        difficultyLabel.textContent = `${d.name} · up to ${quizQuestionCount()} questions`;
       }
       difficultyEl.setAttribute("aria-valuenow", difficultyEl.value);
     }
@@ -3484,24 +3590,24 @@
       return score;
     }
 
-    function chooseBlanks(allTokens, ratio) {
+    function chooseBlanks(allTokens, maxCount) {
+      const ranked = (indexes) => indexes
+        .slice()
+        .sort((a, b) => scoreWord(b.token) - scoreWord(a.token) || a.index - b.index)
+        .slice(0, Math.max(1, maxCount))
+        .map(({ index }) => index);
+
       const keyIndexes = allTokens
         .map((token, index) => ({ token, index }))
         .filter(({ token, index }) => isKeyWord(token, index, allTokens));
 
       if (!keyIndexes.length) {
-        return allTokens
+        return ranked(allTokens
           .map((token, index) => ({ token, index }))
-          .filter(({ token }) => token.kind === "word" && !STOPWORDS.has(token.value.toLowerCase()) && token.value.length >= 4)
-          .map(({ index }) => index);
+          .filter(({ token }) => token.kind === "word" && !STOPWORDS.has(token.value.toLowerCase()) && token.value.length >= 4));
       }
 
-      const hideCount = Math.max(1, Math.round(keyIndexes.length * ratio));
-      return keyIndexes
-        .slice()
-        .sort((a, b) => scoreWord(b.token) - scoreWord(a.token) || a.index - b.index)
-        .slice(0, hideCount)
-        .map(({ index }) => index);
+      return ranked(keyIndexes);
     }
 
     function blankWidth(word) {
@@ -3732,9 +3838,14 @@
         const card = document.createElement("article");
         card.className = "quiz-card" + (question.grade ? ` ${question.grade}` : "");
 
+        const kicker = document.createElement("p");
+        kicker.className = "quiz-kicker";
+        kicker.textContent = `Question ${index + 1} of ${quizQuestions.length}`;
+        card.appendChild(kicker);
+
         const prompt = document.createElement("p");
         prompt.className = "quiz-prompt";
-        prompt.textContent = `${index + 1}. ${question.prompt}`;
+        prompt.textContent = question.prompt;
         card.appendChild(prompt);
 
         if (question.kind === "definition") {
@@ -3765,10 +3876,10 @@
           typed.className = "typed-answer";
           const input = document.createElement("input");
           input.type = "text";
-          input.placeholder = "Or type the definition";
+          input.placeholder = question.reverse ? "Or type the matching term" : "Or type the definition";
           input.value = question.typed || "";
           input.disabled = Boolean(question.grade);
-          input.setAttribute("aria-label", `Type the definition of ${question.term}`);
+          input.setAttribute("aria-label", question.reverse ? "Type the matching term" : `Type the definition of ${question.term}`);
           const submit = document.createElement("button");
           submit.type = "button";
           submit.className = "btn btn-ghost";
@@ -3869,8 +3980,7 @@
       if (quizType === "blank") {
         tokens = tokenize(text);
         quizQuestions = [];
-        const ratio = currentDifficulty().ratio;
-        const chosen = new Set(chooseBlanks(tokens, ratio));
+        const chosen = new Set(chooseBlanks(tokens, quizQuestionCount()));
         tokens.forEach((token, index) => {
           token.blank = chosen.has(index);
           token.userValue = "";
@@ -3889,7 +3999,9 @@
           return;
         }
         renderQuizBoard();
-        blankCountEl.textContent = quizQuestions.length === 1 ? "1 question" : `${quizQuestions.length} questions`;
+        blankCountEl.textContent = quizQuestions.length === 1
+          ? "Question 1 of 1"
+          : `${quizQuestions.length} questions`;
       }
 
       if (persist) saveStudySet(text, Number(difficultyEl.value), quizType);
@@ -3971,7 +4083,9 @@
       scoreBox.classList.remove("show");
       retryBtn.disabled = true;
       renderQuizBoard();
-      blankCountEl.textContent = quizQuestions.length === 1 ? "1 question" : `${quizQuestions.length} questions`;
+      blankCountEl.textContent = quizQuestions.length === 1
+        ? "Question 1 of 1"
+        : `${quizQuestions.length} questions`;
       startTimer();
     }
 
@@ -4022,7 +4136,7 @@
       const preview = text.replace(/\s+/g, " ").trim().slice(0, 48);
       const next = [
         { text, difficulty, quizType: type || quizType, preview, savedAt: Date.now() },
-        ...readSets().filter((set) => set.text !== text)
+        ...readSets().filter((set) => !(set.text === text && (set.quizType || "blank") === (type || quizType)))
       ].slice(0, MAX_SETS);
       localStorage.setItem(STORAGE_SETS, JSON.stringify(next));
       renderSets();
@@ -4725,6 +4839,7 @@
       if (button) setQuizType(button.dataset.quizType);
     });
     generateBtn.addEventListener("click", () => generateQuiz(notesEl.value, true));
+    sampleNotesBtn.addEventListener("click", trySampleNotes);
     hintBtn.addEventListener("click", giveHint);
     checkBtn.addEventListener("click", () => checkAnswers());
     retryBtn.addEventListener("click", retryMissed);
