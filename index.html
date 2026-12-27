@@ -174,14 +174,83 @@
       margin: 0;
     }
 
-    .site-footer a {
+    .site-footer a,
+    .site-footer .feedback-open {
       color: var(--accent);
       text-decoration: none;
     }
 
+    .site-footer .feedback-open {
+      border: 0;
+      background: none;
+      padding: 0;
+      cursor: pointer;
+      font: inherit;
+    }
+
     .site-footer a:hover,
-    .site-footer a:focus-visible {
+    .site-footer a:focus-visible,
+    .site-footer .feedback-open:hover,
+    .site-footer .feedback-open:focus-visible {
       text-decoration: underline;
+    }
+
+    .feedback-modal {
+      position: fixed;
+      inset: 0;
+      z-index: 40;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+      background: rgba(31, 36, 48, 0.48);
+    }
+
+    .feedback-dialog {
+      width: min(740px, 100%);
+      max-height: min(90vh, 880px);
+      display: flex;
+      flex-direction: column;
+      background: var(--bg-elev);
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      overflow: hidden;
+    }
+
+    .feedback-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      padding: 14px 16px;
+      border-bottom: 1px solid var(--line);
+    }
+
+    .feedback-head h2 {
+      margin: 0;
+      font-size: 1.05rem;
+      letter-spacing: -0.02em;
+    }
+
+    .feedback-frame {
+      width: 100%;
+      flex: 1 1 auto;
+      min-height: min(68vh, 640px);
+      border: 0;
+      background: #fff;
+    }
+
+    .feedback-fallback {
+      margin: 0;
+      padding: 10px 16px 14px;
+      color: var(--ink-soft);
+      font-family: "Segoe UI", system-ui, sans-serif;
+      font-size: 0.86rem;
+    }
+
+    .feedback-fallback a {
+      color: var(--accent);
     }
 
     .theme-toggle {
@@ -1887,6 +1956,9 @@
       .brand p { text-align: center; }
       .brand { text-align: center; }
       .site-footer { justify-content: center; text-align: center; }
+      .feedback-modal { padding: 10px; align-items: stretch; }
+      .feedback-dialog { max-height: calc(100vh - 20px); }
+      .feedback-frame { min-height: 58vh; }
       .selector-bar { grid-template-columns: 1fr; }
       .mode-row {
         display: flex;
@@ -2427,8 +2499,27 @@
 
     <footer class="site-footer">
       <p>Quiz-My-Noggin-Quizzer · Built for Grades 4–12</p>
-      <a href="https://github.com/elaineecode-lgtm/Auto-Quizzer/issues" target="_blank" rel="noopener noreferrer">Send Feedback / Request a Topic</a>
+      <button class="feedback-open" id="feedbackOpenBtn" type="button">Send Feedback / Request a Topic</button>
     </footer>
+  </div>
+
+  <div class="feedback-modal hidden" id="feedbackModal" role="dialog" aria-modal="true" aria-labelledby="feedbackTitle">
+    <div class="feedback-dialog">
+      <div class="feedback-head">
+        <h2 id="feedbackTitle">Send Feedback / Request a Topic</h2>
+        <button class="btn btn-ghost" id="feedbackCloseBtn" type="button">Close</button>
+      </div>
+      <iframe
+        class="feedback-frame"
+        id="feedbackFrame"
+        title="Quiz-My-Noggin feedback form"
+        loading="lazy"
+      ></iframe>
+      <p class="feedback-fallback">
+        If the form does not load,
+        <a id="feedbackFallbackLink" href="https://docs.google.com/forms/d/e/1FAIpQLSeL3k807TZBpA565Tpy_LOK_P-G9EgcfBIrT9Z9U-2m-hvxpw/viewform?usp=publish-editor" target="_blank" rel="noopener noreferrer">Open in new tab</a>.
+      </p>
+    </div>
   </div>
 
   <script src="https://cdn.jsdelivr.net/npm/tesseract.js@5.1.1/dist/tesseract.min.js"></script>
@@ -11645,6 +11736,39 @@
       });
     }
 
+    function initFeedbackModal() {
+      const openBtn = document.getElementById("feedbackOpenBtn");
+      const modal = document.getElementById("feedbackModal");
+      const closeBtn = document.getElementById("feedbackCloseBtn");
+      const frame = document.getElementById("feedbackFrame");
+      const formUrl = "https://docs.google.com/forms/d/e/1FAIpQLSeL3k807TZBpA565Tpy_LOK_P-G9EgcfBIrT9Z9U-2m-hvxpw/viewform?embedded=true";
+      let lastFocus = null;
+
+      function openModal() {
+        lastFocus = document.activeElement;
+        if (!frame.getAttribute("src")) frame.setAttribute("src", formUrl);
+        modal.classList.remove("hidden");
+        closeBtn.focus();
+      }
+
+      function closeModal() {
+        modal.classList.add("hidden");
+        if (lastFocus && typeof lastFocus.focus === "function") lastFocus.focus();
+      }
+
+      openBtn.addEventListener("click", openModal);
+      closeBtn.addEventListener("click", closeModal);
+      modal.addEventListener("click", (event) => {
+        if (event.target === modal) closeModal();
+      });
+      document.addEventListener("keydown", (event) => {
+        if (event.key === "Escape" && !modal.classList.contains("hidden")) {
+          event.preventDefault();
+          closeModal();
+        }
+      });
+    }
+
     loadTheme();
     updateDifficultyLabel();
     loadCurriculum();
@@ -11655,6 +11779,7 @@
     initWordBooster();
     initFlashcards();
     initCalculator();
+    initFeedbackModal();
   </script>
 </body>
 </html>
