@@ -1195,6 +1195,191 @@
 
     .countdown-bar.urgent { background: var(--bad); }
 
+    .merge-board {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 8px;
+      padding: 8px;
+      border-radius: 16px;
+      background: var(--bg-soft);
+      touch-action: none;
+      user-select: none;
+    }
+
+    .merge-cell {
+      aspect-ratio: 1;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      border-radius: 12px;
+      background: var(--bg-elev);
+      color: var(--ink);
+      font-family: "Segoe UI", system-ui, sans-serif;
+      font-size: clamp(1rem, 4vw, 1.45rem);
+      font-weight: 700;
+    }
+
+    .merge-cell.v2 { background: #f6ead0; color: #5c4a28; }
+    .merge-cell.v4 { background: #f3ddb0; color: #5c4a28; }
+    .merge-cell.v8 { background: #f0c98a; color: #4a3414; }
+    .merge-cell.v16 { background: #e8b56a; color: #3f2c10; }
+    .merge-cell.v32 { background: #e39b78; color: #3f2418; }
+    .merge-cell.v64 { background: #d9846a; color: #fff; }
+    .merge-cell.v128 { background: #d7c48a; color: #3f3414; }
+    .merge-cell.v256 { background: #c9b56e; color: #3f3414; }
+    .merge-cell.v512 { background: #8fbfb4; color: #16332e; }
+    .merge-cell.v1024 { background: #6eaea4; color: #102824; }
+    .merge-cell.v2048 { background: #2f6f6a; color: #fff; }
+
+    [data-theme="dark"] .merge-cell.v2,
+    [data-theme="dark"] .merge-cell.v4,
+    [data-theme="dark"] .merge-cell.v8,
+    [data-theme="dark"] .merge-cell.v16,
+    [data-theme="dark"] .merge-cell.v32,
+    [data-theme="dark"] .merge-cell.v128,
+    [data-theme="dark"] .merge-cell.v256,
+    [data-theme="dark"] .merge-cell.v512,
+    [data-theme="dark"] .merge-cell.v1024 { color: #1a1f2a; }
+
+    .merge-pad {
+      display: grid;
+      grid-template-columns: repeat(3, 64px);
+      justify-content: center;
+      gap: 8px;
+      margin-top: 12px;
+    }
+
+    .merge-pad button {
+      min-height: 48px;
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      background: var(--bg);
+      color: var(--ink);
+      font-family: "Segoe UI", system-ui, sans-serif;
+      font-size: 0.82rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .type-passage {
+      margin: 8px 0 12px;
+      padding: 14px;
+      border: 1px solid var(--line);
+      border-radius: 14px;
+      background: var(--bg);
+      font-size: 1.08rem;
+      line-height: 1.7;
+      min-height: 88px;
+    }
+
+    .type-passage .ok { color: var(--good); }
+    .type-passage .bad {
+      color: var(--bad);
+      background: var(--bad-bg);
+      border-radius: 4px;
+    }
+    .type-passage .now { box-shadow: inset 0 -2px 0 var(--accent); }
+
+    .type-input {
+      width: 100%;
+      min-height: 88px;
+      resize: vertical;
+    }
+
+    .odd-grid,
+    .color-grid {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 8px;
+    }
+
+    .odd-cell,
+    .color-cell {
+      min-height: 64px;
+      border: 1px solid var(--line);
+      border-radius: 14px;
+      background: var(--bg);
+      cursor: pointer;
+    }
+
+    .odd-cell {
+      font-family: "Noto Color Emoji", "Segoe UI Emoji", "Apple Color Emoji", sans-serif;
+      font-size: 1.8rem;
+    }
+
+    .color-target {
+      width: 88px;
+      height: 88px;
+      margin: 8px auto 14px;
+      border: 1px solid var(--line);
+      border-radius: 18px;
+      box-shadow: var(--shadow);
+    }
+
+    .trivia-prompt {
+      margin: 8px 0 14px;
+      font-size: 1.15rem;
+    }
+
+    .wordle-board {
+      display: grid;
+      gap: 6px;
+      justify-content: center;
+      margin: 8px 0 12px;
+    }
+
+    .wordle-row {
+      display: grid;
+      grid-template-columns: repeat(5, 48px);
+      gap: 6px;
+    }
+
+    .wordle-tile {
+      width: 48px;
+      height: 48px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      border: 1px solid var(--line);
+      border-radius: 10px;
+      background: var(--bg-elev);
+      font-family: "Segoe UI", system-ui, sans-serif;
+      font-weight: 700;
+      text-transform: uppercase;
+    }
+
+    .wordle-tile.correct { background: #3d8f62; border-color: #3d8f62; color: #fff; }
+    .wordle-tile.present { background: #c9a227; border-color: #c9a227; color: #fff; }
+    .wordle-tile.absent { background: #6b7280; border-color: #6b7280; color: #fff; }
+
+    .wordle-keyboard {
+      display: grid;
+      gap: 6px;
+    }
+
+    .wordle-key-row {
+      display: flex;
+      justify-content: center;
+      gap: 5px;
+    }
+
+    .wordle-key {
+      min-width: 32px;
+      min-height: 44px;
+      padding: 0 8px;
+      border: 0;
+      border-radius: 8px;
+      background: var(--bg-soft);
+      color: var(--ink);
+      font-family: "Segoe UI", system-ui, sans-serif;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .wordle-key.correct { background: #3d8f62; color: #fff; }
+    .wordle-key.present { background: #c9a227; color: #fff; }
+    .wordle-key.absent { background: #6b7280; color: #fff; }
+
     .planner-studio h2 {
       margin: 0 0 6px;
       font-size: 1.2rem;
@@ -1991,6 +2176,9 @@
       #quizMeBtn { width: 100%; }
       .game-cards { grid-template-columns: 1fr; }
       .game-card { min-height: 112px; }
+      .wordle-key { min-width: 28px; padding: 0 6px; }
+      .wordle-row { grid-template-columns: repeat(5, 42px); }
+      .wordle-tile { width: 42px; height: 42px; }
       .planner-fields { grid-template-columns: 1fr; }
       .planner-actions .btn { width: 100%; }
       .booster-layout,
@@ -2211,6 +2399,36 @@
             <strong>30-Second Quick Math</strong>
             <span>Solve as many addition, subtraction, and multiplication problems as you can.</span>
           </button>
+          <button class="game-card" type="button" data-game="merge">
+            <div class="game-emoji" aria-hidden="true">🔢</div>
+            <strong>2048 Mini</strong>
+            <span>Slide and merge matching numbers on a 4×4 board. Best score is saved.</span>
+          </button>
+          <button class="game-card" type="button" data-game="typing">
+            <div class="game-emoji" aria-hidden="true">⌨️</div>
+            <strong>Speed Typing Sprint</strong>
+            <span>Type a study sentence and watch live WPM and accuracy.</span>
+          </button>
+          <button class="game-card" type="button" data-game="odd">
+            <div class="game-emoji" aria-hidden="true">👀</div>
+            <strong>Emoji Odd-One-Out</strong>
+            <span>Find the different emoji in a look-alike grid before 30 seconds end.</span>
+          </button>
+          <button class="game-card" type="button" data-game="trivia">
+            <div class="game-emoji" aria-hidden="true">❓</div>
+            <strong>Noggin Trivia Blitz</strong>
+            <span>Answer 10 quick science, history, and geography questions.</span>
+          </button>
+          <button class="game-card" type="button" data-game="wordle">
+            <div class="game-emoji" aria-hidden="true">🟩</div>
+            <strong>Mini Wordle</strong>
+            <span>Guess the 5-letter word in 6 tries with color-tile clues.</span>
+          </button>
+          <button class="game-card" type="button" data-game="color">
+            <div class="game-emoji" aria-hidden="true">🎨</div>
+            <strong>Color Harmony Match</strong>
+            <span>Tap the exact matching pastel shade before time runs out.</span>
+          </button>
         </div>
       </div>
 
@@ -2269,6 +2487,114 @@
           <button class="btn btn-primary" id="mathStartBtn" type="button">Start sprint</button>
         </div>
         <p class="game-status" id="mathStatus" aria-live="polite"></p>
+      </div>
+
+      <div class="game-panel hidden" id="mergeGame">
+        <div class="game-toolbar">
+          <button class="btn btn-ghost" id="mergeBackBtn" type="button">All games</button>
+          <div class="game-meta">
+            <span class="game-pill" id="mergeScore">Score 0</span>
+            <span class="game-pill" id="mergeBest">Best 0</span>
+          </div>
+        </div>
+        <p class="game-kicker">Swipe, use arrow keys, or tap a direction to merge matching tiles.</p>
+        <div class="merge-board" id="mergeBoard" aria-label="2048 board"></div>
+        <div class="merge-pad" aria-label="Move tiles">
+          <span></span>
+          <button type="button" data-merge="up" aria-label="Move up">Up</button>
+          <span></span>
+          <button type="button" data-merge="left" aria-label="Move left">Left</button>
+          <button type="button" data-merge="down" aria-label="Move down">Down</button>
+          <button type="button" data-merge="right" aria-label="Move right">Right</button>
+        </div>
+        <div class="game-actions">
+          <button class="btn btn-primary" id="mergeNewBtn" type="button">New game</button>
+        </div>
+        <p class="game-status" id="mergeStatus" aria-live="polite"></p>
+      </div>
+
+      <div class="game-panel hidden" id="typingGame">
+        <div class="game-toolbar">
+          <button class="btn btn-ghost" id="typingBackBtn" type="button">All games</button>
+          <div class="game-meta">
+            <span class="game-pill" id="typingWpm">WPM 0</span>
+            <span class="game-pill" id="typingAcc">Accuracy 100%</span>
+            <span class="game-pill" id="typingSource">Study fact</span>
+          </div>
+        </div>
+        <p class="game-kicker">Type the sentence. Correct letters turn green and mistakes turn red.</p>
+        <div class="type-passage" id="typingPassage" aria-live="polite"></div>
+        <textarea class="type-input" id="typingInput" spellcheck="false" autocomplete="off" aria-label="Type the sentence"></textarea>
+        <div class="game-actions">
+          <button class="btn btn-primary" id="typingNewBtn" type="button">New sentence</button>
+        </div>
+        <p class="game-status" id="typingStatus" aria-live="polite"></p>
+      </div>
+
+      <div class="game-panel hidden" id="oddGame">
+        <div class="game-toolbar">
+          <button class="btn btn-ghost" id="oddBackBtn" type="button">All games</button>
+          <div class="game-meta">
+            <span class="game-pill" id="oddStreak">Streak 0</span>
+            <span class="game-pill" id="oddTimer">0:30</span>
+          </div>
+        </div>
+        <p class="game-kicker">Tap the one emoji that is different.</p>
+        <div class="odd-grid" id="oddGrid" aria-label="Emoji grid"></div>
+        <div class="game-actions">
+          <button class="btn btn-primary" id="oddStartBtn" type="button">Start sprint</button>
+        </div>
+        <p class="game-status" id="oddStatus" aria-live="polite"></p>
+      </div>
+
+      <div class="game-panel hidden" id="triviaGame">
+        <div class="game-toolbar">
+          <button class="btn btn-ghost" id="triviaBackBtn" type="button">All games</button>
+          <div class="game-meta">
+            <span class="game-pill" id="triviaScore">Score 0/10</span>
+            <span class="game-pill" id="triviaHigh">High 0</span>
+          </div>
+        </div>
+        <p class="trivia-prompt" id="triviaPrompt">Ready for a 10-question sprint?</p>
+        <div class="math-answers" id="triviaAnswers"></div>
+        <div class="game-actions">
+          <button class="btn btn-primary" id="triviaStartBtn" type="button">Start blitz</button>
+        </div>
+        <p class="game-status" id="triviaStatus" aria-live="polite"></p>
+      </div>
+
+      <div class="game-panel hidden" id="wordleGame">
+        <div class="game-toolbar">
+          <button class="btn btn-ghost" id="wordleBackBtn" type="button">All games</button>
+          <div class="game-meta">
+            <span class="game-pill" id="wordleGuesses">Guess 1/6</span>
+          </div>
+        </div>
+        <p class="game-kicker">Guess the 5-letter study word. Green is exact, amber is in the word, slate is absent.</p>
+        <div class="wordle-board" id="wordleBoard" aria-label="Wordle board"></div>
+        <div class="wordle-keyboard" id="wordleKeyboard" aria-label="Letter keyboard"></div>
+        <div class="game-actions">
+          <button class="btn btn-primary" id="wordleNewBtn" type="button">New word</button>
+        </div>
+        <p class="game-status" id="wordleStatus" aria-live="polite"></p>
+      </div>
+
+      <div class="game-panel hidden" id="colorGame">
+        <div class="game-toolbar">
+          <button class="btn btn-ghost" id="colorBackBtn" type="button">All games</button>
+          <div class="game-meta">
+            <span class="game-pill" id="colorStreak">Streak 0</span>
+            <span class="game-pill" id="colorBest">Best 0</span>
+            <span class="game-pill" id="colorTimer">0:30</span>
+          </div>
+        </div>
+        <p class="game-kicker">Match this pastel shade.</p>
+        <div class="color-target" id="colorTarget" aria-label="Target color"></div>
+        <div class="color-grid" id="colorGrid" aria-label="Color choices"></div>
+        <div class="game-actions">
+          <button class="btn btn-primary" id="colorStartBtn" type="button">Start match</button>
+        </div>
+        <p class="game-status" id="colorStatus" aria-live="polite"></p>
       </div>
     </section>
 
@@ -9328,6 +9654,9 @@
 
     const STORAGE_MEMORY = "autoQuizzer.memoryBest";
     const STORAGE_MATH = "autoQuizzer.mathHigh";
+    const STORAGE_MERGE = "autoQuizzer.mergeBest";
+    const STORAGE_TRIVIA = "autoQuizzer.triviaHigh";
+    const STORAGE_COLOR = "autoQuizzer.colorBest";
     const VOCAB_BANK = [
       "fraction", "habitat", "democracy", "equation", "latitude", "citizen",
       "ecosystem", "algorithm", "revolution", "molecule", "geometry", "climate",
@@ -9343,6 +9672,13 @@
     const scrambleGame = document.getElementById("scrambleGame");
     const memoryGame = document.getElementById("memoryGame");
     const mathGame = document.getElementById("mathGame");
+    const mergeGame = document.getElementById("mergeGame");
+    const typingGame = document.getElementById("typingGame");
+    const oddGame = document.getElementById("oddGame");
+    const triviaGame = document.getElementById("triviaGame");
+    const wordleGame = document.getElementById("wordleGame");
+    const colorGame = document.getElementById("colorGame");
+    const GAME_PANELS = [scrambleGame, memoryGame, mathGame, mergeGame, typingGame, oddGame, triviaGame, wordleGame, colorGame];
     const scrambleLetters = document.getElementById("scrambleLetters");
     const scrambleAnswer = document.getElementById("scrambleAnswer");
     const scrambleStreakEl = document.getElementById("scrambleStreak");
@@ -9386,6 +9722,46 @@
     let mathAnswer = 0;
     let mathBusy = false;
     let mathRunning = false;
+    let mathDelayId = null;
+    let memoryDelayId = null;
+
+    let mergeBoard = [];
+    let mergeScore = 0;
+    let mergeLocked = false;
+    let mergeTouch = null;
+
+    let typingTarget = "";
+    let typingStartedAt = 0;
+    let typingTimerId = null;
+    let typingRunning = false;
+
+    let oddStreak = 0;
+    let oddSeconds = 30;
+    let oddTimerId = null;
+    let oddDelayId = null;
+    let oddRunning = false;
+    let oddAnswer = 0;
+
+    let triviaDeck = [];
+    let triviaIndex = 0;
+    let triviaScore = 0;
+    let triviaRunning = false;
+    let triviaBusy = false;
+    let triviaDelayId = null;
+
+    let wordleAnswer = "";
+    let wordleGuesses = [];
+    let wordleCurrent = "";
+    let wordleLocked = false;
+    let wordleKeyState = {};
+
+    let colorStreak = 0;
+    let colorSeconds = 30;
+    let colorTimerId = null;
+    let colorDelayId = null;
+    let colorRunning = false;
+    let colorBusy = false;
+    let colorAnswer = "";
 
     function shuffleList(list) {
       const copy = [...list];
@@ -9410,37 +9786,70 @@
     }
 
     function showGamePicker() {
-      pauseMiniGames();
+      stopAllMiniGames();
       gamePicker.classList.remove("hidden");
-      scrambleGame.classList.add("hidden");
-      memoryGame.classList.add("hidden");
-      mathGame.classList.add("hidden");
+      GAME_PANELS.forEach((panel) => panel.classList.add("hidden"));
     }
 
     function openMiniGame(name) {
-      pauseMiniGames();
+      stopAllMiniGames();
       gamePicker.classList.add("hidden");
       scrambleGame.classList.toggle("hidden", name !== "scramble");
       memoryGame.classList.toggle("hidden", name !== "memory");
       mathGame.classList.toggle("hidden", name !== "math");
+      mergeGame.classList.toggle("hidden", name !== "merge");
+      typingGame.classList.toggle("hidden", name !== "typing");
+      oddGame.classList.toggle("hidden", name !== "odd");
+      triviaGame.classList.toggle("hidden", name !== "trivia");
+      wordleGame.classList.toggle("hidden", name !== "wordle");
+      colorGame.classList.toggle("hidden", name !== "color");
       if (name === "scramble") startScrambleRound();
       if (name === "memory") startMemoryGame();
       if (name === "math") resetMathGame();
+      if (name === "merge") startMergeGame();
+      if (name === "typing") startTypingRound();
+      if (name === "odd") resetOddGame();
+      if (name === "trivia") resetTriviaGame();
+      if (name === "wordle") startWordleGame();
+      if (name === "color") resetColorGame();
+    }
+
+    function clearGameTimer(timerId) {
+      if (timerId) clearInterval(timerId);
+      return null;
+    }
+
+    function clearGameTimeout(timeoutId) {
+      if (timeoutId) clearTimeout(timeoutId);
+      return null;
     }
 
     function pauseMiniGames() {
-      if (scrambleTimerId) {
-        clearInterval(scrambleTimerId);
-        scrambleTimerId = null;
-      }
-      if (memoryTimerId) {
-        clearInterval(memoryTimerId);
-        memoryTimerId = null;
-      }
-      if (mathTimerId) {
-        clearInterval(mathTimerId);
-        mathTimerId = null;
-      }
+      scrambleTimerId = clearGameTimer(scrambleTimerId);
+      memoryTimerId = clearGameTimer(memoryTimerId);
+      mathTimerId = clearGameTimer(mathTimerId);
+      typingTimerId = clearGameTimer(typingTimerId);
+      oddTimerId = clearGameTimer(oddTimerId);
+      colorTimerId = clearGameTimer(colorTimerId);
+      mathDelayId = clearGameTimeout(mathDelayId);
+      memoryDelayId = clearGameTimeout(memoryDelayId);
+      triviaDelayId = clearGameTimeout(triviaDelayId);
+      oddDelayId = clearGameTimeout(oddDelayId);
+      colorDelayId = clearGameTimeout(colorDelayId);
+    }
+
+    function stopAllMiniGames() {
+      pauseMiniGames();
+      mathRunning = false;
+      mathBusy = true;
+      typingRunning = false;
+      oddRunning = false;
+      triviaRunning = false;
+      triviaBusy = true;
+      colorRunning = false;
+      colorBusy = true;
+      mergeLocked = true;
+      wordleLocked = true;
     }
 
     function resumeMiniGames() {
@@ -9455,6 +9864,23 @@
           mathSeconds -= 1;
           renderMathMeta();
           if (mathSeconds <= 0) finishMathSprint();
+        }, 1000);
+      }
+      if (!typingGame.classList.contains("hidden") && typingRunning && !typingTimerId) {
+        typingTimerId = setInterval(updateTypingStats, 250);
+      }
+      if (!oddGame.classList.contains("hidden") && oddRunning && oddSeconds > 0 && !oddTimerId) {
+        oddTimerId = setInterval(() => {
+          oddSeconds -= 1;
+          document.getElementById("oddTimer").textContent = formatClock(oddSeconds);
+          if (oddSeconds <= 0) finishOddGame();
+        }, 1000);
+      }
+      if (!colorGame.classList.contains("hidden") && colorRunning && colorSeconds > 0 && !colorTimerId) {
+        colorTimerId = setInterval(() => {
+          colorSeconds -= 1;
+          document.getElementById("colorTimer").textContent = formatClock(colorSeconds);
+          if (colorSeconds <= 0) finishColorGame();
         }, 1000);
       }
     }
@@ -9691,7 +10117,9 @@
         return;
       }
       memoryLock = true;
-      setTimeout(() => {
+      memoryDelayId = setTimeout(() => {
+        memoryDelayId = null;
+        if (memoryGame.classList.contains("hidden")) return;
         memoryCards[first].flipped = false;
         memoryCards[second].flipped = false;
         memoryFlipped = [];
@@ -9819,7 +10247,8 @@
           if (Number(item.textContent) === mathAnswer) item.classList.add("correct");
         });
       }
-      setTimeout(() => {
+      mathDelayId = setTimeout(() => {
+        mathDelayId = null;
         if (!mathRunning) return;
         mathBusy = false;
         nextMathProblem();
@@ -9841,21 +10270,641 @@
       setGameStatus(mathStatus, `Time. You scored ${mathScore}.`, mathScore >= high ? "good" : "");
     }
 
+    const STUDY_FACTS = [
+      "Photosynthesis lets plants store sunlight as sugar.",
+      "The water cycle moves water through evaporation and rain.",
+      "A hypothesis is a testable idea about what will happen.",
+      "Maps use latitude and longitude to locate places on Earth.",
+      "The Constitution divides power among three branches of government.",
+      "Fractions name equal parts of a whole.",
+      "Energy can change form, but it is never destroyed.",
+      "Primary sources were created during the time being studied."
+    ];
+
+    const ODD_PAIRS = [
+      ["📚", "📖"], ["🌍", "🌎"], ["😀", "😃"], ["⭐", "🌟"],
+      ["🍎", "🍏"], ["🌙", "🌚"], ["✏️", "✒️"], ["☀️", "🌞"],
+      ["💙", "🩵"], ["😶", "😐"], ["😺", "😸"], ["🌕", "🌖"]
+    ];
+
+    const TRIVIA_BANK = [
+      { q: "Which planet is known as the Red Planet?", a: "Mars", choices: ["Mars", "Venus", "Jupiter", "Mercury"] },
+      { q: "What gas do plants take in for photosynthesis?", a: "Carbon dioxide", choices: ["Oxygen", "Carbon dioxide", "Nitrogen", "Helium"] },
+      { q: "How many continents are there on Earth?", a: "7", choices: ["5", "6", "7", "8"] },
+      { q: "Who wrote the Declaration of Independence?", a: "Thomas Jefferson", choices: ["George Washington", "Thomas Jefferson", "Abraham Lincoln", "Benjamin Franklin"] },
+      { q: "What is the largest ocean on Earth?", a: "Pacific", choices: ["Atlantic", "Indian", "Arctic", "Pacific"] },
+      { q: "What force pulls objects toward Earth?", a: "Gravity", choices: ["Friction", "Gravity", "Magnetism", "Inertia"] },
+      { q: "Which organ pumps blood through the body?", a: "Heart", choices: ["Lung", "Liver", "Heart", "Kidney"] },
+      { q: "What is H2O more commonly called?", a: "Water", choices: ["Salt", "Water", "Oxygen", "Hydrogen"] },
+      { q: "In which year did World War II end?", a: "1945", choices: ["1918", "1939", "1945", "1963"] },
+      { q: "What is the capital of Canada?", a: "Ottawa", choices: ["Toronto", "Ottawa", "Vancouver", "Montreal"] },
+      { q: "What is the powerhouse of the cell?", a: "Mitochondria", choices: ["Nucleus", "Mitochondria", "Ribosome", "Vacuole"] },
+      { q: "Which planet is closest to the Sun?", a: "Mercury", choices: ["Venus", "Earth", "Mercury", "Mars"] },
+      { q: "Which layer of Earth do we live on?", a: "Crust", choices: ["Core", "Mantle", "Crust", "Magma"] },
+      { q: "What is the longest river in the world?", a: "Nile", choices: ["Amazon", "Nile", "Mississippi", "Yangtze"] },
+      { q: "How many degrees are in a right angle?", a: "90", choices: ["45", "90", "180", "360"] },
+      { q: "Which U.S. document begins with “We the People”?", a: "Constitution", choices: ["Bill of Rights", "Constitution", "Mayflower Compact", "Gettysburg Address"] },
+      { q: "What process turns liquid water into vapor?", a: "Evaporation", choices: ["Condensation", "Evaporation", "Precipitation", "Freezing"] },
+      { q: "Which blood cells help fight infection?", a: "White blood cells", choices: ["Red blood cells", "White blood cells", "Platelets", "Plasma"] }
+    ];
+
+    const WORDLE_BANK = [
+      "plant", "earth", "light", "water", "study", "brain", "graph", "angle",
+      "ocean", "river", "cloud", "storm", "heart", "music", "story", "poem",
+      "write", "learn", "class", "grade", "solve", "equal", "value", "power",
+      "force", "metal", "orbit", "lunar", "solar", "virus", "leaf", "root",
+      "north", "south", "world", "map", "civil", "court", "trade", "labor",
+      "proof", "logic", "theme", "draft", "vowel", "nouns", "verbs", "cells",
+      "atoms", "rocks", "magma", "orbit", "comet", "pulse", "nerve", "spine",
+      "queen", "king", "crown", "treaty", "union", "state", "coast", "plain"
+    ].filter((word) => word.length === 5);
+
+    function readStoredNumber(key) {
+      const value = Number(localStorage.getItem(key) || "0");
+      return Number.isFinite(value) ? value : 0;
+    }
+
+    function startMergeGame() {
+      mergeBoard = Array.from({ length: 4 }, () => [0, 0, 0, 0]);
+      mergeScore = 0;
+      mergeLocked = false;
+      spawnMergeTile();
+      spawnMergeTile();
+      renderMergeBoard();
+      setGameStatus(document.getElementById("mergeStatus"), "Join matching numbers to reach 2048.", "");
+    }
+
+    function spawnMergeTile() {
+      const empty = [];
+      mergeBoard.forEach((row, r) => row.forEach((value, c) => {
+        if (!value) empty.push([r, c]);
+      }));
+      if (!empty.length) return;
+      const [r, c] = empty[Math.floor(Math.random() * empty.length)];
+      mergeBoard[r][c] = Math.random() < 0.9 ? 2 : 4;
+    }
+
+    function renderMergeBoard() {
+      const board = document.getElementById("mergeBoard");
+      board.innerHTML = "";
+      mergeBoard.flat().forEach((value) => {
+        const cell = document.createElement("div");
+        cell.className = "merge-cell" + (value ? ` v${value}` : "");
+        cell.textContent = value ? String(value) : "";
+        board.appendChild(cell);
+      });
+      document.getElementById("mergeScore").textContent = `Score ${mergeScore}`;
+      const best = Math.max(readStoredNumber(STORAGE_MERGE), mergeScore);
+      if (mergeScore > readStoredNumber(STORAGE_MERGE)) localStorage.setItem(STORAGE_MERGE, String(mergeScore));
+      document.getElementById("mergeBest").textContent = `Best ${best}`;
+    }
+
+    function slideMergeLine(line) {
+      const compact = line.filter(Boolean);
+      const merged = [];
+      for (let i = 0; i < compact.length; i += 1) {
+        if (compact[i] === compact[i + 1]) {
+          const value = compact[i] * 2;
+          merged.push(value);
+          mergeScore += value;
+          i += 1;
+        } else {
+          merged.push(compact[i]);
+        }
+      }
+      while (merged.length < 4) merged.push(0);
+      return merged;
+    }
+
+    function moveMerge(direction) {
+      if (mergeLocked || mergeGame.classList.contains("hidden")) return;
+      const before = JSON.stringify(mergeBoard);
+      if (direction === "left" || direction === "right") {
+        mergeBoard = mergeBoard.map((row) => {
+          const line = direction === "right" ? [...row].reverse() : [...row];
+          const slid = slideMergeLine(line);
+          return direction === "right" ? slid.reverse() : slid;
+        });
+      } else {
+        for (let c = 0; c < 4; c += 1) {
+          const column = mergeBoard.map((row) => row[c]);
+          const line = direction === "down" ? column.reverse() : column;
+          const slid = slideMergeLine(line);
+          const next = direction === "down" ? slid.reverse() : slid;
+          next.forEach((value, r) => {
+            mergeBoard[r][c] = value;
+          });
+        }
+      }
+      if (JSON.stringify(mergeBoard) === before) return;
+      spawnMergeTile();
+      renderMergeBoard();
+      if (mergeBoard.flat().includes(2048)) {
+        mergeLocked = true;
+        setGameStatus(document.getElementById("mergeStatus"), "You made 2048!", "good");
+      } else if (!mergeMovesLeft()) {
+        mergeLocked = true;
+        setGameStatus(document.getElementById("mergeStatus"), `No more moves. Score ${mergeScore}.`, "bad");
+      }
+    }
+
+    function mergeMovesLeft() {
+      for (let r = 0; r < 4; r += 1) {
+        for (let c = 0; c < 4; c += 1) {
+          const value = mergeBoard[r][c];
+          if (!value) return true;
+          if (c < 3 && mergeBoard[r][c + 1] === value) return true;
+          if (r < 3 && mergeBoard[r + 1][c] === value) return true;
+        }
+      }
+      return false;
+    }
+
+    function notesTypingSentence() {
+      const text = (notesEl.value || "").trim();
+      if (!text) return "";
+      const sentences = text.split(/(?<=[.!?])\s+/).map((part) => part.replace(/\s+/g, " ").trim());
+      const usable = sentences.filter((sentence) => sentence.length >= 28 && sentence.length <= 180);
+      if (!usable.length) return "";
+      return usable[Math.floor(Math.random() * usable.length)];
+    }
+
+    function startTypingRound() {
+      const fromNotes = notesTypingSentence();
+      typingTarget = fromNotes || STUDY_FACTS[Math.floor(Math.random() * STUDY_FACTS.length)];
+      typingStartedAt = 0;
+      typingRunning = false;
+      typingTimerId = clearGameTimer(typingTimerId);
+      const input = document.getElementById("typingInput");
+      input.value = "";
+      document.getElementById("typingSource").textContent = fromNotes ? "From your notes" : "Study fact";
+      document.getElementById("typingWpm").textContent = "WPM 0";
+      document.getElementById("typingAcc").textContent = "Accuracy 100%";
+      renderTypingPassage("");
+      setGameStatus(document.getElementById("typingStatus"), "Start typing to begin the sprint.", "");
+      input.focus();
+    }
+
+    function renderTypingPassage(typed) {
+      const passage = document.getElementById("typingPassage");
+      passage.innerHTML = "";
+      typingTarget.split("").forEach((char, index) => {
+        const span = document.createElement("span");
+        span.textContent = char;
+        if (index < typed.length) span.className = typed[index] === char ? "ok" : "bad";
+        else if (index === typed.length) span.className = "now";
+        passage.appendChild(span);
+      });
+    }
+
+    function updateTypingStats() {
+      const typed = document.getElementById("typingInput").value;
+      renderTypingPassage(typed);
+      if (!typed) {
+        document.getElementById("typingWpm").textContent = "WPM 0";
+        document.getElementById("typingAcc").textContent = "Accuracy 100%";
+        return;
+      }
+      if (!typingStartedAt) typingStartedAt = Date.now();
+      typingRunning = true;
+      if (!typingTimerId) typingTimerId = setInterval(updateTypingStats, 250);
+      let correct = 0;
+      for (let i = 0; i < typed.length; i += 1) {
+        if (typed[i] === typingTarget[i]) correct += 1;
+      }
+      const minutes = Math.max((Date.now() - typingStartedAt) / 60000, 1 / 60);
+      const wpm = Math.round((correct / 5) / minutes);
+      const accuracy = Math.round((correct / typed.length) * 100);
+      document.getElementById("typingWpm").textContent = `WPM ${wpm}`;
+      document.getElementById("typingAcc").textContent = `Accuracy ${accuracy}%`;
+      if (typed.length >= typingTarget.length) {
+        typingRunning = false;
+        typingTimerId = clearGameTimer(typingTimerId);
+        setGameStatus(
+          document.getElementById("typingStatus"),
+          typed === typingTarget ? `Finished at ${wpm} WPM with ${accuracy}% accuracy.` : `Finished with ${accuracy}% accuracy. Try another sentence.`,
+          typed === typingTarget ? "good" : ""
+        );
+      }
+    }
+
+    function resetOddGame() {
+      oddStreak = 0;
+      oddSeconds = 30;
+      oddRunning = false;
+      document.getElementById("oddGrid").innerHTML = "";
+      document.getElementById("oddStreak").textContent = "Streak 0";
+      document.getElementById("oddTimer").textContent = "0:30";
+      document.getElementById("oddStartBtn").classList.remove("hidden");
+      document.getElementById("oddStartBtn").textContent = "Start sprint";
+      setGameStatus(document.getElementById("oddStatus"), "Tap Start sprint, then find the different emoji.", "");
+    }
+
+    function startOddSprint() {
+      oddTimerId = clearGameTimer(oddTimerId);
+      oddStreak = 0;
+      oddSeconds = 30;
+      oddRunning = true;
+      document.getElementById("oddStartBtn").classList.add("hidden");
+      document.getElementById("oddStreak").textContent = "Streak 0";
+      document.getElementById("oddTimer").textContent = "0:30";
+      nextOddRound();
+      setGameStatus(document.getElementById("oddStatus"), "Find the odd emoji.", "");
+      oddTimerId = setInterval(() => {
+        oddSeconds -= 1;
+        document.getElementById("oddTimer").textContent = formatClock(oddSeconds);
+        if (oddSeconds <= 0) finishOddGame();
+      }, 1000);
+    }
+
+    function nextOddRound() {
+      const pair = ODD_PAIRS[Math.floor(Math.random() * ODD_PAIRS.length)];
+      const oddFirst = Math.random() < 0.5;
+      const common = oddFirst ? pair[1] : pair[0];
+      const odd = oddFirst ? pair[0] : pair[1];
+      oddAnswer = Math.floor(Math.random() * 16);
+      const grid = document.getElementById("oddGrid");
+      grid.innerHTML = "";
+      for (let i = 0; i < 16; i += 1) {
+        const button = document.createElement("button");
+        button.type = "button";
+        button.className = "odd-cell";
+        button.textContent = i === oddAnswer ? odd : common;
+        button.addEventListener("click", () => chooseOddCell(i));
+        grid.appendChild(button);
+      }
+    }
+
+    function chooseOddCell(index) {
+      if (!oddRunning) return;
+      if (index === oddAnswer) {
+        oddStreak += 1;
+        document.getElementById("oddStreak").textContent = `Streak ${oddStreak}`;
+        setGameStatus(document.getElementById("oddStatus"), "Correct.", "good");
+        nextOddRound();
+      } else {
+        oddStreak = 0;
+        document.getElementById("oddStreak").textContent = "Streak 0";
+        setGameStatus(document.getElementById("oddStatus"), "That one matched the others.", "bad");
+      }
+    }
+
+    function finishOddGame() {
+      oddTimerId = clearGameTimer(oddTimerId);
+      oddRunning = false;
+      document.getElementById("oddStartBtn").classList.remove("hidden");
+      document.getElementById("oddStartBtn").textContent = "Play again";
+      setGameStatus(document.getElementById("oddStatus"), `Time. Best streak this round: ${oddStreak}.`, oddStreak ? "good" : "");
+    }
+
+    function resetTriviaGame() {
+      triviaRunning = false;
+      triviaBusy = true;
+      triviaScore = 0;
+      triviaIndex = 0;
+      document.getElementById("triviaScore").textContent = "Score 0/10";
+      document.getElementById("triviaHigh").textContent = `High ${readStoredNumber(STORAGE_TRIVIA)}`;
+      document.getElementById("triviaPrompt").textContent = "Ready for a 10-question sprint?";
+      document.getElementById("triviaAnswers").innerHTML = "";
+      document.getElementById("triviaStartBtn").classList.remove("hidden");
+      document.getElementById("triviaStartBtn").textContent = "Start blitz";
+      setGameStatus(document.getElementById("triviaStatus"), "Tap Start blitz to begin.", "");
+    }
+
+    function startTriviaBlitz() {
+      triviaDeck = shuffleList(TRIVIA_BANK).slice(0, 10);
+      triviaIndex = 0;
+      triviaScore = 0;
+      triviaRunning = true;
+      triviaBusy = false;
+      document.getElementById("triviaStartBtn").classList.add("hidden");
+      renderTriviaQuestion();
+    }
+
+    function renderTriviaQuestion() {
+      const item = triviaDeck[triviaIndex];
+      document.getElementById("triviaScore").textContent = `Score ${triviaScore}/10`;
+      document.getElementById("triviaPrompt").textContent = `${triviaIndex + 1}. ${item.q}`;
+      const answers = document.getElementById("triviaAnswers");
+      answers.innerHTML = "";
+      shuffleList(item.choices).forEach((choice) => {
+        const button = document.createElement("button");
+        button.type = "button";
+        button.className = "math-answer";
+        button.textContent = choice;
+        button.addEventListener("click", () => chooseTriviaAnswer(choice, button));
+        answers.appendChild(button);
+      });
+      setGameStatus(document.getElementById("triviaStatus"), "Choose the best answer.", "");
+    }
+
+    function chooseTriviaAnswer(choice, button) {
+      if (!triviaRunning || triviaBusy) return;
+      triviaBusy = true;
+      const item = triviaDeck[triviaIndex];
+      const correct = choice === item.a;
+      button.classList.add(correct ? "correct" : "wrong");
+      [...document.getElementById("triviaAnswers").children].forEach((itemButton) => {
+        if (itemButton.textContent === item.a) itemButton.classList.add("correct");
+      });
+      if (correct) triviaScore += 1;
+      document.getElementById("triviaScore").textContent = `Score ${triviaScore}/10`;
+      setGameStatus(document.getElementById("triviaStatus"), correct ? "Correct." : `The answer was ${item.a}.`, correct ? "good" : "bad");
+      triviaDelayId = setTimeout(() => {
+        triviaDelayId = null;
+        if (!triviaRunning) return;
+        triviaIndex += 1;
+        if (triviaIndex >= triviaDeck.length) finishTriviaBlitz();
+        else {
+          triviaBusy = false;
+          renderTriviaQuestion();
+        }
+      }, 700);
+    }
+
+    function finishTriviaBlitz() {
+      triviaRunning = false;
+      triviaBusy = true;
+      const high = readStoredNumber(STORAGE_TRIVIA);
+      if (triviaScore > high) localStorage.setItem(STORAGE_TRIVIA, String(triviaScore));
+      document.getElementById("triviaHigh").textContent = `High ${readStoredNumber(STORAGE_TRIVIA)}`;
+      document.getElementById("triviaStartBtn").classList.remove("hidden");
+      document.getElementById("triviaStartBtn").textContent = "Play again";
+      document.getElementById("triviaPrompt").textContent = `Blitz complete: ${triviaScore} out of 10.`;
+      setGameStatus(document.getElementById("triviaStatus"), triviaScore >= high ? "New high score or tied best." : "Try another sprint.", triviaScore >= high ? "good" : "");
+    }
+
+    function startWordleGame() {
+      wordleAnswer = WORDLE_BANK[Math.floor(Math.random() * WORDLE_BANK.length)];
+      wordleGuesses = [];
+      wordleCurrent = "";
+      wordleLocked = false;
+      wordleKeyState = {};
+      renderWordle();
+      setGameStatus(document.getElementById("wordleStatus"), "Guess a 5-letter word.", "");
+    }
+
+    function renderWordle() {
+      const board = document.getElementById("wordleBoard");
+      board.innerHTML = "";
+      for (let r = 0; r < 6; r += 1) {
+        const row = document.createElement("div");
+        row.className = "wordle-row";
+        const guess = wordleGuesses[r] || (r === wordleGuesses.length ? wordleCurrent : "");
+        const scored = Boolean(wordleGuesses[r]);
+        const marks = scored ? scoreWordleGuess(wordleGuesses[r]) : [];
+        for (let c = 0; c < 5; c += 1) {
+          const tile = document.createElement("div");
+          const letter = guess[c] || "";
+          tile.className = "wordle-tile";
+          tile.textContent = letter;
+          if (scored) tile.classList.add(marks[c]);
+          row.appendChild(tile);
+        }
+        board.appendChild(row);
+      }
+      document.getElementById("wordleGuesses").textContent = `Guess ${Math.min(6, wordleGuesses.length + 1)}/6`;
+      renderWordleKeyboard();
+    }
+
+    function scoreWordleGuess(guess) {
+      const marks = Array(5).fill("absent");
+      const remaining = {};
+      for (let i = 0; i < 5; i += 1) {
+        if (guess[i] === wordleAnswer[i]) marks[i] = "correct";
+        else remaining[wordleAnswer[i]] = (remaining[wordleAnswer[i]] || 0) + 1;
+      }
+      for (let i = 0; i < 5; i += 1) {
+        if (marks[i] === "correct") continue;
+        if (remaining[guess[i]]) {
+          marks[i] = "present";
+          remaining[guess[i]] -= 1;
+        }
+      }
+      return marks;
+    }
+
+    function renderWordleKeyboard() {
+      const keyboard = document.getElementById("wordleKeyboard");
+      keyboard.innerHTML = "";
+      ["qwertyuiop", "asdfghjkl", "zxcvbnm"].forEach((rowLetters, rowIndex) => {
+        const row = document.createElement("div");
+        row.className = "wordle-key-row";
+        if (rowIndex === 2) row.appendChild(makeWordleKey("Enter", "enter"));
+        rowLetters.split("").forEach((letter) => row.appendChild(makeWordleKey(letter, letter)));
+        if (rowIndex === 2) row.appendChild(makeWordleKey("Del", "back"));
+        keyboard.appendChild(row);
+      });
+    }
+
+    function makeWordleKey(label, value) {
+      const button = document.createElement("button");
+      button.type = "button";
+      button.className = "wordle-key" + (wordleKeyState[value] ? ` ${wordleKeyState[value]}` : "");
+      button.textContent = label;
+      button.addEventListener("click", () => handleWordleKey(value));
+      return button;
+    }
+
+    function handleWordleKey(value) {
+      if (wordleLocked || wordleGame.classList.contains("hidden")) return;
+      if (value === "back") {
+        wordleCurrent = wordleCurrent.slice(0, -1);
+        renderWordle();
+        return;
+      }
+      if (value === "enter") {
+        submitWordleGuess();
+        return;
+      }
+      if (wordleCurrent.length < 5 && /^[a-z]$/.test(value)) {
+        wordleCurrent += value;
+        renderWordle();
+      }
+    }
+
+    function submitWordleGuess() {
+      if (wordleCurrent.length !== 5) {
+        setGameStatus(document.getElementById("wordleStatus"), "Enter 5 letters first.", "bad");
+        return;
+      }
+      const guess = wordleCurrent;
+      wordleGuesses.push(guess);
+      scoreWordleGuess(guess).forEach((mark, index) => {
+        const letter = guess[index];
+        const rank = { absent: 1, present: 2, correct: 3 };
+        if (!wordleKeyState[letter] || rank[mark] > rank[wordleKeyState[letter]]) wordleKeyState[letter] = mark;
+      });
+      wordleCurrent = "";
+      renderWordle();
+      if (guess === wordleAnswer) {
+        wordleLocked = true;
+        setGameStatus(document.getElementById("wordleStatus"), `Solved in ${wordleGuesses.length} guesses.`, "good");
+      } else if (wordleGuesses.length >= 6) {
+        wordleLocked = true;
+        setGameStatus(document.getElementById("wordleStatus"), `The word was ${wordleAnswer}.`, "bad");
+      } else {
+        setGameStatus(document.getElementById("wordleStatus"), "Keep going.", "");
+      }
+    }
+
+    function resetColorGame() {
+      colorStreak = 0;
+      colorSeconds = 30;
+      colorRunning = false;
+      colorBusy = true;
+      document.getElementById("colorGrid").innerHTML = "";
+      document.getElementById("colorTarget").style.background = "var(--bg-soft)";
+      document.getElementById("colorStreak").textContent = "Streak 0";
+      document.getElementById("colorBest").textContent = `Best ${readStoredNumber(STORAGE_COLOR)}`;
+      document.getElementById("colorTimer").textContent = "0:30";
+      document.getElementById("colorStartBtn").classList.remove("hidden");
+      document.getElementById("colorStartBtn").textContent = "Start match";
+      setGameStatus(document.getElementById("colorStatus"), "Tap Start match, then choose the exact shade.", "");
+    }
+
+    function startColorSprint() {
+      colorTimerId = clearGameTimer(colorTimerId);
+      colorStreak = 0;
+      colorSeconds = 30;
+      colorRunning = true;
+      colorBusy = false;
+      document.getElementById("colorStartBtn").classList.add("hidden");
+      document.getElementById("colorStreak").textContent = "Streak 0";
+      document.getElementById("colorTimer").textContent = "0:30";
+      nextColorRound();
+      setGameStatus(document.getElementById("colorStatus"), "Find the matching pastel.", "");
+      colorTimerId = setInterval(() => {
+        colorSeconds -= 1;
+        document.getElementById("colorTimer").textContent = formatClock(colorSeconds);
+        if (colorSeconds <= 0) finishColorGame();
+      }, 1000);
+    }
+
+    function pastelShade(hue, sat, light) {
+      return `hsl(${hue} ${sat}% ${light}%)`;
+    }
+
+    function nextColorRound() {
+      const hue = Math.floor(Math.random() * 360);
+      const sat = 42 + Math.floor(Math.random() * 16);
+      const light = 72 + Math.floor(Math.random() * 8);
+      colorAnswer = pastelShade(hue, sat, light);
+      document.getElementById("colorTarget").style.background = colorAnswer;
+      const options = [colorAnswer];
+      while (options.length < 8) {
+        const next = pastelShade(
+          hue + randomInt(-10, 10),
+          sat + randomInt(-8, 8),
+          light + randomInt(-6, 6)
+        );
+        if (!options.includes(next)) options.push(next);
+      }
+      const grid = document.getElementById("colorGrid");
+      grid.innerHTML = "";
+      shuffleList(options).forEach((shade) => {
+        const button = document.createElement("button");
+        button.type = "button";
+        button.className = "color-cell";
+        button.style.background = shade;
+        button.setAttribute("aria-label", "Color choice");
+        button.addEventListener("click", () => chooseColor(shade));
+        grid.appendChild(button);
+      });
+    }
+
+    function chooseColor(shade) {
+      if (!colorRunning || colorBusy) return;
+      if (shade === colorAnswer) {
+        colorStreak += 1;
+        document.getElementById("colorStreak").textContent = `Streak ${colorStreak}`;
+        setGameStatus(document.getElementById("colorStatus"), "Matched.", "good");
+        nextColorRound();
+      } else {
+        colorStreak = 0;
+        document.getElementById("colorStreak").textContent = "Streak 0";
+        setGameStatus(document.getElementById("colorStatus"), "That shade was close, but not exact.", "bad");
+      }
+    }
+
+    function finishColorGame() {
+      colorTimerId = clearGameTimer(colorTimerId);
+      colorRunning = false;
+      colorBusy = true;
+      const best = readStoredNumber(STORAGE_COLOR);
+      if (colorStreak > best) localStorage.setItem(STORAGE_COLOR, String(colorStreak));
+      document.getElementById("colorBest").textContent = `Best ${readStoredNumber(STORAGE_COLOR)}`;
+      document.getElementById("colorStartBtn").classList.remove("hidden");
+      document.getElementById("colorStartBtn").textContent = "Play again";
+      setGameStatus(document.getElementById("colorStatus"), `Time. Streak ${colorStreak}.`, colorStreak >= best ? "good" : "");
+    }
+
+    function handleMiniGameKeys(event) {
+      if (gamesStudio.classList.contains("hidden")) return;
+      if (!mergeGame.classList.contains("hidden")) {
+        const map = { ArrowUp: "up", ArrowDown: "down", ArrowLeft: "left", ArrowRight: "right" };
+        if (map[event.key]) {
+          event.preventDefault();
+          moveMerge(map[event.key]);
+        }
+      }
+      if (!wordleGame.classList.contains("hidden")) {
+        if (event.key === "Enter") {
+          event.preventDefault();
+          handleWordleKey("enter");
+        } else if (event.key === "Backspace") {
+          event.preventDefault();
+          handleWordleKey("back");
+        } else if (/^[a-zA-Z]$/.test(event.key)) {
+          handleWordleKey(event.key.toLowerCase());
+        }
+      }
+    }
+
     function initMiniGames() {
       document.querySelectorAll(".game-card").forEach((card) => {
         card.addEventListener("click", () => openMiniGame(card.dataset.game));
       });
-      document.getElementById("scrambleBackBtn").addEventListener("click", showGamePicker);
-      document.getElementById("memoryBackBtn").addEventListener("click", showGamePicker);
-      document.getElementById("mathBackBtn").addEventListener("click", showGamePicker);
+      ["scramble", "memory", "math", "merge", "typing", "odd", "trivia", "wordle", "color"].forEach((name) => {
+        document.getElementById(`${name}BackBtn`).addEventListener("click", showGamePicker);
+      });
       document.getElementById("scrambleHintBtn").addEventListener("click", hintScramble);
       document.getElementById("scrambleClearBtn").addEventListener("click", clearScrambleAnswer);
       document.getElementById("scrambleCheckBtn").addEventListener("click", checkScrambleAnswer);
       document.getElementById("scrambleNextBtn").addEventListener("click", startScrambleRound);
       document.getElementById("memoryNewBtn").addEventListener("click", startMemoryGame);
       mathStartBtn.addEventListener("click", startMathSprint);
+      document.getElementById("mergeNewBtn").addEventListener("click", startMergeGame);
+      document.querySelectorAll("[data-merge]").forEach((button) => {
+        button.addEventListener("click", () => moveMerge(button.dataset.merge));
+      });
+      const mergeBoardEl = document.getElementById("mergeBoard");
+      mergeBoardEl.addEventListener("touchstart", (event) => {
+        const touch = event.changedTouches[0];
+        mergeTouch = { x: touch.clientX, y: touch.clientY };
+      }, { passive: true });
+      mergeBoardEl.addEventListener("touchend", (event) => {
+        if (!mergeTouch) return;
+        const touch = event.changedTouches[0];
+        const dx = touch.clientX - mergeTouch.x;
+        const dy = touch.clientY - mergeTouch.y;
+        mergeTouch = null;
+        if (Math.max(Math.abs(dx), Math.abs(dy)) < 24) return;
+        if (Math.abs(dx) > Math.abs(dy)) moveMerge(dx > 0 ? "right" : "left");
+        else moveMerge(dy > 0 ? "down" : "up");
+      }, { passive: true });
+      document.getElementById("typingNewBtn").addEventListener("click", startTypingRound);
+      document.getElementById("typingInput").addEventListener("input", updateTypingStats);
+      document.getElementById("oddStartBtn").addEventListener("click", startOddSprint);
+      document.getElementById("triviaStartBtn").addEventListener("click", startTriviaBlitz);
+      document.getElementById("wordleNewBtn").addEventListener("click", startWordleGame);
+      document.getElementById("colorStartBtn").addEventListener("click", startColorSprint);
+      document.addEventListener("keydown", handleMiniGameKeys);
       renderMemoryBest();
       mathHighEl.textContent = `High ${readMathHigh()}`;
+      document.getElementById("mergeBest").textContent = `Best ${readStoredNumber(STORAGE_MERGE)}`;
+      document.getElementById("triviaHigh").textContent = `High ${readStoredNumber(STORAGE_TRIVIA)}`;
+      document.getElementById("colorBest").textContent = `Best ${readStoredNumber(STORAGE_COLOR)}`;
     }
 
     const STORAGE_PLAN = "autoQuizzer.projectPlan";
