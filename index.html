@@ -1045,6 +1045,182 @@
 
     .countdown-bar.urgent { background: var(--bad); }
 
+    .planner-studio h2 {
+      margin: 0 0 6px;
+      font-size: 1.2rem;
+    }
+
+    .planner-lead,
+    .planner-status,
+    .plan-phase-meta,
+    .plan-task,
+    .top-grade-box,
+    .planner-progress-meta {
+      font-family: "Segoe UI", system-ui, sans-serif;
+    }
+
+    .planner-lead {
+      margin: 0 0 16px;
+      color: var(--ink-soft);
+    }
+
+    .planner-fields {
+      display: grid;
+      grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr) minmax(0, 1.2fr);
+      gap: 12px;
+      margin: 14px 0;
+    }
+
+    .planner-fields input[type="text"],
+    .planner-fields input[type="date"],
+    .planner-fields select {
+      width: 100%;
+      min-height: 48px;
+      border: 1px solid var(--line);
+      background: var(--bg);
+      color: var(--ink);
+      border-radius: 12px;
+      padding: 10px 12px;
+    }
+
+    .planner-fields input:focus,
+    .planner-fields select:focus {
+      outline: none;
+      box-shadow: var(--focus);
+      border-color: var(--accent);
+    }
+
+    [data-theme="dark"] .planner-fields input[type="date"] { color-scheme: dark; }
+
+    #rubricText { min-height: 160px; }
+
+    .planner-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      align-items: center;
+      margin-top: 12px;
+    }
+
+    .planner-actions .btn,
+    #scanRubricBtn,
+    #sampleRubricBtn { min-height: 48px; }
+
+    .planner-status {
+      min-height: 1.4em;
+      margin: 12px 0 0;
+      color: var(--ink-soft);
+    }
+
+    .planner-status.good { color: var(--good); }
+    .planner-status.bad { color: var(--bad); }
+
+    .plan-result { margin-top: 18px; }
+
+    .planner-progress-meta {
+      display: flex;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 8px;
+      color: var(--ink-soft);
+      font-size: 0.9rem;
+    }
+
+    .planner-progress-meta strong { color: var(--ink); }
+
+    .planner-progress-track {
+      height: 12px;
+      border-radius: 999px;
+      background: var(--bg-soft);
+      overflow: hidden;
+      margin-bottom: 16px;
+    }
+
+    .planner-progress-bar {
+      height: 100%;
+      width: 0%;
+      background: var(--accent);
+      transition: width 0.2s ease;
+    }
+
+    .planner-progress-bar.complete { background: var(--good); }
+
+    .top-grade-box {
+      border: 1px solid var(--accent);
+      background: var(--accent-soft);
+      color: var(--ink);
+      border-radius: var(--radius);
+      padding: 14px 16px;
+      margin-bottom: 16px;
+    }
+
+    .top-grade-box h3 {
+      margin: 0 0 6px;
+      font-size: 1.02rem;
+    }
+
+    .top-grade-box p { margin: 0 0 10px; color: var(--ink-soft); }
+
+    .keyword-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .keyword-chip {
+      border: 1px solid var(--line);
+      background: var(--bg-elev);
+      color: var(--ink);
+      border-radius: 999px;
+      padding: 7px 12px;
+      font-size: 0.86rem;
+      font-weight: 700;
+    }
+
+    .plan-phase {
+      border: 1px solid var(--line);
+      background: var(--bg);
+      border-radius: var(--radius);
+      padding: 14px;
+      margin-bottom: 12px;
+    }
+
+    .plan-phase h3 {
+      margin: 0 0 4px;
+      font-size: 1.02rem;
+    }
+
+    .plan-phase-meta {
+      margin: 0 0 10px;
+      color: var(--ink-soft);
+      font-size: 0.88rem;
+    }
+
+    .plan-task {
+      display: flex;
+      align-items: flex-start;
+      gap: 12px;
+      min-height: 48px;
+      padding: 10px 8px;
+      border-radius: 12px;
+      cursor: pointer;
+    }
+
+    .plan-task:hover { background: var(--bg-elev); }
+
+    .plan-task input {
+      width: 22px;
+      height: 22px;
+      margin-top: 2px;
+      accent-color: var(--accent);
+      flex: 0 0 auto;
+    }
+
+    .plan-task.done span {
+      color: var(--ink-soft);
+      text-decoration: line-through;
+    }
+
     .hidden { display: none !important; }
 
     .visually-hidden {
@@ -1068,12 +1244,14 @@
       .controls .btn-primary { width: 100%; margin-top: 0; }
       header, .notes-head, .studio-head, .saved-notes-head { flex-direction: column; align-items: stretch; }
       .selector-bar { grid-template-columns: 1fr; }
-      .mode-switch { width: 100%; }
-      .mode-tab { flex: 1; padding: 9px 8px; font-size: 0.82rem; }
+      .mode-switch { width: 100%; flex-wrap: wrap; justify-content: center; border-radius: 22px; }
+      .mode-tab { flex: 1 1 calc(50% - 4px); padding: 10px 8px; font-size: 0.82rem; min-height: 44px; }
       .studio-toolbar { align-items: stretch; }
       #quizMeBtn { width: 100%; }
       .game-cards { grid-template-columns: 1fr; }
       .game-card { min-height: 112px; }
+      .planner-fields { grid-template-columns: 1fr; }
+      .planner-actions .btn { width: 100%; }
     }
   </style>
 </head>
@@ -1092,6 +1270,7 @@
         <button class="mode-tab" id="quizzerTab" type="button" role="tab" aria-selected="true" aria-controls="quizzerView">Quizzer</button>
         <button class="mode-tab" id="notesTab" type="button" role="tab" aria-selected="false" aria-controls="notesStudio">Aesthetic Notes</button>
         <button class="mode-tab" id="gamesTab" type="button" role="tab" aria-selected="false" aria-controls="gamesStudio">Mini Games</button>
+        <button class="mode-tab" id="plannerTab" type="button" role="tab" aria-selected="false" aria-controls="plannerStudio">Project Planner</button>
       </div>
     </div>
 
@@ -1333,6 +1512,63 @@
           <button class="btn btn-primary" id="mathStartBtn" type="button">Start sprint</button>
         </div>
         <p class="game-status" id="mathStatus" aria-live="polite"></p>
+      </div>
+    </section>
+
+    <section class="panel planner-studio hidden" id="plannerStudio" role="tabpanel" aria-labelledby="plannerTab">
+      <h2>Project Planner</h2>
+      <p class="planner-lead">Scan or paste a rubric, then turn it into a dated plan with a checkable to-do list.</p>
+
+      <div class="notes-head">
+        <label class="field-label" for="rubricText">Project rubric</label>
+        <div class="notes-actions">
+          <button class="btn btn-ghost scan-btn" id="scanRubricBtn" type="button">Scan Rubric Photo</button>
+        </div>
+      </div>
+      <textarea id="rubricText" placeholder="Paste the assignment rubric here, or scan a photo of it."></textarea>
+      <input class="visually-hidden" id="rubricPhotoInput" type="file" accept="image/*" capture="environment" />
+      <p class="ocr-status hidden" id="rubricOcrStatus" aria-live="polite"></p>
+      <div class="ocr-preview hidden" id="rubricOcrPreview">
+        <img id="rubricOcrThumb" alt="Rubric photo preview" />
+        <button class="ocr-remove" id="rubricOcrRemove" type="button">Remove</button>
+      </div>
+
+      <div class="planner-fields">
+        <div>
+          <label class="field-label" for="projectTitle">Project title</label>
+          <input id="projectTitle" type="text" maxlength="80" placeholder="Science fair board" />
+        </div>
+        <div>
+          <label class="field-label" for="projectDue">Due date</label>
+          <input id="projectDue" type="date" />
+        </div>
+        <div>
+          <label class="field-label" for="projectGoal">Target goal</label>
+          <select id="projectGoal" aria-label="Target goal">
+            <option value="top">Aim for Top Marks / Level 4</option>
+            <option value="solid">Solid &amp; Steady</option>
+            <option value="rescue">Last-Minute Rescue</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="planner-actions">
+        <button class="set-chip" id="sampleRubricBtn" type="button">Try a Sample Rubric</button>
+        <button class="btn btn-primary" id="buildPlanBtn" type="button">Build My Project Plan</button>
+        <button class="btn btn-ghost hidden" id="sendPlanBtn" type="button">Send Plan to Aesthetic Notes</button>
+      </div>
+      <p class="planner-status" id="plannerStatus" aria-live="polite"></p>
+
+      <div class="plan-result hidden" id="planResult">
+        <div class="planner-progress-meta">
+          <span>Plan progress</span>
+          <strong id="planProgressLabel">0%</strong>
+        </div>
+        <div class="planner-progress-track" aria-hidden="true">
+          <div class="planner-progress-bar" id="planProgressBar"></div>
+        </div>
+        <aside class="top-grade-box" id="topGradeBox"></aside>
+        <div id="planPhases"></div>
       </div>
     </section>
   </div>
@@ -7537,9 +7773,11 @@
     const quizzerView = document.getElementById("quizzerView");
     const notesStudio = document.getElementById("notesStudio");
     const gamesStudio = document.getElementById("gamesStudio");
+    const plannerStudio = document.getElementById("plannerStudio");
     const quizzerTab = document.getElementById("quizzerTab");
     const notesTab = document.getElementById("notesTab");
     const gamesTab = document.getElementById("gamesTab");
+    const plannerTab = document.getElementById("plannerTab");
     const noteTitleEl = document.getElementById("noteTitle");
     const noteCanvas = document.getElementById("noteCanvas");
     const noteSaveStatus = document.getElementById("noteSaveStatus");
@@ -7565,12 +7803,15 @@
       const quizzerMode = mode === "quizzer";
       const notesMode = mode === "notes";
       const gamesMode = mode === "games";
+      const plannerMode = mode === "planner";
       quizzerView.classList.toggle("hidden", !quizzerMode);
       notesStudio.classList.toggle("hidden", !notesMode);
       gamesStudio.classList.toggle("hidden", !gamesMode);
+      plannerStudio.classList.toggle("hidden", !plannerMode);
       quizzerTab.setAttribute("aria-selected", String(quizzerMode));
       notesTab.setAttribute("aria-selected", String(notesMode));
       gamesTab.setAttribute("aria-selected", String(gamesMode));
+      plannerTab.setAttribute("aria-selected", String(plannerMode));
       if (gamesMode) resumeMiniGames();
       else pauseMiniGames();
     }
@@ -7994,6 +8235,7 @@
     quizzerTab.addEventListener("click", () => setAppMode("quizzer"));
     notesTab.addEventListener("click", () => setAppMode("notes"));
     gamesTab.addEventListener("click", () => setAppMode("games"));
+    plannerTab.addEventListener("click", () => setAppMode("planner"));
     noteTitleEl.addEventListener("input", scheduleNoteSave);
     noteCanvas.addEventListener("input", () => {
       refreshEmptyState();
@@ -8648,12 +8890,598 @@
       mathHighEl.textContent = `High ${readMathHigh()}`;
     }
 
+    const STORAGE_PLAN = "autoQuizzer.projectPlan";
+    const SAMPLE_RUBRIC = [
+      "Science Fair Project Rubric",
+      "",
+      "Research",
+      "Level 4: Research is thorough and uses multiple accurate sources with clear evidence.",
+      "Level 3: Research is complete and uses reliable sources.",
+      "Level 2: Research is partial and sources are limited.",
+      "Level 1: Research is missing or unclear.",
+      "",
+      "Content / Knowledge",
+      "Level 4: Content is detailed, accurate, and shows deep understanding of the topic.",
+      "Level 3: Content is correct and covers the main ideas.",
+      "Level 2: Content is basic and has some gaps.",
+      "Level 1: Content is incomplete or inaccurate.",
+      "",
+      "Organization",
+      "Level 4: Organization is clear, logical, and easy to follow from start to finish.",
+      "Level 3: Organization is mostly clear with a beginning, middle, and end.",
+      "Level 2: Organization is uneven and harder to follow.",
+      "Level 1: Organization is confusing or missing.",
+      "",
+      "Visuals / Presentation",
+      "Level 4: Visuals are creative, neat, and help explain the findings.",
+      "Level 3: Visuals are clear and support the project.",
+      "Level 2: Visuals are present but plain or hard to read.",
+      "Level 1: Visuals are missing or distracting.",
+      "",
+      "Citations",
+      "Level 4: Citations are complete and accurate for every source, aiming for 100%.",
+      "Level 3: Citations are present for most sources.",
+      "Level 2: Citations are incomplete.",
+      "Level 1: Citations are missing."
+    ].join("\n");
+    const RUBRIC_CATEGORIES = [
+      { id: "research", label: "Research", keys: ["research", "sources", "investigation", "inquiry"] },
+      { id: "content", label: "Content / Knowledge", keys: ["content", "knowledge", "understanding", "concepts", "accuracy"] },
+      { id: "organization", label: "Organization", keys: ["organization", "organisation", "structure", "outline", "flow"] },
+      { id: "visuals", label: "Visuals / Presentation", keys: ["visual", "visuals", "presentation", "design", "layout", "slides", "poster"] },
+      { id: "citations", label: "Citations", keys: ["citation", "citations", "bibliography", "references", "works cited", "mla", "apa"] },
+      { id: "writing", label: "Writing / Communication", keys: ["writing", "grammar", "spelling", "clarity", "communication"] },
+      { id: "creativity", label: "Creativity", keys: ["creative", "creativity", "original", "innovation"] }
+    ];
+    const TOP_DESCRIPTORS = [
+      "thorough", "detailed", "accurate", "creative", "evidence", "insightful",
+      "comprehensive", "precise", "clear", "original", "logical", "complete", "neat"
+    ];
+    const PLAN_PHASES = [
+      { id: "p1", title: "Phase 1: Understand & Brainstorm" },
+      { id: "p2", title: "Phase 2: Research & Outline" },
+      { id: "p3", title: "Phase 3: Build / Draft Core Content" },
+      { id: "p4", title: "Phase 4: Polish Against Top Rubric Criteria" },
+      { id: "p5", title: "Phase 5: Final Proofread & Submit" }
+    ];
+    const GOAL_WEIGHTS = {
+      top: [0.15, 0.22, 0.28, 0.23, 0.12],
+      solid: [0.16, 0.2, 0.34, 0.18, 0.12],
+      rescue: [0.1, 0.12, 0.4, 0.22, 0.16]
+    };
+    const GOAL_LABELS = {
+      top: "Aim for Top Marks / Level 4",
+      solid: "Solid & Steady",
+      rescue: "Last-Minute Rescue"
+    };
+
+    const rubricTextEl = document.getElementById("rubricText");
+    const scanRubricBtn = document.getElementById("scanRubricBtn");
+    const rubricPhotoInput = document.getElementById("rubricPhotoInput");
+    const rubricOcrStatus = document.getElementById("rubricOcrStatus");
+    const rubricOcrPreview = document.getElementById("rubricOcrPreview");
+    const rubricOcrThumb = document.getElementById("rubricOcrThumb");
+    const rubricOcrRemove = document.getElementById("rubricOcrRemove");
+    const projectTitleEl = document.getElementById("projectTitle");
+    const projectDueEl = document.getElementById("projectDue");
+    const projectGoalEl = document.getElementById("projectGoal");
+    const sampleRubricBtn = document.getElementById("sampleRubricBtn");
+    const buildPlanBtn = document.getElementById("buildPlanBtn");
+    const sendPlanBtn = document.getElementById("sendPlanBtn");
+    const plannerStatus = document.getElementById("plannerStatus");
+    const planResult = document.getElementById("planResult");
+    const planProgressLabel = document.getElementById("planProgressLabel");
+    const planProgressBar = document.getElementById("planProgressBar");
+    const topGradeBox = document.getElementById("topGradeBox");
+    const planPhasesEl = document.getElementById("planPhases");
+
+    let rubricOcrBusy = false;
+    let rubricPreviewUrl = "";
+    let projectPlan = null;
+    let plannerSaveTimer = null;
+
+    function setPlannerStatus(message, kind) {
+      plannerStatus.textContent = message || "";
+      plannerStatus.classList.toggle("good", kind === "good");
+      plannerStatus.classList.toggle("bad", kind === "bad");
+    }
+
+    function setRubricOcrStatus(message) {
+      rubricOcrStatus.textContent = message;
+      rubricOcrStatus.classList.toggle("hidden", !message);
+    }
+
+    function toISODate(date) {
+      const year = date.getFullYear();
+      const month = String(date.getMonth() + 1).padStart(2, "0");
+      const day = String(date.getDate()).padStart(2, "0");
+      return `${year}-${month}-${day}`;
+    }
+
+    function parseISODate(value) {
+      const match = /^(\d{4})-(\d{2})-(\d{2})$/.exec(value || "");
+      if (!match) return null;
+      return new Date(Number(match[1]), Number(match[2]) - 1, Number(match[3]));
+    }
+
+    function defaultDueDate() {
+      const due = new Date();
+      due.setDate(due.getDate() + 7);
+      return toISODate(due);
+    }
+
+    function formatPlanDate(date) {
+      return date.toLocaleDateString(undefined, { weekday: "short", month: "short", day: "numeric" });
+    }
+
+    function addDays(date, amount) {
+      const next = new Date(date.getFullYear(), date.getMonth(), date.getDate());
+      next.setDate(next.getDate() + amount);
+      return next;
+    }
+
+    function escapeHtml(value) {
+      return String(value)
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;");
+    }
+
+    function readProjectPlan() {
+      try {
+        const parsed = JSON.parse(localStorage.getItem(STORAGE_PLAN) || "null");
+        return parsed && typeof parsed === "object" ? parsed : null;
+      } catch (error) {
+        return null;
+      }
+    }
+
+    function persistProjectPlan() {
+      const payload = {
+        title: projectTitleEl.value.trim(),
+        dueDate: projectDueEl.value || defaultDueDate(),
+        goal: ["top", "solid", "rescue"].includes(projectGoalEl.value) ? projectGoalEl.value : "top",
+        rubricText: rubricTextEl.value,
+        plan: projectPlan,
+        updatedAt: Date.now()
+      };
+      try {
+        localStorage.setItem(STORAGE_PLAN, JSON.stringify(payload));
+        return true;
+      } catch (error) {
+        setPlannerStatus("Could not save this plan. Try a shorter rubric.", "bad");
+        return false;
+      }
+    }
+
+    function schedulePlannerSave() {
+      if (plannerSaveTimer) clearTimeout(plannerSaveTimer);
+      plannerSaveTimer = setTimeout(persistProjectPlan, 250);
+    }
+
+    function isTopTierLine(line) {
+      return /\b(level\s*4|excellent|outstanding|exemplary|top marks|100\s*%|90\s*[-–]\s*100)\b/i.test(line)
+        || /^\s*4\s*[-–:.)]/.test(line);
+    }
+
+    function lineHasCategory(line, category) {
+      const lower = line.toLowerCase();
+      return category.keys.some((key) => lower.includes(key));
+    }
+
+    function parseRubric(text) {
+      const lines = text.split(/\n+/).map((line) => line.trim()).filter(Boolean);
+      const found = [];
+      RUBRIC_CATEGORIES.forEach((category) => {
+        const matching = lines.filter((line) => lineHasCategory(line, category));
+        if (!matching.length && !lineHasCategory(text, category)) return;
+        const topLines = matching.filter(isTopTierLine);
+        const sourceLines = topLines.length ? topLines : matching.slice(0, 2);
+        found.push({
+          id: category.id,
+          label: category.label,
+          phrases: sourceLines.slice(0, 3),
+          topPhrase: (topLines[0] || sourceLines[0] || category.label)
+        });
+      });
+
+      const categories = found.length ? found : RUBRIC_CATEGORIES.slice(0, 5).map((category) => ({
+        id: category.id,
+        label: category.label,
+        phrases: [],
+        topPhrase: category.label
+      }));
+
+      const topSource = lines.filter(isTopTierLine).join(" ") || text;
+      const keywords = [];
+      if (/\blevel\s*4\b|\b4\b/.test(text)) keywords.push("Level 4");
+      if (/100\s*%/.test(text)) keywords.push("100%");
+      TOP_DESCRIPTORS.forEach((word) => {
+        if (new RegExp("\\b" + word + "\\b", "i").test(topSource) || new RegExp("\\b" + word + "\\b", "i").test(text)) {
+          keywords.push(word);
+        }
+      });
+      categories.forEach((category) => {
+        if (!keywords.includes(category.label)) keywords.push(category.label);
+      });
+
+      return {
+        categories,
+        keywords: [...new Set(keywords)],
+        topLines: lines.filter(isTopTierLine).slice(0, 8)
+      };
+    }
+
+    function allocatePhases(totalDays, goal) {
+      const weights = GOAL_WEIGHTS[goal] || GOAL_WEIGHTS.top;
+      const days = Math.max(1, totalDays);
+      const ranges = [];
+      if (days < 5) {
+        for (let i = 0; i < 5; i += 1) {
+          const start = Math.min(days - 1, Math.floor((i * days) / 5));
+          const end = Math.min(days - 1, Math.max(start, Math.floor(((i + 1) * days) / 5) - 1));
+          ranges.push({ startOffset: start, endOffset: end });
+        }
+        return ranges;
+      }
+
+      const lengths = weights.map((weight, index) => {
+        if (index === weights.length - 1) return 0;
+        return Math.max(1, Math.round(days * weight));
+      });
+      let used = lengths.slice(0, 4).reduce((sum, value) => sum + value, 0);
+      while (used > days - 1) {
+        const longest = lengths.indexOf(Math.max(...lengths.slice(0, 4)));
+        if (lengths[longest] <= 1) break;
+        lengths[longest] -= 1;
+        used -= 1;
+      }
+      lengths[4] = Math.max(1, days - used);
+      let cursor = 0;
+      lengths.forEach((length) => {
+        ranges.push({ startOffset: cursor, endOffset: cursor + length - 1 });
+        cursor += length;
+      });
+      ranges[4].endOffset = days - 1;
+      return ranges;
+    }
+
+    function phraseFor(category, fallback) {
+      const phrase = (category && (category.topPhrase || category.label)) || fallback;
+      return String(phrase).replace(/[.]+$/, "");
+    }
+
+    function buildPlanTasks(parsed, goal, title) {
+      const projectName = title || "this project";
+      const byId = Object.fromEntries(parsed.categories.map((category) => [category.id, category]));
+      const research = byId.research || parsed.categories[0];
+      const content = byId.content || parsed.categories[1] || parsed.categories[0];
+      const organization = byId.organization || parsed.categories[2] || parsed.categories[0];
+      const visuals = byId.visuals || parsed.categories[3] || parsed.categories[0];
+      const citations = byId.citations;
+      const descriptorWords = parsed.keywords.filter((word) => !word.includes("/") && word !== "Level 4" && word !== "100%");
+      const keywordList = descriptorWords.slice(0, 6).join(", ");
+      const topFocus = goal === "top"
+        ? "Match every Level 4 descriptor before you stop."
+        : goal === "rescue"
+          ? "Finish the required pieces first, then patch the weakest rubric row."
+          : "Hit the solid middle of the rubric, then tidy the details.";
+
+      const tasks = {
+        p1: [
+          `Read the rubric for ${projectName} and underline: ${parsed.categories.map((item) => item.label).join(", ")}.`,
+          `Write one sentence that says what ${projectName} must prove or show.`,
+          `Brainstorm 3 ideas that can demonstrate ${keywordList || "the top rubric words"}.`
+        ],
+        p2: [
+          `Collect sources for ${research.label}: ${phraseFor(research, "find reliable evidence")}.`,
+          `Make an outline that follows ${organization.label}: ${phraseFor(organization, "keep a clear beginning, middle, and end")}.`,
+          citations
+            ? `Start a source list for ${citations.label}: ${phraseFor(citations, "track every citation")}.`
+            : `List the facts you still need so ${content.label} stays complete.`
+        ],
+        p3: [
+          `Draft the core content for ${content.label}: ${phraseFor(content, "explain the main ideas accurately")}.`,
+          `Build the ${visuals.label} pieces: ${phraseFor(visuals, "make the work neat and easy to follow")}.`,
+          goal === "rescue"
+            ? `Finish a complete first version of ${projectName}, even if it is not polished yet.`
+            : `Fill every outline section so ${content.label} covers the required knowledge.`
+        ],
+        p4: [
+          `Revise ${projectName} against the top rubric lines: ${String(parsed.topLines[0] || keywordList || "thorough, detailed, accurate").replace(/[.]+$/, "")}.`,
+          `Check that the work is ${descriptorWords.slice(0, 4).join(", ") || "thorough, detailed, and accurate"}.`,
+          citations
+            ? `Fix ${citations.label} so they match: ${phraseFor(citations, "cite every source accurately")}.`
+            : `Tighten ${organization.label} and ${visuals.label} so the project is easy to grade.`
+        ],
+        p5: [
+          `Proofread ${projectName} for spelling, labels, and missing pieces.`,
+          topFocus,
+          `Submit ${projectName} by the due date after one last rubric check.`
+        ]
+      };
+
+      if (goal === "top") {
+        tasks.p4.push(`Add one extra example or piece of evidence that makes the work more thorough and detailed.`);
+      }
+
+      return PLAN_PHASES.map((phase) => ({
+        id: phase.id,
+        title: phase.title,
+        tasks: tasks[phase.id].map((text, index) => ({
+          id: `${phase.id}-t${index}`,
+          text,
+          done: false
+        }))
+      }));
+    }
+
+    function buildProjectPlan() {
+      const rubric = rubricTextEl.value.trim();
+      if (!rubric) {
+        setPlannerStatus("Paste or scan a rubric before building a plan.", "bad");
+        rubricTextEl.focus();
+        return;
+      }
+
+      const due = parseISODate(projectDueEl.value) || parseISODate(defaultDueDate());
+      const today = new Date();
+      const start = new Date(today.getFullYear(), today.getMonth(), today.getDate());
+      const totalDays = Math.max(1, Math.round((due - start) / 86400000) + 1);
+      const goal = ["top", "solid", "rescue"].includes(projectGoalEl.value) ? projectGoalEl.value : "top";
+      const parsed = parseRubric(rubric);
+      const ranges = allocatePhases(totalDays, goal);
+      const phases = buildPlanTasks(parsed, goal, projectTitleEl.value.trim()).map((phase, index) => {
+        const range = ranges[index];
+        const from = addDays(start, range.startOffset);
+        const to = addDays(start, range.endOffset);
+        return {
+          ...phase,
+          from: toISODate(from),
+          to: toISODate(to),
+          dateLabel: range.startOffset === range.endOffset
+            ? formatPlanDate(from)
+            : `${formatPlanDate(from)} – ${formatPlanDate(to)}`
+        };
+      });
+
+      projectPlan = {
+        categories: parsed.categories,
+        keywords: parsed.keywords,
+        topLines: parsed.topLines,
+        goal,
+        dueDate: toISODate(due),
+        phases
+      };
+      persistProjectPlan();
+      renderProjectPlan();
+      setPlannerStatus("Project plan ready. Check tasks as you finish them.", "good");
+    }
+
+    function allPlanTasks() {
+      if (!projectPlan || !Array.isArray(projectPlan.phases)) return [];
+      return projectPlan.phases.flatMap((phase) => phase.tasks || []);
+    }
+
+    function updatePlanProgress() {
+      const tasks = allPlanTasks();
+      const done = tasks.filter((task) => task.done).length;
+      const percent = tasks.length ? Math.round((done / tasks.length) * 100) : 0;
+      planProgressLabel.textContent = `${percent}%`;
+      planProgressBar.style.width = `${percent}%`;
+      planProgressBar.classList.toggle("complete", percent === 100);
+    }
+
+    function renderProjectPlan() {
+      if (!projectPlan || !Array.isArray(projectPlan.phases)) {
+        planResult.classList.add("hidden");
+        sendPlanBtn.classList.add("hidden");
+        return;
+      }
+
+      planResult.classList.remove("hidden");
+      sendPlanBtn.classList.remove("hidden");
+      topGradeBox.innerHTML = "";
+      const heading = document.createElement("h3");
+      heading.textContent = "Top Grade Checklist";
+      const copy = document.createElement("p");
+      copy.textContent = "Use these words from the highest rubric level while you work:";
+      const row = document.createElement("div");
+      row.className = "keyword-row";
+      (projectPlan.keywords || []).forEach((keyword) => {
+        const chip = document.createElement("span");
+        chip.className = "keyword-chip";
+        chip.textContent = keyword;
+        row.appendChild(chip);
+      });
+      topGradeBox.appendChild(heading);
+      topGradeBox.appendChild(copy);
+      topGradeBox.appendChild(row);
+      if (projectPlan.topLines && projectPlan.topLines.length) {
+        const lines = document.createElement("p");
+        lines.textContent = projectPlan.topLines.slice(0, 3).join(" ");
+        topGradeBox.appendChild(lines);
+      }
+
+      planPhasesEl.innerHTML = "";
+      projectPlan.phases.forEach((phase) => {
+        const wrap = document.createElement("section");
+        wrap.className = "plan-phase";
+        const title = document.createElement("h3");
+        title.textContent = phase.title;
+        const meta = document.createElement("p");
+        meta.className = "plan-phase-meta";
+        meta.textContent = phase.dateLabel || "";
+        wrap.appendChild(title);
+        wrap.appendChild(meta);
+        (phase.tasks || []).forEach((task) => {
+          const label = document.createElement("label");
+          label.className = "plan-task" + (task.done ? " done" : "");
+          const box = document.createElement("input");
+          box.type = "checkbox";
+          box.checked = Boolean(task.done);
+          box.addEventListener("change", () => {
+            task.done = box.checked;
+            label.classList.toggle("done", task.done);
+            updatePlanProgress();
+            persistProjectPlan();
+          });
+          const text = document.createElement("span");
+          text.textContent = task.text;
+          label.appendChild(box);
+          label.appendChild(text);
+          wrap.appendChild(label);
+        });
+        planPhasesEl.appendChild(wrap);
+      });
+      updatePlanProgress();
+    }
+
+    function planNoteHtml() {
+      const title = projectTitleEl.value.trim() || "Project plan";
+      const goal = GOAL_LABELS[projectGoalEl.value] || GOAL_LABELS.top;
+      const due = projectDueEl.value || defaultDueDate();
+      const parts = [
+        `<p><strong>${escapeHtml(title)}</strong></p>`,
+        `<p>Due: ${escapeHtml(due)} · Goal: ${escapeHtml(goal)}</p>`,
+        "<p><strong>Top Grade Checklist</strong></p>",
+        "<ul>" + (projectPlan.keywords || []).map((keyword) => `<li>${escapeHtml(keyword)}</li>`).join("") + "</ul>"
+      ];
+      projectPlan.phases.forEach((phase) => {
+        parts.push(`<p><strong>${escapeHtml(phase.title)}</strong> (${escapeHtml(phase.dateLabel || "")})</p>`);
+        parts.push("<ul>" + phase.tasks.map((task) => `<li>${task.done ? "☑" : "☐"} ${escapeHtml(task.text)}</li>`).join("") + "</ul>");
+      });
+      return parts.join("");
+    }
+
+    function sendPlanToNotes() {
+      if (!projectPlan) {
+        setPlannerStatus("Build a project plan before sending it to Aesthetic Notes.", "bad");
+        return;
+      }
+      flushNoteSave();
+      const note = createBlankNote();
+      note.title = (projectTitleEl.value.trim() || "Project plan") + " checklist";
+      note.html = sanitizeNoteHtml(planNoteHtml());
+      note.paper = "lined";
+      aestheticNotes.unshift(note);
+      persistAestheticNotes();
+      setAppMode("notes");
+      openNote(note.id, { skipSave: true });
+      setNoteStatus("Project plan copied into your notebook.");
+    }
+
+    function clearRubricPreview() {
+      if (rubricPreviewUrl) URL.revokeObjectURL(rubricPreviewUrl);
+      rubricPreviewUrl = "";
+      rubricOcrThumb.removeAttribute("src");
+      rubricOcrPreview.classList.add("hidden");
+      rubricPhotoInput.value = "";
+    }
+
+    function showRubricPreview(file) {
+      if (rubricPreviewUrl) URL.revokeObjectURL(rubricPreviewUrl);
+      rubricPreviewUrl = URL.createObjectURL(file);
+      rubricOcrThumb.src = rubricPreviewUrl;
+      rubricOcrPreview.classList.remove("hidden");
+    }
+
+    async function scanRubricPhoto(file) {
+      if (!file || rubricOcrBusy) return;
+      showRubricPreview(file);
+      if (!window.Tesseract) {
+        setRubricOcrStatus("Could not load the scanner. Check your internet connection and try again.");
+        return;
+      }
+
+      rubricOcrBusy = true;
+      scanRubricBtn.disabled = true;
+      setRubricOcrStatus("Scanning rubric... 0%");
+
+      let worker;
+      try {
+        worker = await Tesseract.createWorker("eng", 1, {
+          logger: (message) => {
+            if (message.status === "recognizing text") {
+              const percent = Math.round((message.progress || 0) * 100);
+              setRubricOcrStatus(`Scanning rubric... ${percent}%`);
+            } else if (message.status) {
+              setRubricOcrStatus(`Scanning rubric... ${message.status}`);
+            }
+          }
+        });
+        const result = await worker.recognize(file);
+        const extracted = (result.data && result.data.text ? result.data.text : "")
+          .replace(/[ \t]+\n/g, "\n")
+          .replace(/\n{3,}/g, "\n\n")
+          .trim();
+
+        if (!extracted) {
+          setRubricOcrStatus("No text found in that image. Try a clearer photo.");
+          return;
+        }
+
+        rubricTextEl.value = rubricTextEl.value.trim()
+          ? `${rubricTextEl.value.trim()}\n\n${extracted}`
+          : extracted;
+        setRubricOcrStatus("Scan complete. Review the extracted rubric below.");
+        schedulePlannerSave();
+      } catch (error) {
+        setRubricOcrStatus("Could not read that image. Try another photo or screenshot.");
+      } finally {
+        if (worker) await worker.terminate();
+        rubricOcrBusy = false;
+        scanRubricBtn.disabled = false;
+      }
+    }
+
+    function restoreProjectPlanner() {
+      const saved = readProjectPlan();
+      projectDueEl.value = defaultDueDate();
+      if (!saved) return;
+      if (typeof saved.title === "string") projectTitleEl.value = saved.title;
+      if (typeof saved.dueDate === "string" && parseISODate(saved.dueDate)) projectDueEl.value = saved.dueDate;
+      if (["top", "solid", "rescue"].includes(saved.goal)) projectGoalEl.value = saved.goal;
+      if (typeof saved.rubricText === "string") rubricTextEl.value = saved.rubricText;
+      if (saved.plan && Array.isArray(saved.plan.phases)) {
+        projectPlan = saved.plan;
+        renderProjectPlan();
+      }
+    }
+
+    function initProjectPlanner() {
+      restoreProjectPlanner();
+      scanRubricBtn.addEventListener("click", () => rubricPhotoInput.click());
+      rubricPhotoInput.addEventListener("change", () => {
+        const file = rubricPhotoInput.files && rubricPhotoInput.files[0];
+        if (file) scanRubricPhoto(file);
+      });
+      rubricOcrRemove.addEventListener("click", () => {
+        clearRubricPreview();
+        setRubricOcrStatus("");
+      });
+      sampleRubricBtn.addEventListener("click", () => {
+        rubricTextEl.value = SAMPLE_RUBRIC;
+        if (!projectTitleEl.value.trim()) projectTitleEl.value = "Science Fair Project";
+        schedulePlannerSave();
+        setPlannerStatus("Sample rubric loaded. Build the plan when you are ready.", "good");
+      });
+      buildPlanBtn.addEventListener("click", buildProjectPlan);
+      sendPlanBtn.addEventListener("click", sendPlanToNotes);
+      [rubricTextEl, projectTitleEl, projectDueEl, projectGoalEl].forEach((field) => {
+        field.addEventListener("input", schedulePlannerSave);
+        field.addEventListener("change", schedulePlannerSave);
+      });
+    }
+
     loadTheme();
     updateDifficultyLabel();
     loadCurriculum();
     renderSets();
     initNotesStudio();
     initMiniGames();
+    initProjectPlanner();
   </script>
 </body>
 </html>
