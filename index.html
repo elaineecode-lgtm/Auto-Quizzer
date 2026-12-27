@@ -4,6 +4,10 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <title>Quiz-My-Noggin-Quizzer</title>
+  <meta name="description" content="Quiz-My-Noggin-Quizzer is a free, private, offline fill-in-the-blank study app for Grades 4–12. Paste notes, hide key terms, and quiz yourself." />
+  <meta property="og:title" content="Quiz-My-Noggin-Quizzer" />
+  <meta property="og:description" content="A free, private, offline study app for Grades 4–12. Paste notes, hide key terms, and quiz yourself." />
+  <meta property="og:image" content="https://quizmynoggin.vercel.app/logo.png" />
   <link rel="icon" type="image/png" sizes="96x96" href="/logo.png">
   <link rel="shortcut icon" href="/logo.png">
   <link rel="apple-touch-icon" href="/logo.png">
@@ -134,6 +138,49 @@
       color: var(--ink-soft);
       font-family: "Segoe UI", system-ui, sans-serif;
       font-size: 0.95rem;
+    }
+
+    .brand .trust-pill {
+      display: inline-flex;
+      align-items: center;
+      margin: 10px 0 0;
+      padding: 5px 12px;
+      border-radius: 999px;
+      background: var(--accent-soft);
+      color: var(--accent);
+      font-family: "Segoe UI", system-ui, sans-serif;
+      font-size: 0.78rem;
+      font-weight: 700;
+      letter-spacing: 0.02em;
+      line-height: 1.3;
+    }
+
+    .site-footer {
+      margin-top: 36px;
+      padding-top: 18px;
+      border-top: 1px solid var(--line);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      flex-wrap: wrap;
+      color: var(--ink-soft);
+      font-family: "Segoe UI", system-ui, sans-serif;
+      font-size: 0.86rem;
+    }
+
+    .site-footer p {
+      margin: 0;
+    }
+
+    .site-footer a {
+      color: var(--accent);
+      text-decoration: none;
+    }
+
+    .site-footer a:hover,
+    .site-footer a:focus-visible {
+      text-decoration: underline;
     }
 
     .theme-toggle {
@@ -1837,6 +1884,8 @@
       .brand-logo { height: 76px; }
       .brand h1 { text-align: center; }
       .brand p { text-align: center; }
+      .brand { text-align: center; }
+      .site-footer { justify-content: center; text-align: center; }
       .selector-bar { grid-template-columns: 1fr; }
       .mode-row { justify-content: flex-start; overflow-x: auto; -webkit-overflow-scrolling: touch; }
       .mode-switch {
@@ -1876,6 +1925,7 @@
           <h1>Quiz-My-Noggin-Quizzer</h1>
         </div>
         <p>Paste notes, hide the key terms, and quiz yourself without leaving the page.</p>
+        <p class="trust-pill">100% Free · No AI · Private &amp; Offline</p>
       </div>
       <button class="theme-toggle" id="themeToggle" type="button" aria-label="Toggle light and dark mode">Dark mode</button>
     </header>
@@ -2357,6 +2407,11 @@
         </div>
       </div>
     </section>
+
+    <footer class="site-footer">
+      <p>Quiz-My-Noggin-Quizzer · Built for Grades 4–12</p>
+      <a href="https://github.com/elaineecode-lgtm/Auto-Quizzer/issues" target="_blank" rel="noopener noreferrer">Send Feedback / Request a Topic</a>
+    </footer>
   </div>
 
   <script src="https://cdn.jsdelivr.net/npm/tesseract.js@5.1.1/dist/tesseract.min.js"></script>
